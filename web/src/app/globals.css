@@ -309,3 +309,287 @@ html.lenis body {
 .on-night .on-paper .text-leaf {
   color: var(--leaf);
 }
+
+/* The pen-sketch story (home, chapter 3): one plot drawn from seed to
+   structure while the stage stays pinned. Pen colours are for notes on the
+   drawing only: red the key point, orange the flow, blue a side note. */
+:root {
+  --pen-red: #d23a2a;
+  --pen-orange: #e2701a;
+  --pen-blue: #2c66c8;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* ---------- the scroll story ---------- */
+
+.story {
+  position: relative;
+  height: 1000svh;
+}
+.story-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+.story-drawing {
+  position: absolute;
+  inset: 0;
+  /* Whatever the camera passes behind the words is dimmed. */
+  -webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.14) 31%, #000 38%);
+  mask-image: linear-gradient(to right, rgb(0 0 0 / 0.14) 31%, #000 38%);
+}
+.story-drawing .drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Plain centre lines: the first paint and the no-script version. */
+.drawing .pen {
+  stroke: var(--ink);
+  stroke-width: 2.6;
+}
+.drawing .pen.fine {
+  stroke-width: 1.6;
+}
+/* Pen strokes: filled outlines with thick and thin parts. */
+.drawing .pen.inked {
+  stroke: none;
+  fill: var(--ink);
+}
+.drawing .paper {
+  fill: var(--paper);
+  stroke: none;
+}
+.drawing .dot {
+  fill: var(--ink);
+  stroke: none;
+}
+.drawing .pen.t-red {
+  stroke: var(--pen-red);
+}
+.drawing .pen.t-orange {
+  stroke: var(--pen-orange);
+}
+.drawing .pen.t-blue {
+  stroke: var(--pen-blue);
+}
+.drawing .pen.inked.t-red {
+  fill: var(--pen-red);
+}
+.drawing .pen.inked.t-orange {
+  fill: var(--pen-orange);
+}
+.drawing .pen.inked.t-blue {
+  fill: var(--pen-blue);
+}
+.drawing .note {
+  font-family: var(--font-hand), cursive;
+  font-size: 27px;
+  fill: var(--ink);
+}
+.drawing .note.t-red {
+  fill: var(--pen-red);
+}
+.drawing .note.t-orange {
+  fill: var(--pen-orange);
+}
+.drawing .note.t-blue {
+  fill: var(--pen-blue);
+}
+
+/* Hidden until the pen reaches them; before the script starts, the sheet waits. */
+.story-stage:not(.is-ready) .story-drawing {
+  visibility: hidden;
+}
+.story-stage.is-ready .drawing :is(.pen, .paper, .dot) {
+  visibility: hidden;
+}
+.story-stage.is-ready .drawing :is(.pen, .paper, .dot)[data-on] {
+  visibility: visible;
+}
+.story-stage.is-ready .drawing .note {
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+}
+.story-stage.is-ready .drawing .note[data-on] {
+  opacity: 1;
+}
+
+.story-copy {
+  position: absolute;
+  left: var(--gutter);
+  top: clamp(7rem, 19svh, 11rem);
+  width: min(33rem, 38vw);
+}
+.story-stage[data-step="0"] .story-copy {
+  width: min(46rem, 54vw);
+}
+.story-text {
+  position: absolute;
+  inset: 0 0 auto 0;
+  opacity: 0;
+  transform: translateY(0.875rem);
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.9s var(--ease-out);
+  pointer-events: none;
+}
+.story-stage[data-step="0"] [data-for="0"],
+.story-stage[data-step="1"] [data-for="1"],
+.story-stage[data-step="2"] [data-for="2"],
+.story-stage[data-step="3"] [data-for="3"],
+.story-stage[data-step="4"] [data-for="4"],
+.story-stage[data-step="5"] [data-for="5"],
+.story-stage[data-step="6"] [data-for="6"] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0.12s;
+}
+.story-stage[data-step="6"] .story-copy {
+  top: clamp(7rem, 16svh, 10rem);
+}
+
+.hero-title {
+  font-size: clamp(2.25rem, 4.4vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.hero-lede {
+  margin-top: 1.75rem;
+  max-width: 33rem;
+  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+  line-height: 1.5;
+  color: color-mix(in oklab, var(--ink) 78%, var(--paper));
+}
+.hero-cue {
+  margin-top: 2.75rem;
+  font-size: 0.875rem;
+  color: color-mix(in oklab, var(--ink) 70%, var(--paper));
+}
+
+.chapter-title {
+  font-size: clamp(2rem, 3.7vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.chapter-body {
+  margin-top: 1.25rem;
+  max-width: 31rem;
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  line-height: 1.6;
+  color: color-mix(in oklab, var(--ink) 80%, var(--paper));
+}
+.chapter-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin-top: 2rem;
+}
+.chapter-facts dt {
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+}
+.chapter-facts dd {
+  margin-top: 0.5rem;
+  max-width: 11rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: color-mix(in oklab, var(--ink) 72%, var(--paper));
+}
+
+/* Progress: a culm that gains a node per chapter. */
+.story-culm {
+  position: absolute;
+  right: var(--gutter);
+  top: 50%;
+  width: 1.25rem;
+  height: 38svh;
+  transform: translateY(-50%);
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+}
+.culm-track,
+.culm-fill,
+.culm-node {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.culm-track {
+  opacity: 0.16;
+}
+.culm-fill {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+.culm-node {
+  opacity: 0.28;
+  transition: opacity 0.5s var(--ease-out);
+}
+.story-stage[data-step="1"] .culm-node:nth-of-type(-n + 3),
+.story-stage[data-step="2"] .culm-node:nth-of-type(-n + 4),
+.story-stage[data-step="3"] .culm-node:nth-of-type(-n + 5),
+.story-stage[data-step="4"] .culm-node:nth-of-type(-n + 6),
+.story-stage[data-step="5"] .culm-node:nth-of-type(-n + 7),
+.story-stage[data-step="6"] .culm-node:nth-of-type(-n + 8) {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .story-drawing {
+    -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.12) 36%, #000 44%);
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.12) 36%, #000 44%);
+  }
+  .story-copy,
+  .story-stage[data-step="0"] .story-copy,
+  .story-stage[data-step="6"] .story-copy {
+    top: 5.75rem;
+    right: var(--gutter);
+    width: auto;
+  }
+  .story-culm {
+    display: none;
+  }
+  .chapter-facts dd {
+    max-width: 9.5rem;
+  }
+  .hero-lede {
+    margin-top: 1.25rem;
+  }
+  .hero-cue {
+    margin-top: 1.5rem;
+  }
+  .chapter-body {
+    margin-top: 0.875rem;
+  }
+  .chapter-facts {
+    margin-top: 1.25rem;
+    gap: 0.75rem 1.75rem;
+  }
+}
+
+/* The story without motion. */
+.static-chapter {
+  display: grid;
+  gap: 2.5rem;
+  padding: 8rem var(--gutter) 4rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.static-copy {
+  max-width: 40rem;
+}
+.drawing-still {
+  width: 100%;
+  height: auto;
+  max-height: 70svh;
+}

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Photo } from "@/components/Photo";
-import { ValueChain } from "@/components/ValueChain";
+import { Story } from "@/components/story/Story";
 import { ProjectStories } from "@/components/ProjectStories";
 import { HeroBamboo } from "@/components/HeroBamboo";
 import { StoryThread } from "@/components/StoryThread";
@@ -139,41 +139,14 @@ export default function Home() {
         </section>
 
         {/* 3. The culm's road, from plot to board. */}
-        <ValueChain />
+        <Story />
 
-        {/* 4. Who the chain reaches, as the client states it: the one chapter
-            set inside the grove itself. */}
-        <Panel aria-labelledby="reach" className="band">
-          <div className="wrap grid items-center gap-x-10 gap-y-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <Chapter n={4}>The people</Chapter>
-              <h2 id="reach" className="sr-only">
-                Who the chain reaches
-              </h2>
-              <p className="serif t-statement mt-5">
-                Today, <b className="font-normal">70</b> cooperatives across Oromia and Sidama bring together about{" "}
-                <b className="font-normal">8,000</b> smallholder farmers, half of them women.{" "}
-                <b className="font-normal">400</b> businesses led by women and youth work at every step of the value
-                chain, and more than <b className="font-normal">4,500</b> jobs have been created, half of them held by
-                women.
-              </p>
-            </div>
-            <Photo
-              photo={photos.splitting}
-              className="lg:col-span-5"
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              aspect="aspect-[4/3] lg:aspect-[4/5]"
-              caption="Women splitting bamboo culms into strips"
-            />
-          </div>
-        </Panel>
-
-        {/* 5. The projects, each told as a short story beside its photograph. */}
+        {/* 4. The projects, each told as a short story beside its photograph. */}
         <section aria-labelledby="projects" className="pt-[clamp(1rem,3vw,2rem)] pb-[clamp(2.5rem,5vw,4.5rem)]">
           <ProjectStories
             header={
               <>
-                <Chapter n={5}>The projects</Chapter>
+                <Chapter n={4}>The projects</Chapter>
                 <h2 id="projects" className="serif t-h2 mt-4">
                   Our projects
                 </h2>
@@ -183,11 +156,11 @@ export default function Home() {
           />
         </section>
 
-        {/* 6. What a buyer receives, set as the certificates themselves. */}
+        {/* 5. What a buyer receives, set as the certificates themselves. */}
         <Panel aria-labelledby="credits" className="band mt-[clamp(1rem,3vw,2rem)]">
           <div className="wrap grid gap-x-10 gap-y-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <Chapter n={6}>The credits</Chapter>
+              <Chapter n={5}>The credits</Chapter>
               <h2 id="credits" className="serif t-h2 mt-4 max-w-[16ch]">
                 Two kinds of credit from one stand of bamboo
               </h2>
@@ -202,12 +175,12 @@ export default function Home() {
           </div>
         </Panel>
 
-        {/* 7. Your part: three ways in, and who is already working with us. */}
+        {/* 6. Your part: three ways in, and who is already working with us. */}
         <section aria-labelledby="work-with-us" className="band relative isolate overflow-clip bg-mist">
           <LeafShadow className="-right-24 -bottom-16 h-[115%]" flip tilt={6} strength={0.09} />
           <div className="wrap grid gap-x-10 gap-y-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <Chapter n={7}>Your part</Chapter>
+              <Chapter n={6}>Your part</Chapter>
               <h2 id="work-with-us" className="serif t-h2 mt-4">
                 Work with us
               </h2>
