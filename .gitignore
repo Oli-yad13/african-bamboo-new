@@ -4,3 +4,9 @@ Thumbs.db
 node_modules/
 .next/
 out/
+
+# Local tool state and regenerable intermediates
+.histori/
+web/scripts/.atmos/
+.env*
+.vercel

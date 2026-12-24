@@ -20,10 +20,10 @@
     {
       "num": "01",
       "slot": "approach_01",
-      "title": "Regenerative Agroforestry",
+      "title": "Regenerative agroforestry",
       "problemTitle": "Fragmented, degrading highlands",
       "problemText": "Smallholder farm plot size of an average 0.5 hectares, fragmented land tenure, land is farmed continuously without fallow and little tree cover, leaving soils eroded, nutrient-depleted and unable to hold water. Without a site-specific planting structure, Afromontane landscapes degrade faster than they can be restored.",
-      "solutionLabel": "Productivity-based Planting Models:",
+      "solutionLabel": "Productivity-based planting models:",
       "solutionParagraphs": [
         "We design planting models around farm productivity and the landscape’s soil and water systems. Native highland bamboo and indigenous trees are integrated into existing crop and livestock systems, so the same hectare produces food, timber, and certified forest carbon credits."
       ]
@@ -31,7 +31,7 @@
     {
       "num": "02",
       "slot": "approach_02",
-      "title": "Forest-Residue-Based Biofertilizer",
+      "title": "Forest-residue-based biofertilizer",
       "problemTitle": "Degraded acidic soils, diminishing returns",
       "problemText": "Continuous cropping, burned residues and heavy synthetic fertilizer use have left highland soils acidic and stripped of nutrients and organic carbon. Each season smallholder farmers apply more to hold yields steady, driving costs up while productivity falls, and the soil carbon that could be rebuilt goes unmeasured.",
       "solutionLabel": "Biochar-driven soil restoration:",
@@ -42,7 +42,7 @@
     {
       "num": "03",
       "slot": "approach_03",
-      "title": "Natural Fiber Technology",
+      "title": "Natural fiber technology",
       "problemTitle": "A high-value material without a market",
       "problemText": "Bamboo is traded globally as a high-value construction material, yet across the Afromontane Arc it is still treated as a low-grade alternative to conventional timber. Without local processing standards or established markets, a fast-growing, renewable fiber stays undervalued and underused.",
       "solutionLabel": "Low-carbon manufacturing technology:",
@@ -57,7 +57,7 @@
       "id": 1,
       "code": "Solution 01",
       "slot": "solution_01",
-      "title": "Permanence Through Community-Led Agroforestry",
+      "title": "Permanence through community-led agroforestry",
       "shortIntro": "We aggregate fragmented smallholders, youth and women into organized, community-led producer and formulator groups.",
       "fullIntro": "We aggregate fragmented smallholders, youth and women into organized, community-led producer and formulator groups. We provide them with site-specific planting designs and inputs, technical training, digitized and traceable farm plots, and the market links that make them bankable.",
       "mechanisms": [
@@ -92,7 +92,7 @@
       "id": 2,
       "code": "Solution 02",
       "slot": "solution_02",
-      "title": "Bio-waste to Healthy Soils",
+      "title": "Bio-waste to healthy soils",
       "shortIntro": "We carry out silviculture activities on smallholder plots, selectively harvesting up to 25% to restore agroforest health and productivity.",
       "fullIntro": "We carry out silviculture activities on smallholder plots, selectively harvesting up to 25% to restore agroforest health and productivity. The aggregated green waste is converted in closed-loop, retort-based pyrolysis plants into biochar, restoring soil, and establishing an affordable biofertilizer market.",
       "mechanisms": [
@@ -137,7 +137,7 @@
       "id": 3,
       "code": "Solution 03",
       "slot": "solution_03",
-      "title": "Bio-composite Manufacturing Platform",
+      "title": "Bio-composite manufacturing platform",
       "shortIntro": "We deploy a proprietary advanced manufacturing platform that turns bio-based resources into high-performance natural fiber composites for construction materials.",
       "fullIntro": "We deploy a proprietary advanced manufacturing platform that turns bio-based resources into high-performance natural fiber composites for construction materials.",
       "benchmarks": [
@@ -218,7 +218,7 @@
       "code": "01/03",
       "slot": "project_01",
       "location": "SIDAMA & OROMIA, ETHIOPIA",
-      "title": "Community-Led Agroforestry",
+      "title": "Community-led agroforestry",
       "description": "Smallholder farmers, youth and women are organized into community-led producer groups that restore degraded highland plots with native bamboo and indigenous trees. Every plot is mapped and monitored, linking farmers to carbon and timber markets.",
       "chips": [
         "Species: Highland bamboo and indigenous trees",
@@ -240,7 +240,7 @@
       "code": "02/03",
       "slot": "project_02",
       "location": "SIDAMA, ETHIOPIA",
-      "title": "Biochar Biofertilizer",
+      "title": "Biochar biofertilizer",
       "description": "Selective harvesting restores poorly managed smallholder bamboo, and the green waste is turned into biochar in closed-loop retort pyrolysis plants run by local enterprises. The biochar returns to the same farms as an affordable biofertilizer for acidic highland soils.",
       "chips": [
         "Feedstock: Bamboo green waste",
@@ -262,7 +262,7 @@
       "code": "03/03",
       "slot": "project_03",
       "location": "HAWASSA, ETHIOPIA",
-      "title": "Bio-Composite Manufacturing",
+      "title": "Bio-composite manufacturing",
       "description": "Our advanced manufacturing platform turns highland bamboo into high-performance natural fiber composite boards for construction, made with a low-carbon process at standardized quality.",
       "chips": [
         "Feedstock: Highland bamboo",

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/Footer.tsx"
+        ],
+        "createdAt": "2026-12-24T12:32:52.094Z",
+        "reason": "agent: <img {...rest}> gets src from next/image getImageProps (documented art-direction pattern), not empty"
+      }
+    ]
+  }
+}

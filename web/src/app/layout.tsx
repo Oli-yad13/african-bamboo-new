@@ -1,60 +1,54 @@
-import type { Metadata, Viewport } from 'next';
-import './globals.css';
-import { SiteProvider } from '@/components/SiteProvider';
-import { SiteHeader } from '@/components/SiteHeader';
-import { SiteFooter } from '@/components/SiteFooter';
-import { ScrollChoreography } from '@/components/ScrollChoreography';
-import { PageTransition } from '@/components/PageTransition';
-import { BambooScrollThread } from '@/components/BambooScrollThread';
-import { SmoothScroll } from '@/components/SmoothScroll';
+import type { Metadata, Viewport } from "next";
+import { Hedvig_Letters_Serif, Playpen_Sans, Schibsted_Grotesk } from "next/font/google";
+import "./globals.css";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { site } from "@/content/site";
+
+const text = Schibsted_Grotesk({ variable: "--font-text", subsets: ["latin"] });
+const display = Hedvig_Letters_Serif({ variable: "--font-display", subsets: ["latin"], axes: ["opsz"] });
+const note = Playpen_Sans({ variable: "--font-note", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
-    default: 'African Bamboo — Nature-Based Economies in the Eastern Afromontane Arc',
-    template: '%s — African Bamboo'
+    default: `${site.name}: nature-based economies in the Eastern Afromontane Arc`,
+    template: `%s | ${site.name}`,
   },
-  description:
-    'Building nature-based economies that create higher-value markets across the Eastern Afromontane Arc through regenerative agroforestry, forest-residue-based biofertilizer, and bio-composites.',
+  description: site.description,
+  applicationName: site.name,
+  icons: { icon: "/brand/ab-mark.svg" },
   openGraph: {
-    type: 'website',
-    title: 'African Bamboo — Nature-Based Economies in the Eastern Afromontane Arc',
-    description:
-      'Regenerative agroforestry, forest-residue-based biofertilizer, and industrial bio-composite manufacturing across the Eastern Afromontane Arc.'
+    type: "website",
+    siteName: site.name,
+    title: site.name,
+    description: site.description,
+    images: [{ url: "/photos/bamboo-transport.webp", width: 2400, height: 1578 }],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'African Bamboo — Nature-Based Economies',
-    description: 'Building nature-based economies that create higher-value markets in the Eastern Afromontane Arc.'
-  }
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#071A36'
+  themeColor: "#ffffff",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Nunito:wght@300;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body>
-        <a href="#app-root" className="skip-link">Skip to content</a>
-        <SiteProvider>
-          <ScrollChoreography />
-          <SmoothScroll />
-          <BambooScrollThread />
-          <SiteHeader />
-          <main id="app-root">
-            <PageTransition>{children}</PageTransition>
-          </main>
-          <SiteFooter />
-        </SiteProvider>
+    <html lang="en" className={`${text.variable} ${display.variable} ${note.variable} antialiased`}>
+      <body className="flex min-h-svh flex-col">
+        <a
+          href="#main"
+          className="link sr-only bg-paper px-3 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]"
+        >
+          Skip to content
+        </a>
+        <SmoothScroll />
+        <Header />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

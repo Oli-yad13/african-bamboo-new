@@ -1,127 +1,99 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { SITE_CONTENT } from '@/lib/content';
-import { MediaImage } from '@/components/MediaImage';
-import { ClosingCTA } from '@/components/ClosingCTA';
-import { SoilStrataComparisonPlate, BiocharLatticePlate } from '@/components/DraftingPlatesA';
-import { VascularFiberBundlePlate } from '@/components/DraftingPlatesB';
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { PageIntro } from "@/components/PageIntro";
+import { LeafShadow } from "@/components/LeafShadow";
+import { Chapter } from "@/components/Chapter";
+import { StoryThread } from "@/components/StoryThread";
+import { HandArrow } from "@/components/HandArrow";
+import { Photo } from "@/components/Photo";
+import { approach, site, SKETCH_H, SKETCH_W, solutionArt, solutionShort, solutionSlug } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: 'Our Approach',
-  description: 'Three integrated pathways turning degraded highland ecosystems into resilient nature-based economies.'
+  title: "Our approach",
+  description: site.approachIntro,
 };
 
-const PORTFOLIO = [
-  ['01 · Forest Carbon', 'Verra VM0047 (ARR) native bamboo and indigenous tree integration.'],
-  ['02 · Soil Carbon & Biochar', 'Isometric durable carbon removal from closed-loop pyrolysis.'],
-  ['03 · Biofertilizer Market', 'Circular nutrient loop lowering input costs for highland farms.'],
-  ['04 · Natural Fiber IP', 'Low-carbon engineered scrimber boards and licensing platform.']
-];
-
-export default function OurApproachPage() {
+export default function ApproachPage() {
   return (
-    <div style={{ paddingTop: 'calc(var(--header-h) + 28px)', background: 'var(--paper)' }}>
-      {/* Editorial Intro */}
-      <section style={{ padding: 'clamp(56px,7vw,96px) 0', borderBottom: '1px solid var(--rule)' }}>
-        <div className="ab-container">
-          <div className="font-mono-label" style={{ color: 'var(--moss)', marginBottom: '14px' }}>Our approach</div>
-          <h1 style={{ fontSize: 'clamp(36px,5.2vw,70px)', fontWeight: 300, letterSpacing: '-0.032em', lineHeight: 1.04, margin: '0 0 22px', maxWidth: '960px' }}>
-            Three pathways forming one <span className="font-serif-it">diversified, de-risked</span> value chain.
-          </h1>
-          <p style={{ fontSize: '18px', color: 'var(--umber)', maxWidth: '720px', lineHeight: 1.65, margin: 0 }}>
-            We build agroforestry-to-market value chains that integrate regenerative agroforestry, forest and soil carbon, biofertilizer and manufacturing technology into independently bankable pathways.
-          </p>
-        </div>
-      </section>
+    <>
+      <PageIntro title="Three pathways, one de-risked value chain" lede={site.approachIntro} />
 
-      {/* Hairline Magazine Chapters */}
-      <section style={{ padding: 'clamp(56px,7vw,96px) 0' }}>
-        <div className="ab-container" style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(72px,8vw,112px)' }}>
-          {SITE_CONTENT.approach.map((item, idx) => (
-            <article
-              key={item.num}
-              data-reveal
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                gap: 'clamp(32px, 4vw, 64px)',
-                paddingTop: idx === 0 ? 0 : 'clamp(56px,6vw,84px)',
-                borderTop: idx === 0 ? 'none' : '1px solid var(--rule)',
-                alignItems: 'start'
-              }}
+      <StoryThread>
+        {/* Each pathway as a short chapter: what is wrong in the landscape, then what we do about it. */}
+        {approach.map((a, i) => {
+          const id = i + 1;
+          const art = solutionArt[id];
+          return (
+            <section
+              key={a.title}
+              aria-labelledby={`pathway-${id}`}
+              className="relative isolate overflow-clip pb-[clamp(3.5rem,7vw,6.5rem)] first:pt-[clamp(1rem,3vw,2rem)]"
             >
-              {/* Left chapter header + fine-line art (no sticky!) */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-                <div>
-                  <div className="font-mono-label" style={{ color: 'var(--moss)', marginBottom: '10px' }}>Pathway {item.num}</div>
-                  <h2 style={{ fontSize: 'clamp(28px,3.4vw,44px)', fontWeight: 300, letterSpacing: '-0.028em', lineHeight: 1.08, margin: 0 }}>
-                    {item.title}
+              {id === 2 && <LeafShadow variant="contour" className="-top-10 -left-40 h-[110%]" tilt={-6} strength={0.05} />}
+              <div className="wrap grid gap-x-10 gap-y-10 lg:grid-cols-12">
+                <div className="lg:col-span-5">
+                  <div className="mix-blend-multiply lg:sticky lg:top-28">
+                    <Image
+                      src={art.sketch.src}
+                      alt={art.sketch.alt}
+                      width={SKETCH_W}
+                      height={SKETCH_H}
+                      sizes="(min-width: 1024px) 40vw, 100vw"
+                      className="h-auto w-full"
+                    />
+                    <Photo photo={art.photo} className="mt-6 hidden lg:block" sizes="36vw" aspect="aspect-[16/9]" />
+                  </div>
+                </div>
+
+                <div className="lg:col-span-6 lg:col-start-7">
+                  <Chapter n={id}>{a.title}</Chapter>
+                  <h2 id={`pathway-${id}`} className="serif t-h2 mt-4 max-w-[20ch]">
+                    {a.problemTitle}
                   </h2>
-                </div>
+                  <p className="prose-line mt-5 text-mute">{a.problemText}</p>
 
-                <div style={{ width: '100%' }}>
-                  {idx === 0 && <SoilStrataComparisonPlate />}
-                  {idx === 1 && <BiocharLatticePlate />}
-                  {idx === 2 && <VascularFiberBundlePlate />}
-                </div>
-              </div>
-
-              {/* Right clean Problem -> Solution hairline comparison + field photo */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
-                <div style={{ paddingTop: '18px', borderTop: '1px solid var(--rule)' }}>
-                  <div className="font-mono-label" style={{ color: 'var(--clay)', marginBottom: '10px', fontSize: '9.5px' }}>
-                    01 · Problem — {item.problemTitle}
+                  <div className="mt-8 flex items-center gap-3 text-leaf">
+                    <HandArrow className="h-10 w-12 shrink-0 rotate-[35deg]" />
+                    <p className="note">What we do about it</p>
                   </div>
-                  <p style={{ fontSize: '16px', color: 'var(--ink)', lineHeight: 1.72, margin: 0 }}>
-                    {item.problemText}
-                  </p>
-                </div>
 
-                <div style={{ paddingTop: '18px', borderTop: '1px solid var(--rule)' }}>
-                  <div className="font-mono-label" style={{ color: 'var(--moss)', marginBottom: '10px', fontSize: '9.5px' }}>
-                    02 · Solution — {item.solutionLabel.replace(/:$/, '')}
-                  </div>
-                  {item.solutionParagraphs.map((p, i) => (
-                    <p key={i} style={{ fontSize: '16px', color: 'var(--ink)', lineHeight: 1.72, margin: i === 0 ? 0 : '12px 0 0' }}>
-                      {p}
+                  <h3 className="serif mt-4 text-[clamp(1.45rem,2.2vw,2rem)] leading-[1.22] tracking-[-0.01em]">
+                    {a.solutionLabel.replace(/:\s*$/, "")}
+                  </h3>
+                  {a.solutionParagraphs.map((para) => (
+                    <p key={para.slice(0, 24)} className="prose-line mt-4">
+                      {para}
                     </p>
                   ))}
+                  <p className="mt-6">
+                    <Link href={solutionSlug(id)} className="link inline-flex min-h-11 items-center">
+                      {solutionShort[id]}
+                    </Link>
+                  </p>
                 </div>
-
-                <div className="photo-frame" style={{ aspectRatio: '16 / 9', borderRadius: '14px', overflow: 'hidden' }}>
-                  <MediaImage slotKey={item.slot} />
-                </div>
-
-                <Link href={`/solutions/${idx + 1}`} className="btn-dark" style={{ alignSelf: 'flex-start' }}>
-                  Explore Solution 0{idx + 1} →
-                </Link>
               </div>
-            </article>
-          ))}
-        </div>
-      </section>
+            </section>
+          );
+        })}
 
-      {/* Integrated Portfolio Matrix */}
-      <section data-reveal style={{ background: 'var(--ivory)', borderTop: '1px solid var(--rule)', padding: 'clamp(68px,8vw,108px) 0' }}>
-        <div className="ab-container">
-          <div style={{ maxWidth: '880px', marginBottom: '44px' }}>
-            <div className="font-mono-label" style={{ color: 'var(--umber)', marginBottom: '12px' }}>Integrated Portfolio</div>
-            <p style={{ fontSize: 'clamp(20px,2.4vw,29px)', fontWeight: 300, lineHeight: 1.42, margin: 0 }}>
-              Our value chain integrates forest and soil carbon, biochar and low-carbon technology into independently bankable pathways for smallholder producers and anchor enterprises, together forming a diversified, de-risked investment portfolio.
+        {/* 4. How the three pathways add up. */}
+        <section aria-labelledby="together" className="band relative isolate overflow-clip bg-mist">
+          <LeafShadow className="-bottom-16 -left-24 h-[120%]" tilt={-6} strength={0.09} />
+          <div className="wrap">
+            <Chapter n={4}>Together</Chapter>
+            <h2 id="together" className="sr-only">
+              Together
+            </h2>
+            <p className="serif t-statement mt-5 max-w-[34ch]">{site.portfolio}</p>
+            <p className="mt-8">
+              <Link href="/our-projects" className="link inline-flex min-h-11 items-center">
+                See the projects
+              </Link>
             </p>
           </div>
-          <div className="grid-4" style={{ borderTop: '1px solid var(--rule)', borderLeft: '1px solid var(--rule)' }}>
-            {PORTFOLIO.map(([t, d]) => (
-              <div key={t} style={{ padding: '28px', borderRight: '1px solid var(--rule)', borderBottom: '1px solid var(--rule)' }}>
-                <div className="font-mono-label" style={{ color: 'var(--moss)', marginBottom: '10px' }}>{t}</div>
-                <p style={{ fontSize: '14px', color: 'var(--umber)', lineHeight: 1.62, margin: 0 }}>{d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <ClosingCTA />
-    </div>
+        </section>
+      </StoryThread>
+    </>
   );
 }

@@ -1,5 +1,231 @@
-import { HomeView } from '@/components/HomeView';
+import Image from "next/image";
+import Link from "next/link";
+import { Photo } from "@/components/Photo";
+import { ValueChain } from "@/components/ValueChain";
+import { ProjectStories } from "@/components/ProjectStories";
+import { HeroBamboo } from "@/components/HeroBamboo";
+import { StoryThread } from "@/components/StoryThread";
+import { Chapter } from "@/components/Chapter";
+import { LeafShadow } from "@/components/LeafShadow";
+import { ScrubText } from "@/components/fx/ScrubText";
+import { HandArrow } from "@/components/HandArrow";
+import { partners, photos, site, SKETCH_H, SKETCH_W, sketches, solutionSlug } from "@/content/site";
+import { audiences, groupBy } from "@/content/format";
 
-export default function HomePage() {
-  return <HomeView />;
+/* The three structural gaps, in the client's words, and what was built for each. */
+const gaps = [
+  {
+    gap: "No technology",
+    built: "We developed the IP and manufacturing processes to produce high-performance structural materials from highland bamboo.",
+    sketch: sketches.press,
+    href: solutionSlug(3),
+    label: "Bio-composite manufacturing",
+  },
+  {
+    gap: "No landscape management systems",
+    built: "Native highland bamboo and indigenous trees are planted into existing crop and livestock systems, and every plot is mapped and monitored.",
+    sketch: sketches.plot,
+    href: solutionSlug(1),
+    label: "Community-led agroforestry",
+  },
+  {
+    gap: "No community infrastructure",
+    built: "Smallholder farmers, youth and women are organized into community-led producer groups that can be financed.",
+    sketch: sketches.cooperative,
+    href: "/our-approach",
+    label: "Our approach",
+  },
+];
+
+export default function Home() {
+  return (
+    <>
+      {/* The first screen: what African Bamboo builds, with a stand of highland
+          bamboo drawing itself out of the photograph of the land below. */}
+      <section className="relative overflow-hidden">
+        <div className="wrap grid lg:grid-cols-12 lg:gap-x-10">
+          <div className="pt-[clamp(2.5rem,6vw,5rem)] pb-[clamp(2rem,4vw,3.5rem)] lg:col-span-7">
+            <h1 className="serif t-hero max-w-[22ch]">
+              We build nature‑based economies that create higher‑value markets in the Eastern Afromontane Arc.
+            </h1>
+            <p className="mt-7 max-w-[46ch] text-mute">{site.mission}</p>
+          </div>
+          <div className="relative hidden lg:col-span-5 lg:block" aria-hidden="true">
+            <HeroBamboo className="absolute right-[-4%] bottom-0 h-[122%] w-auto max-w-none" />
+          </div>
+        </div>
+      </section>
+
+      <figure className="relative px-[clamp(0.75rem,1.5vw,1.5rem)]">
+        <Photo
+          photo={photos.transport}
+          priority
+          sizes="100vw"
+          frame
+          aspect="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]"
+          position="50% 62%"
+        />
+        <figcaption className="wrap mt-4 flex items-start gap-3">
+          <HandArrow className="mt-[-1.4rem] h-10 w-12 shrink-0 text-leaf" />
+          <span className="note">Transporting bamboo culms in rural Ethiopia</span>
+        </figcaption>
+      </figure>
+
+      <StoryThread>
+        {/* 1. Where the culm grows, and why it earned nothing. */}
+        <section aria-labelledby="land" className="band relative isolate overflow-clip">
+          <LeafShadow className="-top-10 -left-40 h-[100%]" tilt={-10} />
+          <div className="wrap grid items-center gap-x-10 gap-y-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <Chapter n={1}>The land</Chapter>
+              <h2 id="land" className="sr-only">
+                The land
+              </h2>
+              <ScrubText
+                className="serif t-statement mt-5 max-w-[30ch]"
+                text="Ethiopia holds 67% of the Afromontane Arc, a vast highland bamboo resource that generated almost no economic return for the communities living alongside it. The problem was never the resource."
+              />
+            </div>
+            <Photo
+              photo={photos.harvest}
+              className="lg:col-span-5"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              aspect="aspect-[4/5] lg:aspect-[5/6]"
+              position="35% 50%"
+              caption="Harvesting highland bamboo"
+            />
+          </div>
+        </section>
+
+        {/* 2. The three gaps, and what was built for each. */}
+        <section aria-labelledby="gap" className="relative isolate overflow-clip pb-[clamp(3.5rem,7vw,6.5rem)]">
+          <LeafShadow variant="contour" className="-top-10 -right-40 h-[130%]" flip tilt={4} strength={0.06} />
+          <div className="wrap">
+            <Chapter n={2}>The gap</Chapter>
+            <h2 id="gap" className="serif t-h2 mt-4 max-w-[26ch]">
+              It was the structural gaps. Since 2012 we have been building all three.
+            </h2>
+            <ol className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-x-10 gap-y-12 md:grid-cols-3">
+              {gaps.map((g) => (
+                <li key={g.gap} className="flex flex-col">
+                  <Image
+                    src={g.sketch.src}
+                    alt={g.sketch.alt}
+                    width={SKETCH_W}
+                    height={SKETCH_H}
+                    sizes="(min-width: 768px) 30vw, 100vw"
+                    className="h-auto w-full mix-blend-multiply"
+                  />
+                  <h3 className="t-h3 mt-5 border-t border-line pt-5">{g.gap}</h3>
+                  <p className="mt-2 text-mute">{g.built}</p>
+                  <p className="mt-auto pt-4">
+                    <Link href={g.href} className="link inline-flex min-h-11 items-center">
+                      {g.label}
+                    </Link>
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* 3. The culm's road, from plot to board. */}
+        <ValueChain />
+
+        {/* 4. Who the chain reaches, as the client states it. */}
+        <section aria-labelledby="reach" className="band">
+          <div className="wrap grid items-center gap-x-10 gap-y-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <Chapter n={4}>The people</Chapter>
+              <h2 id="reach" className="sr-only">
+                Who the chain reaches
+              </h2>
+              <p className="serif t-statement mt-5">
+                Today, <b className="font-normal">70</b> cooperatives across Oromia and Sidama bring together about{" "}
+                <b className="font-normal">8,000</b> smallholder farmers, half of them women.{" "}
+                <b className="font-normal">400</b> businesses led by women and youth work at every step of the value
+                chain, and more than <b className="font-normal">4,500</b> jobs have been created, half of them held by
+                women.
+              </p>
+            </div>
+            <Photo
+              photo={photos.splitting}
+              className="lg:col-span-5"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              aspect="aspect-[4/3] lg:aspect-[4/5]"
+              caption="Women splitting bamboo culms into strips"
+            />
+          </div>
+        </section>
+
+        {/* 5. The projects, each told as a short story beside its photograph. */}
+        <section aria-labelledby="projects" className="pt-[clamp(1rem,3vw,2rem)] pb-[clamp(2.5rem,5vw,4.5rem)]">
+          <ProjectStories
+            header={
+              <>
+                <Chapter n={5}>The projects</Chapter>
+                <h2 id="projects" className="serif t-h2 mt-4">
+                  Our projects
+                </h2>
+                <p className="mt-5 max-w-[52ch] text-mute">{site.projectsIntro}</p>
+              </>
+            }
+          />
+        </section>
+
+        {/* 6. Your part: three ways in, and who is already working with us. */}
+        <section aria-labelledby="work-with-us" className="band relative isolate overflow-clip bg-mist">
+          <LeafShadow className="-right-24 -bottom-16 h-[115%]" flip tilt={6} strength={0.09} />
+          <div className="wrap grid gap-x-10 gap-y-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <Chapter n={6}>Your part</Chapter>
+              <h2 id="work-with-us" className="serif t-h2 mt-4">
+                Work with us
+              </h2>
+              <p className="mt-5 max-w-[34ch] text-mute">
+                Tell us who you are and what you are looking for, and the right person on our team will get back to
+                you.
+              </p>
+            </div>
+            <dl className="lg:col-span-8">
+              {audiences.map((a) => (
+                <div
+                  key={a.role}
+                  className="grid gap-x-8 gap-y-1 border-t border-ink/15 py-6 last:border-b sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+                >
+                  <dt>
+                    <Link
+                      href={`/contact-us?role=${encodeURIComponent(a.role)}`}
+                      className="link t-h3 inline-flex min-h-11 items-center"
+                    >
+                      {a.title}
+                    </Link>
+                  </dt>
+                  <dd className="text-mute sm:pt-2">{a.line}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="lg:col-span-12 lg:mt-8">
+              <h2 id="partners" className="t-h3">
+                Already working with us
+              </h2>
+              <div className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+                {groupBy(partners, (p) => p.cat).map(([cat, list]) => (
+                  <div key={cat}>
+                    <h3 className="t-small border-b border-ink/15 pb-3 text-mute">{cat}</h3>
+                    <ul className="mt-3 space-y-1.5">
+                      {list.map((p) => (
+                        <li key={p.name}>{p.name}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </StoryThread>
+    </>
+  );
 }
