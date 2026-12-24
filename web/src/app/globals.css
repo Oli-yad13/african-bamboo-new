@@ -532,3 +532,250 @@ html.lenis body {
     mask-image: none;
   }
 }
+
+/* cop-32 */
+/* The hero drawing fills its column; its hand-written labels stay whole. */
+@media (min-width: 1024px) {
+  .cop-hero {
+    min-height: min(calc(100svh - 4.3rem), 58rem);
+  }
+}
+
+/* The beam's way. At rest: the steps one after another, two to a row on
+   wide screens. Running (set by script): held on screen and slid sideways. */
+.cop-route {
+  display: none;
+}
+.cop-track {
+  display: grid;
+  gap: clamp(3rem, 8vw, 5rem) clamp(2rem, 4vw, 4rem);
+  width: 100%;
+  max-width: 92.5rem;
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+@media (min-width: 1024px) {
+  .cop-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.cop-caption {
+  margin-top: 1.25rem;
+}
+.cop-arrival {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 20rem;
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+  border-radius: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+@media (min-width: 1024px) {
+  .cop-arrival {
+    min-height: 24rem;
+  }
+}
+
+.cop-journey[data-run] {
+  --frame-w: min(54vw, calc((100svh - var(--cop-top, 4.3rem) - 17rem) * 16 / 9));
+}
+.cop-journey[data-run] .cop-stage {
+  position: sticky;
+  top: var(--cop-top, 4.3rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.75rem, 4svh, 3rem);
+  height: calc(100svh - var(--cop-top, 4.3rem));
+  overflow: clip;
+}
+.cop-journey[data-run] .cop-route {
+  display: block;
+}
+.cop-journey[data-run] .cop-track {
+  display: flex;
+  gap: 7vw;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  padding-inline: max(clamp(1.25rem, 4vw, 4rem), calc((100vw - 92.5rem) / 2 + 4rem));
+  will-change: transform;
+}
+.cop-journey[data-run] .cop-step {
+  width: var(--frame-w);
+  flex: none;
+}
+/* The arrival takes the same 16:9 sheet as the sketches before it. */
+.cop-journey[data-run] .cop-arrival {
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+}
+.cop-arrival .t-statement {
+  font-size: clamp(1.5rem, 2.3vw, 2.4rem);
+}
+
+/* Light type over the photograph's paler fields: a soft navy shadow, no box. */
+.cop-on-photo {
+  text-shadow: 0 1px 14px rgb(10 26 62 / 0.6), 0 0 2px rgb(10 26 62 / 0.4);
+}
+.cop-on-photo .chapter-mark {
+  color: rgb(255 255 255 / 0.86);
+}
+
+/* The stops on the route, and the culm that rides it. */
+.cop-stop {
+  transform: translateX(-50%);
+}
+.cop-stop-ring {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 1.4px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  transform: translate(-50%, -50%);
+  transition: background-color 300ms ease;
+}
+.cop-stop-label {
+  position: absolute;
+  top: 1.1rem;
+  left: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 1.05rem;
+  color: var(--mute);
+  transition: color 300ms ease;
+}
+.cop-stop[data-on] .cop-stop-ring {
+  background: var(--pen-orange);
+  border-color: var(--pen-orange);
+}
+.cop-stop[data-on] .cop-stop-label {
+  color: var(--ink);
+}
+.cop-stop:first-of-type .cop-stop-label {
+  transform: none;
+}
+.cop-stop:last-of-type .cop-stop-label {
+  transform: translateX(-100%);
+}
+.cop-culm {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 2.6rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, transparent 47%, var(--paper) 47% 53%, transparent 53%),
+    var(--ink);
+  transform: translate(-50%, -50%) rotate(-4deg);
+  box-shadow: 0 3px 8px -3px rgb(10 26 62 / 0.45);
+}
+
+/* What a pledge builds: a ruled line with a node per item, each stretch of
+   the build bracketed in the pen. Vertical on phones, across on wide screens. */
+.cop-phase {
+  position: relative;
+  padding: 0 0 2rem 2rem;
+  border-left: 1px solid var(--line);
+}
+.cop-phase:last-child {
+  padding-bottom: 0;
+}
+.cop-phase-label {
+  margin-bottom: 1.25rem;
+  font-size: 1.15rem;
+}
+.cop-phase-label[data-tone="blue"] { color: var(--pen-blue); }
+.cop-phase-label[data-tone="red"] { color: var(--pen-red); }
+/* The orange pen, deepened toward the ink so the words read on paper. */
+.cop-phase-label[data-tone="orange"] { color: color-mix(in oklab, var(--pen-orange) 72%, var(--ink)); }
+.cop-phase-items {
+  display: grid;
+  gap: 1.75rem;
+}
+.cop-item {
+  position: relative;
+}
+.cop-node {
+  position: absolute;
+  top: 0.35rem;
+  left: calc(-2rem - 0.375rem - 0.5px);
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+}
+.cop-index {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--mute);
+}
+@media (min-width: 1024px) {
+  .cop-timeline {
+    display: grid;
+    grid-template-columns: repeat(var(--cop-cols), minmax(0, 1fr));
+  }
+  .cop-phase {
+    grid-column: span var(--span);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border-left: 0;
+  }
+  .cop-phase-label {
+    margin: 0 1.75rem 0 0;
+  }
+  .cop-phase-label::after {
+    content: "";
+    display: block;
+    height: 0.55rem;
+    margin-top: 0.6rem;
+    border: 1.5px solid currentColor;
+    border-bottom: 0;
+    border-radius: 5px 5px 0 0;
+  }
+  .cop-phase-items {
+    flex: 1;
+    grid-template-columns: repeat(var(--span), minmax(0, 1fr));
+    gap: 0;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .cop-item {
+    padding: 2.25rem 1.75rem 0 0;
+  }
+  .cop-node {
+    top: 0;
+    left: 0;
+    transform: translateY(-50%);
+  }
+}
+
+/* The pledge levels on navy: a ring that fills lime for the chosen one. */
+.cop-tier {
+  transition: background-color 160ms ease;
+}
+.cop-tier:hover {
+  background: rgb(255 255 255 / 0.04);
+}
+.cop-tier-ring {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1.5px solid var(--night-mute);
+  border-radius: 999px;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.cop-tier:hover .cop-tier-ring {
+  border-color: var(--paper);
+}
+.cop-tier[aria-pressed="true"] .cop-tier-ring {
+  border-color: var(--lime);
+  background: radial-gradient(circle, var(--lime) 0 42%, transparent 46%);
+}

@@ -1,4 +1,5 @@
 import type { IllustrationKey } from "@/content/illustrations";
+import type { photos } from "@/content/site";
 
 /**
  * The words of the home page path (chapter 3): one plot followed from seed to
@@ -15,8 +16,10 @@ export const storyIntro = {
 export type StoryChapter = {
   title: string;
   body: string;
-  /** The drawing for this step (src/content/illustrations.ts). */
-  art: IllustrationKey;
+  /** The sketch for this step (src/content/illustrations.ts), or a photo
+   * where the sketch would repeat; the closing step has neither. */
+  art?: IllustrationKey;
+  photo?: keyof typeof photos;
   facts: { value: string; label: string }[];
 };
 
@@ -30,7 +33,7 @@ export const storyChapters: StoryChapter[] = [
   },
   {
     title: "The same hectare, many harvests",
-    art: "grove",
+    photo: "farmers",
     body:
       "Native highland bamboo and indigenous trees are planted among the crops and livestock already there. Roots hold the soil, the canopy holds the rain, and one hectare yields food, timber and certified forest carbon.",
     facts: [{ value: "VM0047", label: "Verra standard for the carbon project" }],
@@ -69,7 +72,6 @@ export const storyChapters: StoryChapter[] = [
   },
   {
     title: "Restored landscapes, lasting income",
-    art: "ridge",
     body:
       "Each step is its own bankable pathway: forest and soil carbon, biochar and low-carbon technology. Together they make the restoration pay for itself.",
     facts: [],

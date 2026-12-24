@@ -4,16 +4,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Chapter } from "@/components/Chapter";
-import { illustrations, notes } from "@/content/illustrations";
+import { illustrations } from "@/content/illustrations";
+import { photos } from "@/content/site";
 import { storyChapters, storyIntro } from "@/content/story";
 
 /**
- * Chapter 3: one plot followed from seed to structure, in six artist
- * drawings. Each drawing inks itself once as it comes into view (a soft
- * wipe, then still) and its handwritten notes follow; nothing is pinned and
- * nothing replays. Without script or with reduced motion, the drawings are
- * simply there.
+ * Chapter 3: one plot followed from seed to structure, in the hand-drawn
+ * sketches (one step a photo, where the sketch would repeat). Each sketch
+ * draws itself once as it comes into view (a soft wipe, then still); nothing
+ * is pinned and nothing replays. The closing step runs across both columns
+ * as the line the path arrives at. Without script or with reduced motion,
+ * everything is simply there.
  */
+const closing = storyChapters.find((s) => !s.art && !s.photo);
+const steps = storyChapters.filter((s) => s !== closing);
+
 export function HomePath() {
   const root = useRef<HTMLElement>(null);
 
@@ -52,32 +57,34 @@ export function HomePath() {
         {/* Two loose columns, the right one dropped half a step, like pages
             of a field book laid side by side. */}
         <ol className="mt-[clamp(2rem,4vw,3.5rem)] grid gap-x-[clamp(2rem,5vw,5.5rem)] gap-y-12 md:grid-cols-2 md:pb-[clamp(5rem,11vw,10rem)]">
-          {storyChapters.map((s, i) => {
-            const art = illustrations[s.art];
-            const marks = notes[s.art] ?? [];
+          {steps.map((s, i) => {
+            const art = s.art ? illustrations[s.art] : null;
+            const photo = s.photo ? photos[s.photo] : null;
             return (
               <li key={s.title} className="md:even:translate-y-[clamp(5rem,11vw,10rem)]">
-                <figure data-ink="" className="home-ink relative aspect-[3/2]">
-                  <Image
-                    src={art.src}
-                    alt={art.alt}
-                    width={art.w}
-                    height={art.h}
-                    sizes="(min-width: 768px) 46vw, 100vw"
-                    className="home-ink-art h-auto w-full"
-                  />
-                  {marks.map((m, k) => (
-                    <span
-                      key={m.text}
-                      aria-hidden="true"
-                      className="home-ink-note note"
-                      data-tone={m.tone}
-                      style={{ left: `${m.x}%`, top: `${m.y}%`, "--k": k } as React.CSSProperties}
-                    >
-                      {m.text}
-                    </span>
-                  ))}
-                </figure>
+                {art && (
+                  <figure data-ink="" className="home-ink relative">
+                    <Image
+                      src={art.src}
+                      alt={art.alt}
+                      width={art.w}
+                      height={art.h}
+                      sizes="(min-width: 768px) 46vw, 100vw"
+                      className="home-ink-art h-auto w-full"
+                    />
+                  </figure>
+                )}
+                {photo && (
+                  <figure className="relative aspect-[16/9] overflow-hidden rounded-[clamp(1rem,1.8vw,1.5rem)]">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(min-width: 768px) 46vw, 100vw"
+                      className="object-cover"
+                    />
+                  </figure>
+                )}
 
                 <div className="mt-3 grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 border-t border-rule pt-5">
                   <span aria-hidden="true" className="note text-[1.75rem] leading-none text-[var(--pen-red)]">
@@ -98,19 +105,29 @@ export function HomePath() {
                         ))}
                       </dl>
                     )}
-                    {i === storyChapters.length - 1 && (
-                      <p className="mt-5">
-                        <Link href="/our-approach" className="link inline-flex min-h-11 items-center">
-                          Our approach
-                        </Link>
-                      </p>
-                    )}
                   </div>
                 </div>
               </li>
             );
           })}
         </ol>
+
+        {closing && (
+          <div className="mt-[clamp(3rem,6vw,5rem)] grid gap-x-10 gap-y-5 border-t border-rule pt-[clamp(1.75rem,3vw,2.5rem)] lg:grid-cols-12">
+            <p aria-hidden="true" className="note text-[1.75rem] leading-none text-[var(--pen-red)] lg:col-span-1">
+              {storyChapters.length}
+            </p>
+            <h3 className="serif t-statement max-w-[20ch] lg:col-span-6">{closing.title}</h3>
+            <div className="lg:col-span-5">
+              <p className="max-w-[46ch] text-mute">{closing.body}</p>
+              <p className="mt-5">
+                <Link href="/our-approach" className="link inline-flex min-h-11 items-center">
+                  Our approach
+                </Link>
+              </p>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

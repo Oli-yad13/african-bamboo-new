@@ -1,52 +1,39 @@
 /**
- * The artist-drawn ink illustrations: fine navy pen line on a transparent
- * ground, all 3:2 at 1600 x 1067, in public/illustrations/. One set, drawn
- * once, used across the site. Handwritten notes are laid over them as text
- * (see `notes`), never baked into the image.
+ * The hand-drawn sketches: wobbly pen line with soft colour and the labels
+ * written in by hand, lifted off their paper onto a transparent ground, all
+ * trimmed to the drawing, in public/illustrations/. One set, used across the site.
+ * ridge, plot and grove are the same agroforestry sketch: use one per page.
  */
 
 export type Illustration = { src: string; alt: string; w: number; h: number };
 
-const ill = (name: string, alt: string): Illustration => ({
-  src: `/illustrations/${name}.webp`,
+const ill = (name: string, w: number, h: number, alt: string): Illustration => ({
+  src: `/illustrations/${name}-sketch.webp`,
   alt,
-  w: 1600,
-  h: 1067,
+  w,
+  h,
 });
 
+const agroforestry = ill(
+  "agroforestry",
+  824,
+  593,
+  "A half-hectare plot of eroded soil restored with bamboo and trees, roots holding water, food and carbon growing on it",
+);
+
 export const illustrations = {
-  ridge: ill("ridge", "A highland ridge with a stand of bamboo on its crest and terraced fields below"),
-  plot: ill("plot", "A farmer marking out a half-hectare plot of tired soil, with seedlings ready to plant"),
-  grove: ill("grove", "Bamboo and indigenous trees growing among maize and crops, roots holding the soil"),
-  kiln: ill("kiln", "A farmer carrying harvested culms past a closed-loop biochar kiln and sacks of biochar"),
-  press: ill("press", "A bamboo board press with stacked engineered boards and a small timber-framed house"),
-  cooperative: ill("cooperative", "A cooperative of farmers, women and men, standing together beside young bamboo"),
-  pavilion: ill("pavilion", "An open pavilion built from engineered bamboo, with people gathering under its roof"),
-  exchange: ill("exchange", "People from two continents around a table, sharing samples of bamboo and soil"),
+  ridge: agroforestry,
+  plot: agroforestry,
+  grove: agroforestry,
+  kiln: ill("biochar", 1004, 574, "A farmer feeding bamboo residue into a biochar kiln, the biochar going back to the soil as soil carbon"),
+  press: ill("scrimber-press", 939, 424, "Raw bamboo culms going through a press and coming out as a structural beam, at half the energy and twice the output"),
+  cooperative: ill("cooperative-aggregation", 1093, 644, "Farmers carrying bamboo from their plots to a cooperative, where it is weighed, mapped and linked to market"),
+  pavilion: ill("pavilion", 955, 501, "A woven bamboo pavilion in Addis Ababa for COP32, built from highland bamboo"),
+  exchange: ill("exchange", 784, 555, "Two people on either side of a valley passing research and field craft to each other along a line"),
 };
 
 export type IllustrationKey = keyof typeof illustrations;
 
-/** Handwritten notes for each drawing, in % of its box. Words from the site copy only. */
-export const notes: Partial<Record<IllustrationKey, { text: string; x: number; y: number; tone?: "red" | "orange" | "blue" }[]>> = {
-  ridge: [{ text: "highland bamboo", x: 74, y: 16, tone: "blue" }],
-  plot: [
-    { text: "planting design", x: 72, y: 26, tone: "blue" },
-    { text: "tired soil", x: 50, y: 95, tone: "red" },
-  ],
-  grove: [
-    { text: "timber", x: 52, y: 6 },
-    { text: "forest carbon", x: 82, y: 18, tone: "blue" },
-    { text: "food", x: 84, y: 50 },
-    { text: "roots hold the rain", x: 30, y: 96, tone: "blue" },
-  ],
-  kiln: [
-    { text: "25% at most", x: 14, y: 12, tone: "red" },
-    { text: "closed-loop kiln", x: 66, y: 22, tone: "blue" },
-    { text: "biochar back to the soil", x: 84, y: 52, tone: "orange" },
-  ],
-  press: [
-    { text: "⅓ less resin", x: 31, y: 13, tone: "blue" },
-    { text: "outperforms hardwood", x: 85, y: 64, tone: "red" },
-  ],
-};
+/** Handwritten notes over a drawing, in % of its box. The sketches carry their
+ * own hand-written labels, so none are laid over them. */
+export const notes: Partial<Record<IllustrationKey, { text: string; x: number; y: number; tone?: "red" | "orange" | "blue" }[]>> = {};
