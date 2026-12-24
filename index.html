@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>African Bamboo — Nature-Based Economies in the Eastern Afromontane Arc</title>
+  <meta name="description" content="Building nature-based economies that create higher-value markets across the Eastern Afromontane Arc through regenerative agroforestry, forest-residue-based biofertilizer, and bio-composites." />
+  <meta name="theme-color" content="#071A36" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="African Bamboo — Nature-Based Economies in the Eastern Afromontane Arc" />
+  <meta property="og:description" content="Regenerative agroforestry, forest-residue-based biofertilizer, and industrial bio-composite manufacturing across the Eastern Afromontane Arc." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="African Bamboo — Nature-Based Economies" />
+  <meta name="twitter:description" content="Building nature-based economies that create higher-value markets in the Eastern Afromontane Arc." />
+
+  <!-- Official African Bamboo Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23071A36'/%3E%3Cpolygon points='10,0 20,0 25,18 15,21' fill='%23F5F4EF'/%3E%3Cpolygon points='15.6,23.5 25.6,20.5 34.5,50 24.5,53' fill='%23F5F4EF'/%3E%3Cpolygon points='25.2,55.5 35.2,52.5 38,64 28,64' fill='%23F5F4EF'/%3E%3Cpath d='M34,47 C32,33 39,20 53,13 C52,27 46,39 34,47 Z' fill='%23F5F4EF'/%3E%3C/svg%3E" />
+
+  <!-- Non-blocking Fonts with clean local fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Nunito:wght@300;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Nunito:wght@300;800&display=swap" rel="stylesheet" /></noscript>
+
+  <!-- Self-contained Core Stylesheet (zero build step, zero external CSS dependency) -->
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <a href="#app-root" class="skip-link">Skip to content</a>
+
+  <div id="route-progress"></div>
+
+  <!-- Global Sticky Header -->
+  <header id="site-header" class="over-hero">
+    <!-- Dismissible Thryve-style Top Announcement Bar -->
+    <div id="top-announcement" class="hidden">
+      <div class="ab-container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;">
+        <a href="#cop32" style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <span style="width:6px;height:6px;border-radius:99px;background:#4ade80;flex-shrink:0;"></span>
+          <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">COP32 · Addis Ababa · 8–19 Nov 2027 — <span style="text-decoration:underline;text-underline-offset:4px;">Help us build the Bamboo Cloud Pavilion →</span></span>
+        </a>
+        <button type="button" id="dismiss-announcement" aria-label="Dismiss announcement" style="font-size:16px;opacity:0.7;padding:0 6px;">×</button>
+      </div>
+    </div>
+
+    <div class="ab-container header-inner">
+      <!-- Official African Bamboo Logo Lockup -->
+      <a href="#home" aria-label="African Bamboo Home" class="logo-lockup" style="display:inline-flex;align-items:center;flex-shrink:0;">
+        <!-- Full Horizontal Lockup (sm+) -->
+        <span class="brand-full" style="align-items:center;gap:10px;">
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="7" fill="currentColor" />
+            <polygon points="9,0 19,0 24.5,18 14.5,21" fill="var(--paper)" class="logo-cutout" />
+            <polygon points="15.2,23.5 25.2,20.5 34.4,50 24.4,53" fill="var(--paper)" class="logo-cutout" />
+            <polygon points="25.1,55.5 35.1,52.5 38.4,64 28.4,64" fill="var(--paper)" class="logo-cutout" />
+            <path d="M33.5,47.5 C31.5,33.5 38.5,20 53,13 C52,27.5 45.5,39.5 33.5,47.5 Z" fill="var(--paper)" class="logo-cutout" />
+          </svg>
+          <span style="display:flex;flex-direction:column;line-height:0.92;font-family:var(--font-brand);letter-spacing:-0.02em;">
+            <span style="font-weight:800;font-size:18px;">African</span>
+            <span style="font-weight:300;font-size:18px;">Bamboo</span>
+          </span>
+        </span>
+        <!-- Compact AB Monogram (mobile) -->
+        <span class="brand-mini" style="align-items:center;gap:7px;">
+          <svg width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="7" fill="currentColor" />
+            <polygon points="9,0 19,0 24.5,18 14.5,21" fill="var(--paper)" class="logo-cutout" />
+            <polygon points="15.2,23.5 25.2,20.5 34.4,50 24.4,53" fill="var(--paper)" class="logo-cutout" />
+            <polygon points="25.1,55.5 35.1,52.5 38.4,64 28.4,64" fill="var(--paper)" class="logo-cutout" />
+            <path d="M33.5,47.5 C31.5,33.5 38.5,20 53,13 C52,27.5 45.5,39.5 33.5,47.5 Z" fill="var(--paper)" class="logo-cutout" />
+          </svg>
+          <span style="display:flex;flex-direction:column;line-height:0.82;font-family:var(--font-brand);font-weight:800;font-size:13px;">
+            <span>A</span><span>B</span>
+          </span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#approach" data-nav="approach" class="nav-link">Our Approach</a>
+        <a href="#solutions/1" data-nav="solutions" class="nav-link">Solutions</a>
+        <a href="#projects" data-nav="projects" class="nav-link">Projects</a>
+        <a href="#about" data-nav="about" class="nav-link">About Us</a>
+        <a href="#insights" data-nav="insights" class="nav-link">Insights</a>
+        <a href="#cop32" data-nav="cop32" class="nav-link">COP32</a>
+        <a href="#contact" class="header-cta">Contact us</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button type="button" id="open-mobile-menu" class="mobile-toggle font-mono-label" style="padding:8px 14px;border:1px solid currentColor;border-radius:9999px;" aria-label="Open menu">
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" aria-hidden="true">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <span class="logo-on-dark" style="display:inline-flex;align-items:center;gap:10px;">
+        <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="7" fill="#F5F4EF" />
+          <polygon points="9,0 19,0 24.5,18 14.5,21" fill="#071A36" />
+          <polygon points="15.2,23.5 25.2,20.5 34.4,50 24.4,53" fill="#071A36" />
+          <polygon points="25.1,55.5 35.1,52.5 38.4,64 28.4,64" fill="#071A36" />
+          <path d="M33.5,47.5 C31.5,33.5 38.5,20 53,13 C52,27.5 45.5,39.5 33.5,47.5 Z" fill="#071A36" />
+        </svg>
+        <span style="font-family:var(--font-brand);font-size:17px;line-height:0.95;display:flex;flex-direction:column;">
+          <strong style="font-weight:800;">African</strong><span style="font-weight:300;">Bamboo</span>
+        </span>
+      </span>
+      <button type="button" id="close-mobile-menu" class="font-mono-label" style="padding:8px 14px;border:1px solid rgba(245,244,239,0.35);border-radius:9999px;">Close</button>
+    </div>
+    <nav style="display:flex;flex-direction:column;gap:14px;margin:32px 0;font-size:28px;font-weight:300;letter-spacing:-0.02em;">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#approach" class="mobile-link">Our Approach</a>
+      <a href="#solutions/1" class="mobile-link">Solution 01 · Agroforestry</a>
+      <a href="#solutions/2" class="mobile-link">Solution 02 · Biofertilizer</a>
+      <a href="#solutions/3" class="mobile-link">Solution 03 · Bio-composites</a>
+      <a href="#projects" class="mobile-link">Our Projects</a>
+      <a href="#about" class="mobile-link">About Us</a>
+      <a href="#insights" class="mobile-link">Insights</a>
+      <a href="#cop32" class="mobile-link">COP32 Pavilion</a>
+      <a href="#contact" class="mobile-link" style="color:#86efac;">Contact Us →</a>
+    </nav>
+    <div class="font-mono-label" style="opacity:0.65;">Addis Ababa, Ethiopia · Eastern Afromontane Arc</div>
+  </div>
+
+  <!-- Error Boundary Container -->
+  <div id="app-error"></div>
+
+  <!-- Dynamic Route Root -->
+  <main id="app-root"></main>
+
+  <!-- Global Footer -->
+  <footer id="site-footer" style="background:var(--obsidian);color:var(--paper);padding:72px 0 36px;border-top:1px solid rgba(245,244,239,0.12);">
+    <div class="ab-container">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:40px;padding-bottom:56px;border-bottom:1px solid rgba(245,244,239,0.12);">
+        <div style="grid-column:span 1;">
+          <div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;">
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+              <rect width="64" height="64" rx="7" fill="#F5F4EF" />
+              <polygon points="9,0 19,0 24.5,18 14.5,21" fill="#071A36" />
+              <polygon points="15.2,23.5 25.2,20.5 34.4,50 24.4,53" fill="#071A36" />
+              <polygon points="25.1,55.5 35.1,52.5 38.4,64 28.4,64" fill="#071A36" />
+              <path d="M33.5,47.5 C31.5,33.5 38.5,20 53,13 C52,27.5 45.5,39.5 33.5,47.5 Z" fill="#071A36" />
+            </svg>
+            <span style="font-family:var(--font-brand);font-size:18px;line-height:0.92;display:flex;flex-direction:column;">
+              <strong style="font-weight:800;">African</strong><span style="font-weight:300;">Bamboo</span>
+            </span>
+          </div>
+          <p style="font-size:13.5px;color:rgba(245,244,239,0.75);line-height:1.6;max-width:290px;margin:0 0 14px;">
+            Building nature-based economies that create higher-value markets.
+          </p>
+          <p class="font-mono-label" style="color:rgba(245,244,239,0.55);margin:0;">Addis Ababa, Ethiopia · [CONTACT EMAIL]</p>
+        </div>
+
+        <div>
+          <div class="font-mono-label" style="color:rgba(245,244,239,0.45);margin-bottom:16px;">About</div>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:rgba(245,244,239,0.82);">
+            <li><a href="#about">About us</a></li>
+            <li><a href="#approach">Our approach</a></li>
+            <li><a href="#projects">Our projects</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="font-mono-label" style="color:rgba(245,244,239,0.45);margin-bottom:16px;">Our solutions</div>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:rgba(245,244,239,0.82);">
+            <li><a href="#solutions/1">Permanence Through Community-Led Agroforestry</a></li>
+            <li><a href="#solutions/2">Bio-waste to Healthy Soils</a></li>
+            <li><a href="#solutions/3">Bio-composite Manufacturing Platform</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="font-mono-label" style="color:rgba(245,244,239,0.45);margin-bottom:16px;">Explore</div>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:rgba(245,244,239,0.82);">
+            <li><a href="#insights">Insights</a></li>
+            <li><a href="#cop32">COP 32</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="font-mono-label" style="color:rgba(245,244,239,0.45);margin-bottom:16px;">Connect</div>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:rgba(245,244,239,0.82);">
+            <li><a href="#contact">Contact us</a></li>
+            <li><a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><button type="button" id="open-media-drawer" style="padding:0;font-size:12px;color:rgba(245,244,239,0.62);text-decoration:underline;text-underline-offset:4px;">Media slots (swap photos)</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(245,244,239,0.5);">
+        <span>African Bamboo</span>
+        <span>Eastern Afromontane Arc · Ethiopia · Netherlands</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Detail Drawer (Projects, Team Bios, Articles) -->
+  <div id="detail-backdrop" class="drawer-backdrop"></div>
+  <aside id="detail-drawer" class="drawer-panel" aria-label="Detail panel"></aside>
+
+  <!-- Lazy Media Slots Drawer (Photos render ONLY when opened!) -->
+  <div id="media-backdrop" class="drawer-backdrop"></div>
+  <aside id="media-drawer" class="drawer-panel" aria-label="Media slots photo swapper">
+    <div style="padding:28px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:var(--paper);z-index:2;">
+      <div>
+        <div class="font-mono-label" style="color:var(--moss);">Media Slots</div>
+        <div style="font-size:18px;font-weight:400;margin-top:4px;">Swap site photography live</div>
+      </div>
+      <button type="button" id="close-media-drawer" class="font-mono-label" style="padding:8px 14px;border:1px solid var(--rule);border-radius:8px;">Close</button>
+    </div>
+    <div id="media-slots-list" style="padding:24px 28px 60px;display:flex;flex-direction:column;gap:20px;"></div>
+  </aside>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/app.js" defer></script>
+</body>
+</html>

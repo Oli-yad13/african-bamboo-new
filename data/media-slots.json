@@ -1,0 +1,218 @@
+{
+  "hero_01": {
+    "label": "Hero 01 — Highland Bamboo Grove",
+    "desc": "Dense green bamboo forest canopy",
+    "url": "https://images.unsplash.com/photo-1590586186864-6ca0cff58786?auto=format&fit=crop&w=1400&q=74",
+    "alt": "Tall green highland bamboo stalks"
+  },
+  "hero_02": {
+    "label": "Hero 02 — Ethiopian Highlands",
+    "desc": "Ethiopian highland escarpment valley",
+    "url": "https://images.unsplash.com/photo-1637594976068-5eed79a13212?auto=format&fit=crop&w=1400&q=74",
+    "alt": "Ethiopian highland mountain landscape"
+  },
+  "hero_03": {
+    "label": "Hero 03 — Natural Bamboo Wood Grain",
+    "desc": "Engineered bamboo & timber texture",
+    "url": "https://images.unsplash.com/photo-1610824224972-db9878a2fe2c?auto=format&fit=crop&w=1400&q=74",
+    "alt": "Warm natural bamboo wood surface texture"
+  },
+  "approach_01": {
+    "label": "Approach 01 — Regenerative Agroforestry",
+    "desc": "Green terraced highland farmland",
+    "url": "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1000&q=74",
+    "alt": "Lush green agroforestry landscape"
+  },
+  "approach_02": {
+    "label": "Approach 02 — Biochar & Soil",
+    "desc": "Dark fertile soil & green seedlings",
+    "url": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=74",
+    "alt": "Rich dark fertile highland soil"
+  },
+  "approach_03": {
+    "label": "Approach 03 — Natural Fiber Tech",
+    "desc": "Engineered timber panel craft",
+    "url": "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1000&q=74",
+    "alt": "Natural fiber woodworking workshop"
+  },
+  "solution_01": {
+    "label": "Solution 01 — Community Agroforestry",
+    "desc": "Hands planting native seedling",
+    "url": "https://images.unsplash.com/photo-1601238884151-88a7092027bb?auto=format&fit=crop&w=800&q=74",
+    "alt": "Hands planting a seedling in soil"
+  },
+  "solution_02": {
+    "label": "Solution 02 — Bio-waste to Soils",
+    "desc": "Organic biochar substrate",
+    "url": "https://images.unsplash.com/photo-1611843467160-25afb8df1074?auto=format&fit=crop&w=800&q=74",
+    "alt": "Dark biochar soil restoration input"
+  },
+  "solution_03": {
+    "label": "Solution 03 — Bio-composite Platform",
+    "desc": "Engineered fiber composite grain",
+    "url": "https://images.unsplash.com/photo-1497219055242-93359eeed651?auto=format&fit=crop&w=800&q=74",
+    "alt": "Engineered wood fiber material"
+  },
+  "project_01": {
+    "label": "Project 01 — Sidama & Oromia",
+    "desc": "Misty highland forest canopy",
+    "url": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=74",
+    "alt": "Misty highland forest canopy in Ethiopia"
+  },
+  "project_02": {
+    "label": "Project 02 — Sidama Biochar",
+    "desc": "Fertile agricultural crop rows",
+    "url": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=74",
+    "alt": "Green smallholder agricultural rows"
+  },
+  "project_03": {
+    "label": "Project 03 — Hawassa Manufacturing",
+    "desc": "Finished engineered composite boards",
+    "url": "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=1200&q=74",
+    "alt": "Finished engineered bamboo composite panels"
+  },
+  "about_landscape": {
+    "label": "About — Afromontane Arc",
+    "desc": "Ethiopian highland escarpment",
+    "url": "https://images.unsplash.com/photo-1637594976068-5eed79a13212?auto=format&fit=crop&w=1200&q=74",
+    "alt": "Afromontane Arc highland landscape"
+  },
+  "about_exchange": {
+    "label": "About — North to South Exchange",
+    "desc": "Botanical field research foliage",
+    "url": "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=900&q=74",
+    "alt": "Highland forest foliage fieldwork"
+  },
+  "insights_pillar": {
+    "label": "Insights — Story Pillar",
+    "desc": "Sunlight in tall forest canopy",
+    "url": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=74",
+    "alt": "Morning light through forest canopy"
+  },
+  "cop32_hero": {
+    "label": "COP32 — Bamboo Cloud Pavilion",
+    "desc": "Timber canopy walkway in forest",
+    "url": "https://images.unsplash.com/photo-1530477765758-9fa34af23dad?auto=format&fit=crop&w=1400&q=74",
+    "alt": "Timber pavilion structure inside green canopy"
+  },
+  "cop32_detail": {
+    "label": "COP32 — Highland Bamboo Culms",
+    "desc": "Standing green highland bamboo",
+    "url": "https://images.unsplash.com/photo-1510398462662-b28a5183460d?auto=format&fit=crop&w=900&q=74",
+    "alt": "Standing highland bamboo culms"
+  },
+  "contact_side": {
+    "label": "Contact — Highland Forest",
+    "desc": "Morning mist through trees",
+    "url": "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=74",
+    "alt": "Morning mist across highland trees"
+  },
+  "sol1_m1": {
+    "label": "S01 Step 01 — Aggregation",
+    "desc": "Smallholder producer groups",
+    "url": "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=640&q=70",
+    "alt": "Community agroforestry farmland"
+  },
+  "sol1_m2": {
+    "label": "S01 Step 02 — Planting Designs",
+    "desc": "Native seedlings in soil",
+    "url": "https://images.unsplash.com/photo-1601238884151-88a7092027bb?auto=format&fit=crop&w=640&q=70",
+    "alt": "Hands planting native seedling"
+  },
+  "sol1_m3": {
+    "label": "S01 Step 03 — Capacity Building",
+    "desc": "Nursery trays and training",
+    "url": "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=640&q=70",
+    "alt": "Nursery seedlings"
+  },
+  "sol1_m4": {
+    "label": "S01 Step 04 — DMRV Mapping",
+    "desc": "Forest canopy monitoring",
+    "url": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=640&q=70",
+    "alt": "Mapped forest canopy"
+  },
+  "sol1_m5": {
+    "label": "S01 Step 05 — Market Linkage",
+    "desc": "Partner and finance readiness",
+    "url": "https://images.unsplash.com/photo-1553484771-689277e6fa16?auto=format&fit=crop&w=640&q=70",
+    "alt": "Market linkage collaboration"
+  },
+  "sol2_m1": {
+    "label": "S02 Step 01 — Selective Harvest",
+    "desc": "Highland bamboo grove harvest",
+    "url": "https://images.unsplash.com/photo-1590586186864-6ca0cff58786?auto=format&fit=crop&w=640&q=70",
+    "alt": "Bamboo stalks for selective harvest"
+  },
+  "sol2_m2": {
+    "label": "S02 Step 02 — Feedstock Aggregation",
+    "desc": "Collected bamboo culms",
+    "url": "https://images.unsplash.com/photo-1510398462662-b28a5183460d?auto=format&fit=crop&w=640&q=70",
+    "alt": "Bamboo feedstock stems"
+  },
+  "sol2_m3": {
+    "label": "S02 Step 03 — Biochar Production",
+    "desc": "Pyrolysis biochar output",
+    "url": "https://images.unsplash.com/photo-1611843467160-25afb8df1074?auto=format&fit=crop&w=640&q=70",
+    "alt": "Biochar material"
+  },
+  "sol2_m4": {
+    "label": "S02 Step 04 — Blending & Packaging",
+    "desc": "Organic biofertilizer blend",
+    "url": "https://images.unsplash.com/photo-1615053835734-7752878e939e?auto=format&fit=crop&w=640&q=70",
+    "alt": "Rich soil and biochar blend"
+  },
+  "sol2_m5": {
+    "label": "S02 Step 05 — Distribution",
+    "desc": "Delivery to farm rows",
+    "url": "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=640&q=70",
+    "alt": "Smallholder crop rows"
+  },
+  "sol2_m6": {
+    "label": "S02 Step 06 — Enterprise Development",
+    "desc": "Rural enterprise growth",
+    "url": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=640&q=70",
+    "alt": "Rural farm enterprise"
+  },
+  "sol2_m7": {
+    "label": "S02 Step 07 — Value Chain Finance",
+    "desc": "Agricultural working capital",
+    "url": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=640&q=70",
+    "alt": "Healthy soil investment"
+  },
+  "sol3_m1": {
+    "label": "S03 Step 01 — Protocols",
+    "desc": "Standardized timber processing",
+    "url": "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=640&q=70",
+    "alt": "Precision timber processing"
+  },
+  "sol3_m2": {
+    "label": "S03 Step 02 — Pressing Tech",
+    "desc": "High-pressure fiber grain",
+    "url": "https://images.unsplash.com/photo-1610824224972-db9878a2fe2c?auto=format&fit=crop&w=640&q=70",
+    "alt": "Pressed natural fiber grain"
+  },
+  "sol3_m3": {
+    "label": "S03 Step 03 — Resin Tech",
+    "desc": "Precision dosing finish",
+    "url": "https://images.unsplash.com/photo-1497219055242-93359eeed651?auto=format&fit=crop&w=640&q=70",
+    "alt": "Precision wood joinery"
+  },
+  "sol3_m4": {
+    "label": "S03 Step 04 — Fiber Valorization",
+    "desc": "Dry thermal fiber modification",
+    "url": "https://images.unsplash.com/photo-1614548539644-ef528186523a?auto=format&fit=crop&w=640&q=70",
+    "alt": "Thermally modified wood grain"
+  },
+  "sol3_m5": {
+    "label": "S03 Step 05 — Quality-by-Design",
+    "desc": "Engineered panel inspection",
+    "url": "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=640&q=70",
+    "alt": "Quality engineered panels"
+  },
+  "sol3_m6": {
+    "label": "S03 Step 06 — Smart Factory",
+    "desc": "Automated composite line",
+    "url": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=640&q=70",
+    "alt": "Architectural composite finish"
+  }
+}
