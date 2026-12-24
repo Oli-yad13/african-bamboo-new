@@ -58,13 +58,13 @@ export function Credits() {
         return (
           <li
             key={c.kind}
-            className={`on-paper relative self-start overflow-hidden rounded-[0.9rem] bg-paper text-ink shadow-[0_24px_48px_-24px_rgb(0_0_0/0.5)] ${
+            className={`on-paper relative self-start overflow-hidden rounded-[1.125rem] bg-paper text-ink shadow-[0_24px_48px_-24px_rgb(0_0_0/0.5)] ${
               i ? "lg:mt-12 lg:rotate-[0.6deg]" : "lg:-rotate-[0.5deg]"
             }`}
           >
             {/* The stub, torn along its perforation. */}
             <div className="flex items-baseline justify-between gap-4 border-b-2 border-dashed border-ink/20 px-6 py-4">
-              <p className="note shrink-0 text-leaf">{c.kind}</p>
+              <p className="note shrink-0 text-[var(--pen-blue)]">{c.kind}</p>
               <p className="text-right font-mono text-[0.78rem] text-mute">{p.registry}</p>
             </div>
             <div className="relative px-6 pt-5 pb-6">
@@ -86,7 +86,7 @@ export function Credits() {
                   Project record
                 </Link>
               </p>
-              <Stamp className="pointer-events-none absolute top-3 right-3 w-[5.25rem] rotate-[-14deg] text-leaf opacity-80 sm:w-28" />
+              <Stamp className="pointer-events-none absolute top-3 right-3 w-[5.25rem] rotate-[-14deg] text-[var(--pen-red)] opacity-75 sm:w-28" />
             </div>
           </li>
         );

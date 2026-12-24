@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Photo } from "@/components/Photo";
 import { Chapter } from "@/components/Chapter";
 import { StoryThread } from "@/components/StoryThread";
-import { LeafShadow } from "@/components/LeafShadow";
 import { Panel } from "@/components/Panel";
+import { Ink } from "@/components/pages/Ink";
+import { PhotoBand } from "@/components/pages/PhotoBand";
+import { Scale } from "@/components/pages/Graphics";
 import {
   approach,
   getSolution,
+  photos,
+  projectPhoto,
   projects,
-  SKETCH_H,
-  SKETCH_W,
-  solutionArt,
+  solutionInk,
   solutions,
   solutionShort,
   solutionSlug,
+  type Photo as PhotoT,
 } from "@/content/site";
 
 export const dynamicParams = false;
@@ -34,100 +36,106 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: s.title, description: s.shortIntro };
 }
 
+/* The landscape behind each problem. */
+const problemPhoto: Record<number, { photo: PhotoT; position: string }> = {
+  1: { photo: photos.sidama, position: "50% 55%" },
+  2: { photo: photos.harvest, position: "50% 35%" },
+  3: { photo: photos.boards, position: "50% 50%" },
+};
+
 export default async function SolutionPage({ params }: Props) {
   const { id } = await params;
   const s = getSolution(Number(id));
   if (!s) notFound();
 
-  const art = solutionArt[s.id];
   const project = projects.find((p) => p.solutionId === s.id);
   const next = solutions[solutions.findIndex((x) => x.id === s.id) + 1] ?? solutions[0];
   const a = approach[s.id - 1];
+  const band = problemPhoto[s.id] ?? problemPhoto[1];
   let n = 0;
   const ch = () => ++n;
 
   return (
     <>
-      <section className="wrap pt-[clamp(3rem,7vw,6rem)]">
-        <nav aria-label="Solutions" className="t-small flex flex-wrap gap-x-6 gap-y-1 text-mute">
-          {solutions.map((x) => (
-            <Link
-              key={x.id}
-              href={solutionSlug(x.id)}
-              aria-current={x.id === s.id ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center ${
-                x.id === s.id ? "text-ink underline decoration-leaf decoration-2 underline-offset-[0.45em]" : "hover:text-ink"
-              }`}
-            >
-              {solutionShort[x.id]}
-            </Link>
-          ))}
-        </nav>
-        <h1 className="serif t-page mt-8 max-w-[20ch]">{s.title}</h1>
-      </section>
+      {/* Title and the drawing of how it works, in the highland air. */}
+      <section className="wash">
+        <div className="wrap pt-[clamp(2rem,5vw,4rem)] pb-[clamp(2.5rem,5vw,4rem)]">
+          <nav aria-label="Solutions" className="-mx-1 overflow-x-auto pb-1">
+            <ul className="inline-flex gap-1 rounded-full border border-rule bg-paper/70 p-1">
+              {solutions.map((x) => {
+                const on = x.id === s.id;
+                return (
+                  <li key={x.id}>
+                    <Link
+                      href={solutionSlug(x.id)}
+                      aria-current={on ? "page" : undefined}
+                      className={`t-small inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-4 transition-colors ${
+                        on ? "bg-night text-paper" : "text-mute hover:bg-cloud hover:text-ink"
+                      }`}
+                    >
+                      {solutionShort[x.id]}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-      <StoryThread>
-        {/* The problem in the landscape. */}
-        {a && (
-          <section aria-labelledby="problem" className="relative isolate overflow-clip pt-[clamp(2.5rem,5vw,4rem)] pb-[clamp(3.5rem,7vw,6.5rem)]">
-            <LeafShadow variant="contour" className="-top-10 -right-40 h-[130%]" flip tilt={6} strength={0.05} />
-            <div className="wrap grid gap-x-10 gap-y-8 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <Chapter n={ch()}>The problem</Chapter>
-                <h2 id="problem" className="serif t-statement mt-4 max-w-[24ch]">
-                  {a.problemTitle}
-                </h2>
-              </div>
-              <p className="prose-line text-mute lg:col-span-5 lg:pt-10">{a.problemText}</p>
+          <div className="mt-[clamp(2rem,4vw,3.5rem)] grid gap-x-10 gap-y-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5">
+              <h1 className="serif t-page">{s.title}</h1>
+              <p className="t-lede mt-6 max-w-[46ch] text-mute">{s.fullIntro}</p>
             </div>
-          </section>
-        )}
-
-        {/* What we do: the sketch of how it works, and the client's account of it. */}
-        <section aria-labelledby="what" className="pb-[clamp(3.5rem,7vw,6.5rem)]">
-          <div className="wrap grid gap-x-10 gap-y-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-4 lg:order-2 lg:col-start-9">
-              <Chapter n={ch()}>What we do</Chapter>
-              <h2 id="what" className="sr-only">
-                What we do
-              </h2>
-              <p className="t-lede mt-4">{s.fullIntro}</p>
-            </div>
-            <Image
-              src={art.sketch.src}
-              alt={art.sketch.alt}
-              width={SKETCH_W}
-              height={SKETCH_H}
-              sizes="(min-width: 1024px) 62vw, 100vw"
-              priority
-              className="h-auto w-full mix-blend-multiply lg:order-1 lg:col-span-8"
+            <Ink
+              name={solutionInk[s.id]}
+              preload
+              sizes="(min-width: 1024px) 56vw, 100vw"
+              className="lg:col-span-7"
             />
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* How it is delivered, step by step. */}
-        <section aria-labelledby="mechanisms" className="pb-[clamp(3.5rem,7vw,6.5rem)]">
-          <div className="wrap grid gap-x-10 gap-y-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <div className="lg:sticky lg:top-28">
-                <Chapter n={ch()}>How we deliver it</Chapter>
-                <h2 id="mechanisms" className="serif t-h2 mt-4">
-                  How we deliver it
-                </h2>
-                <Photo photo={art.photo} className="mt-8 hidden lg:block" sizes="30vw" aspect="aspect-[4/5]" />
-              </div>
-            </div>
-            <dl className="lg:col-span-8">
-              {s.mechanisms.map((m) => (
-                <div
-                  key={m.title}
-                  className="grid gap-x-8 gap-y-1 border-t border-line py-6 last:border-b sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
-                >
-                  <dt className="t-h3">{m.title}</dt>
-                  <dd className="text-mute sm:pt-1">{m.text}</dd>
-                </div>
+      {/* The problem in the landscape. */}
+      {a && (
+        <PhotoBand
+          photo={band.photo}
+          position={band.position}
+          aria-labelledby="problem"
+          aside={<p className="prose-line text-paper/85">{a.problemText}</p>}
+        >
+          <Chapter n={ch()} anchor={false}>
+            The problem
+          </Chapter>
+          <h2 id="problem" className="serif t-page mt-4 max-w-[16ch]">
+            {a.problemTitle}
+          </h2>
+        </PhotoBand>
+      )}
+
+      <StoryThread>
+        {/* How it is delivered: the links of the chain, in order. */}
+        <section aria-labelledby="mechanisms" className="band">
+          <div className="wrap">
+            <Chapter n={ch()}>How we deliver it</Chapter>
+            <h2 id="mechanisms" className="sr-only">
+              How we deliver it
+            </h2>
+
+            <ol className="mt-6 grid gap-x-10 md:grid-cols-2 xl:grid-cols-3">
+              {s.mechanisms.map((m, i) => (
+                <li key={m.title} className="relative border-t border-rule py-6 pl-12">
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-6 left-0 grid h-8 w-8 place-items-center rounded-full border border-ink/25 text-[0.8rem] tabular-nums text-mute"
+                  >
+                    {i + 1}
+                  </span>
+                  <h3 className="t-h3">{m.title}</h3>
+                  <p className="mt-2 text-mute">{m.text}</p>
+                </li>
               ))}
-            </dl>
+            </ol>
           </div>
         </section>
 
@@ -136,15 +144,20 @@ export default async function SolutionPage({ params }: Props) {
           <Panel aria-labelledby="benchmarks" className="band">
             <div className="wrap">
               <Chapter n={ch()}>How it measures up</Chapter>
-              <h2 id="benchmarks" className="serif t-h2 mt-4">
+              <h2 id="benchmarks" className="serif t-h2 mt-4 max-w-[22ch]">
                 Measured against the industrial standard
               </h2>
-              <dl className="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+              <dl className="mt-[clamp(2rem,4vw,3rem)] grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {s.benchmarks.map((b) => (
-                  <div key={b.label} className="border-t border-paper/20 py-6">
+                  <div key={b.label} className="card p-[clamp(1.25rem,2vw,1.75rem)]">
                     <dt className="t-small text-mute">{b.label}</dt>
-                    <dd className="serif mt-2 text-[clamp(2.2rem,3.6vw,3.2rem)] leading-none tabular-nums">{b.value}</dd>
-                    {b.note && <dd className="t-small mt-3 text-mute">{b.note}</dd>}
+                    <dd className="serif mt-3 text-[clamp(2.4rem,3.8vw,3.4rem)] leading-none tracking-[-0.03em] tabular-nums">
+                      {b.value}
+                    </dd>
+                    <dd>
+                      <Scale value={b.value} />
+                    </dd>
+                    {b.note && <dd className="t-small mt-4 text-mute">{b.note}</dd>}
                   </div>
                 ))}
               </dl>
@@ -154,30 +167,46 @@ export default async function SolutionPage({ params }: Props) {
 
         {/* Where it runs, and where to go next. */}
         <section aria-labelledby="where" className="band">
-          <div className="wrap grid gap-x-10 gap-y-10 lg:grid-cols-12">
+          <div className="wrap grid gap-5 lg:grid-cols-12">
             {project && (
-              <div className="lg:col-span-6">
-                <Chapter n={ch()}>Where it runs</Chapter>
-                <h2 id="where" className="serif mt-4 text-[clamp(1.6rem,2.4vw,2.2rem)] leading-tight">
-                  {project.title}
-                </h2>
-                <p className="mt-3 max-w-[48ch] text-mute">{project.description}</p>
-                <p className="mt-4">
-                  <Link href={`/our-projects#project-${project.id}`} className="link inline-flex min-h-11 items-center">
-                    Project details
-                  </Link>
-                </p>
-              </div>
+              <article className="card grid overflow-hidden md:grid-cols-2 lg:col-span-8">
+                <Photo
+                  photo={projectPhoto[project.id]}
+                  sizes="(min-width: 1024px) 32vw, (min-width: 768px) 50vw, 100vw"
+                  aspect="aspect-[4/3] md:aspect-auto md:h-full"
+                  className="md:h-full [&>div]:rounded-none"
+                />
+                <div className="flex flex-col p-[clamp(1.5rem,2.6vw,2.25rem)]">
+                  <Chapter n={ch()}>Where it runs</Chapter>
+                  <h2 id="where" className="serif t-h2 mt-4 text-[clamp(1.7rem,2.6vw,2.4rem)]">
+                    {project.title}
+                  </h2>
+                  <p className="mt-4 text-mute">{project.description}</p>
+                  <p className="mt-auto pt-8">
+                    <Link href={`/our-projects#project-${project.id}`} className="pill">
+                      Project details
+                    </Link>
+                  </p>
+                </div>
+              </article>
             )}
-            <div className="lg:col-span-5 lg:col-start-8">
-              <p className="t-small text-mute">Next solution</p>
-              <p className="serif mt-3 text-[clamp(1.6rem,2.4vw,2.2rem)] leading-tight">{next.title}</p>
-              <p className="mt-4">
-                <Link href={solutionSlug(next.id)} className="link inline-flex min-h-11 items-center">
-                  {solutionShort[next.id]}
-                </Link>
-              </p>
-            </div>
+            <Link
+              href={solutionSlug(next.id)}
+              className="card group flex flex-col justify-between bg-cloud p-[clamp(1.5rem,2.6vw,2.25rem)] transition-colors hover:border-ink/30 lg:col-span-4"
+            >
+              <span className="t-small text-mute">Next solution</span>
+              <Ink name={solutionInk[next.id]} decorative showNotes={false} sizes="(min-width: 1024px) 28vw, 100vw" className="my-6" />
+              <span className="flex items-end justify-between gap-6">
+                <span className="serif text-[clamp(1.5rem,2.1vw,2rem)] leading-tight tracking-[-0.02em]">{next.title}</span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="mb-1 h-6 w-6 shrink-0 fill-none stroke-current stroke-[1.6] transition-transform duration-200 group-hover:translate-x-1"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+            </Link>
           </div>
         </section>
       </StoryThread>

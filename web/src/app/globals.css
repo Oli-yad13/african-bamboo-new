@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
-/* African Bamboo: a field notebook from the highlands.
-   White paper, the logo's navy as ink, highland-bamboo green for the one
-   accent. The drawings are on the same white, so they sit on the page
-   with no frame around them. */
+/* African Bamboo: highland air and a carbon ledger.
+   White paper and a cloud-grey ground, the logo's navy as ink and for the
+   dark chapters, a sky-to-sage wash where the page opens (Thryve), thin
+   ruled cards and one lime action per section (Sylvera). Fine-line ink
+   drawings sit on the white with no frame around them. */
 :root {
   --paper: #ffffff;
   --raised: #f3f4f7;
@@ -15,6 +16,12 @@
   --night: #0a1a3e;
   --night-mute: #b9c1d6;
   --night-line: #2a3a61;
+  --cloud: #f5f6f1;
+  --rule: #e2e5dc;
+  --lime: #d2f26b;
+  --lime-deep: #b9df3c;
+  --sky: #d7e8f3;
+  --sage: #dcebdf;
   color-scheme: light;
 }
 
@@ -29,8 +36,13 @@
   --color-night: var(--night);
   --color-night-mute: var(--night-mute);
   --color-night-line: var(--night-line);
+  --color-cloud: var(--cloud);
+  --color-rule: var(--rule);
+  --color-lime: var(--lime);
+  --color-sky: var(--sky);
+  --color-sage: var(--sage);
   --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-display), ui-serif, Georgia, serif;
+  --font-serif: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-hand: var(--font-note), ui-rounded, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, monospace;
   --color-leaf-ink: #b9dcbf;
@@ -60,18 +72,25 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
-  caret-color: var(--leaf);
+  caret-color: var(--ink);
 }
 
 ::selection {
-  background: var(--leaf);
-  color: var(--paper);
+  background: var(--lime);
+  color: var(--ink);
 }
 
+/* Focus: a navy ring on paper, a lime ring on the navy chapters. */
 :focus-visible {
-  outline: 2px solid var(--leaf);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
+}
+.on-night :focus-visible {
+  outline-color: var(--lime);
+}
+.on-night .on-paper :focus-visible {
+  outline-color: var(--ink);
 }
 
 @layer components {
@@ -90,38 +109,38 @@ body {
 
   /* Type -------------------------------------------------------------- */
 
-  /* Newsreader carries page titles and statements, and nothing smaller. */
+  /* The display voice: large, light and tightly set. (The class keeps its
+     old name so every heading on the site moved over at once.) */
   .serif {
-    font-family: var(--font-display), ui-serif, Georgia, serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 300;
   }
 
   .t-hero {
-    font-size: clamp(2.6rem, 4.8vw, 5.25rem);
-    line-height: 1.02;
-    letter-spacing: -0.022em;
+    font-size: clamp(2.9rem, 6.2vw, 6.25rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
     text-wrap: balance;
   }
 
   .t-page {
-    font-size: clamp(2.5rem, 5vw, 5rem);
-    line-height: 1.04;
-    letter-spacing: -0.02em;
+    font-size: clamp(2.6rem, 5.4vw, 5.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
     text-wrap: balance;
   }
 
   .t-h2 {
-    font-size: clamp(1.9rem, 3.3vw, 3.1rem);
-    line-height: 1.08;
-    letter-spacing: -0.015em;
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
     text-wrap: balance;
   }
 
   .t-statement {
-    font-size: clamp(1.55rem, 2.9vw, 2.7rem);
-    line-height: 1.2;
-    letter-spacing: -0.012em;
+    font-size: clamp(1.6rem, 3vw, 2.8rem);
+    line-height: 1.16;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
@@ -156,45 +175,57 @@ body {
     color: var(--ink);
   }
 
+  /* Chapter marks: a margin note in the hand, in muted ink. */
+  .chapter-mark {
+    color: var(--mute);
+  }
+
   /* Controls ---------------------------------------------------------- */
 
-  /* Every action on the site is a text link. */
+  /* Secondary actions are text links: a fine rule in the text's own
+     colour that firms up on hover. */
   .link {
     text-decoration: underline;
-    text-decoration-color: var(--leaf);
-    text-decoration-thickness: 2px;
+    text-decoration-color: color-mix(in oklab, currentColor 38%, transparent);
+    text-decoration-thickness: 1px;
     text-underline-offset: 0.3em;
-    transition: color 160ms ease, text-decoration-color 160ms ease;
+    transition: text-decoration-color 160ms ease, text-decoration-thickness 160ms ease;
   }
 
   .link:hover {
-    color: var(--leaf);
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
   }
 
-  .on-night .link {
-    text-decoration-color: #8fbf98;
-  }
-
-  .on-night .link:hover {
-    color: #b9dcbf;
-  }
-
+  /* A ruled input box (Sylvera): thin rule, soft radius, a navy focus ring. */
   .field {
     width: 100%;
     min-height: 3rem;
-    padding: 0.7rem 0;
-    background: transparent;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
+    padding: 0.7rem 0.95rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
     color: var(--ink);
     font: inherit;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .field:hover {
+    border-color: color-mix(in oklab, var(--ink) 30%, var(--line));
   }
 
   .field:focus {
     outline: none;
-    border-bottom-color: var(--leaf);
-    box-shadow: 0 1px 0 0 var(--leaf);
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px rgb(10 26 62 / 0.12);
+  }
+
+  /* Only after the reader has tried: a red rule and ring. */
+  .field:user-invalid {
+    border-color: #c2321f;
+  }
+  .field:user-invalid:focus {
+    box-shadow: 0 0 0 3px rgb(194 50 31 / 0.16);
   }
 
   .field::placeholder {
@@ -204,16 +235,17 @@ body {
 
   .on-night .field {
     color: var(--paper);
-    border-bottom-color: var(--night-line);
+    background: rgb(255 255 255 / 0.04);
+    border-color: var(--night-line);
   }
 
   .on-night .field:focus {
-    border-bottom-color: #8fbf98;
-    box-shadow: 0 1px 0 0 #8fbf98;
+    border-color: var(--lime);
+    box-shadow: 0 0 0 3px rgb(210 242 107 / 0.18);
   }
 
   textarea.field {
-    min-height: 7.5rem;
+    min-height: 8.5rem;
     resize: vertical;
   }
 
@@ -278,10 +310,9 @@ html.lenis body {
   }
 }
 
-/* Chapter marks on the navy chapters. Unlayered, so they win over
-   the text-leaf utility the marks carry on paper. */
+/* Chapter marks on the navy chapters. */
 .on-night .chapter-mark {
-  color: var(--color-leaf-ink);
+  color: var(--night-mute);
 }
 
 /* Paper sheets laid on a dark chapter (the credit certificates) read as paper again. */
@@ -289,11 +320,17 @@ html.lenis body {
   color: var(--mute);
   border-color: currentColor;
 }
-.on-night .on-paper .link {
-  text-decoration-color: var(--leaf);
+.on-night .on-paper .field {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--line);
 }
-.on-night .on-paper .link:hover {
-  color: var(--leaf);
+.on-night .on-paper .field:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgb(10 26 62 / 0.12);
+}
+.on-night .on-paper .field:user-invalid {
+  border-color: #c2321f;
 }
 
 /* Muted text and leaf accents on the navy chapters. */
@@ -310,286 +347,188 @@ html.lenis body {
   color: var(--leaf);
 }
 
-/* The pen-sketch story (home, chapter 3): one plot drawn from seed to
-   structure while the stage stays pinned. Pen colours are for notes on the
-   drawing only: red the key point, orange the flow, blue a side note. */
+/* ---------- shared surfaces (Thryve x Sylvera) ---------- */
+
+/* The opening air: a soft sky-to-sage wash, brightest at the top right,
+   fading to paper so the content below sits on white. */
+.wash {
+  background:
+    radial-gradient(60% 70% at 85% 0%, var(--sky) 0%, transparent 70%),
+    radial-gradient(55% 60% at 10% 30%, var(--sage) 0%, transparent 72%),
+    linear-gradient(to bottom, transparent 60%, var(--paper) 100%),
+    var(--paper);
+}
+/* The same air on the cloud ground, for closing bands. */
+.wash-low {
+  background:
+    radial-gradient(60% 80% at 15% 100%, var(--sage) 0%, transparent 70%),
+    radial-gradient(50% 70% at 90% 90%, var(--sky) 0%, transparent 70%),
+    var(--cloud);
+}
+
+/* A ruled card: thin rule, generous radius, no shadow. */
+.card {
+  border: 1px solid var(--rule);
+  border-radius: 1.125rem;
+  background: var(--paper);
+}
+.on-night .card {
+  border-color: var(--night-line);
+  background: rgb(255 255 255 / 0.03);
+}
+
+/* The one primary action of a section: a lime pill with an arrow chip.
+   Everything else stays a text link. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.875rem;
+  padding: 0.3rem 0.35rem 0.3rem 1.25rem;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 0.975rem;
+  transition: background-color 160ms ease;
+}
+.pill::after {
+  content: "";
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  border-radius: 999px;
+  background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d2f26b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 1.1rem no-repeat;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pill:hover {
+  background: var(--lime-deep);
+}
+.pill:hover::after {
+  transform: translateX(2px);
+}
+.pill:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+/* The quieter partner: an outline pill, for a second action. */
+.pill-ghost {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.875rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-weight: 500;
+  font-size: 0.975rem;
+  transition: background-color 160ms ease;
+}
+.pill-ghost:hover {
+  background: rgb(10 26 62 / 0.05);
+}
+.on-night .pill-ghost:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+/* Sylvera's dot grid, as a quiet texture behind data. */
+.dots {
+  background-image: radial-gradient(circle, rgb(10 26 62 / 0.16) 1px, transparent 1.4px);
+  background-size: 14px 14px;
+}
+.on-night .dots {
+  background-image: radial-gradient(circle, rgb(255 255 255 / 0.16) 1px, transparent 1.4px);
+}
+
+/* home */
+/* Pen colours for handwritten notes on the drawings, site-wide: red the key
+   point, orange the flow, blue a side note. */
 :root {
   --pen-red: #d23a2a;
   --pen-orange: #e2701a;
   --pen-blue: #2c66c8;
-  --gutter: clamp(1.25rem, 4vw, 4rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
-/* ---------- the scroll story ---------- */
-
-.story {
-  position: relative;
-  height: 1000svh;
-}
-.story-stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: hidden;
-  background: var(--paper);
+.home-ink-note {
+  position: absolute;
+  max-width: 10em;
+  transform: translate(-50%, -50%) rotate(-2deg);
+  font-size: clamp(0.8rem, 1.25vw, 1.15rem);
+  line-height: 1.1;
+  text-align: center;
   color: var(--ink);
-}
-.story-drawing {
-  position: absolute;
-  inset: 0;
-  /* Whatever the camera passes behind the words is dimmed. */
-  -webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.14) 31%, #000 38%);
-  mask-image: linear-gradient(to right, rgb(0 0 0 / 0.14) 31%, #000 38%);
-}
-.story-drawing .drawing {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* Plain centre lines: the first paint and the no-script version. */
-.drawing .pen {
-  stroke: var(--ink);
-  stroke-width: 2.6;
-}
-.drawing .pen.fine {
-  stroke-width: 1.6;
-}
-/* Pen strokes: filled outlines with thick and thin parts. */
-.drawing .pen.inked {
-  stroke: none;
-  fill: var(--ink);
-}
-.drawing .paper {
-  fill: var(--paper);
-  stroke: none;
-}
-.drawing .dot {
-  fill: var(--ink);
-  stroke: none;
-}
-.drawing .pen.t-red {
-  stroke: var(--pen-red);
-}
-.drawing .pen.t-orange {
-  stroke: var(--pen-orange);
-}
-.drawing .pen.t-blue {
-  stroke: var(--pen-blue);
-}
-.drawing .pen.inked.t-red {
-  fill: var(--pen-red);
-}
-.drawing .pen.inked.t-orange {
-  fill: var(--pen-orange);
-}
-.drawing .pen.inked.t-blue {
-  fill: var(--pen-blue);
-}
-.drawing .note {
-  font-family: var(--font-hand), cursive;
-  font-size: 27px;
-  fill: var(--ink);
-}
-.drawing .note.t-red {
-  fill: var(--pen-red);
-}
-.drawing .note.t-orange {
-  fill: var(--pen-orange);
-}
-.drawing .note.t-blue {
-  fill: var(--pen-blue);
-}
-
-/* Hidden until the pen reaches them; before the script starts, the sheet waits. */
-.story-stage:not(.is-ready) .story-drawing {
-  visibility: hidden;
-}
-.story-stage.is-ready .drawing :is(.pen, .paper, .dot) {
-  visibility: hidden;
-}
-.story-stage.is-ready .drawing :is(.pen, .paper, .dot)[data-on] {
-  visibility: visible;
-}
-.story-stage.is-ready .drawing .note {
-  opacity: 0;
-  transition: opacity 0.5s var(--ease-out);
-}
-.story-stage.is-ready .drawing .note[data-on] {
-  opacity: 1;
-}
-
-.story-copy {
-  position: absolute;
-  left: var(--gutter);
-  top: clamp(7rem, 19svh, 11rem);
-  width: min(33rem, 38vw);
-}
-.story-stage[data-step="0"] .story-copy {
-  width: min(46rem, 54vw);
-}
-.story-text {
-  position: absolute;
-  inset: 0 0 auto 0;
-  opacity: 0;
-  transform: translateY(0.875rem);
-  transition:
-    opacity 0.6s var(--ease-out),
-    transform 0.9s var(--ease-out);
   pointer-events: none;
 }
-.story-stage[data-step="0"] [data-for="0"],
-.story-stage[data-step="1"] [data-for="1"],
-.story-stage[data-step="2"] [data-for="2"],
-.story-stage[data-step="3"] [data-for="3"],
-.story-stage[data-step="4"] [data-for="4"],
-.story-stage[data-step="5"] [data-for="5"],
-.story-stage[data-step="6"] [data-for="6"] {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-  transition-delay: 0.12s;
+.home-ink-note[data-tone="red"] { color: var(--pen-red); }
+.home-ink-note[data-tone="orange"] { color: var(--pen-orange); }
+.home-ink-note[data-tone="blue"] { color: var(--pen-blue); }
+/* Each drawing inks itself once, left to right, then holds still; its notes
+   follow. Only armed by script, so without it the drawings simply show. */
+[data-armed] .home-ink-art {
+  -webkit-mask-image: linear-gradient(100deg, #000 42%, transparent 58%);
+  mask-image: linear-gradient(100deg, #000 42%, transparent 58%);
+  -webkit-mask-size: 260% 100%;
+  mask-size: 260% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
 }
-.story-stage[data-step="6"] .story-copy {
-  top: clamp(7rem, 16svh, 10rem);
+[data-armed] [data-inked] .home-ink-art {
+  animation: home-ink 1.15s cubic-bezier(0.33, 0.6, 0.2, 1) both;
 }
-
-.hero-title {
-  font-size: clamp(2.25rem, 4.4vw, 4.25rem);
-  line-height: 1.02;
-  letter-spacing: -0.022em;
-  text-wrap: balance;
+[data-armed] .home-ink-note {
+  opacity: 0;
 }
-.hero-lede {
-  margin-top: 1.75rem;
-  max-width: 33rem;
-  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
-  line-height: 1.5;
-  color: color-mix(in oklab, var(--ink) 78%, var(--paper));
+[data-armed] [data-inked] .home-ink-note {
+  animation: home-note 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(0.85s + var(--k, 0) * 0.16s);
 }
-.hero-cue {
-  margin-top: 2.75rem;
-  font-size: 0.875rem;
-  color: color-mix(in oklab, var(--ink) 70%, var(--paper));
-}
-
-.chapter-title {
-  font-size: clamp(2rem, 3.7vw, 3.5rem);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-.chapter-body {
-  margin-top: 1.25rem;
-  max-width: 31rem;
-  font-size: clamp(1rem, 1.1vw, 1.125rem);
-  line-height: 1.6;
-  color: color-mix(in oklab, var(--ink) 80%, var(--paper));
-}
-.chapter-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 2.5rem;
-  margin-top: 2rem;
-}
-.chapter-facts dt {
-  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-family: var(--font-display), ui-serif, Georgia, serif;
-}
-.chapter-facts dd {
-  margin-top: 0.5rem;
-  max-width: 11rem;
-  font-size: 0.875rem;
-  line-height: 1.35;
-  color: color-mix(in oklab, var(--ink) 72%, var(--paper));
-}
-
-/* Progress: a culm that gains a node per chapter. */
-.story-culm {
-  position: absolute;
-  right: var(--gutter);
-  top: 50%;
-  width: 1.25rem;
-  height: 38svh;
-  transform: translateY(-50%);
-  overflow: visible;
-  fill: none;
-  stroke-linecap: round;
-}
-.culm-track,
-.culm-fill,
-.culm-node {
-  stroke: var(--ink);
-  stroke-width: 1.5;
-}
-.culm-track {
-  opacity: 0.16;
-}
-.culm-fill {
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 1;
-}
-.culm-node {
-  opacity: 0.28;
-  transition: opacity 0.5s var(--ease-out);
-}
-.story-stage[data-step="1"] .culm-node:nth-of-type(-n + 3),
-.story-stage[data-step="2"] .culm-node:nth-of-type(-n + 4),
-.story-stage[data-step="3"] .culm-node:nth-of-type(-n + 5),
-.story-stage[data-step="4"] .culm-node:nth-of-type(-n + 6),
-.story-stage[data-step="5"] .culm-node:nth-of-type(-n + 7),
-.story-stage[data-step="6"] .culm-node:nth-of-type(-n + 8) {
-  opacity: 1;
-}
-
-@media (max-width: 760px) {
-  .story-drawing {
-    -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.12) 36%, #000 44%);
-    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.12) 36%, #000 44%);
+@keyframes home-ink {
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
   }
-  .story-copy,
-  .story-stage[data-step="0"] .story-copy,
-  .story-stage[data-step="6"] .story-copy {
-    top: 5.75rem;
-    right: var(--gutter);
-    width: auto;
+}
+@keyframes home-note {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -38%) rotate(-2deg);
   }
-  .story-culm {
-    display: none;
-  }
-  .chapter-facts dd {
-    max-width: 9.5rem;
-  }
-  .hero-lede {
-    margin-top: 1.25rem;
-  }
-  .hero-cue {
-    margin-top: 1.5rem;
-  }
-  .chapter-body {
-    margin-top: 0.875rem;
-  }
-  .chapter-facts {
-    margin-top: 1.25rem;
-    gap: 0.75rem 1.75rem;
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-2deg);
   }
 }
 
-/* The story without motion. */
-.static-chapter {
-  display: grid;
-  gap: 2.5rem;
-  padding: 8rem var(--gutter) 4rem;
-  background: var(--paper);
-  color: var(--ink);
+/* inner pages */
+/* An inner-page drawing (Ink) is uncovered once, left to right, the first
+   time it scrolls into view; its notes settle after. Armed only by script
+   and never under reduced motion, so otherwise the drawing simply shows. */
+.ink:is([data-ink="armed"], [data-ink="shown"]) .ink-art {
+  -webkit-mask-image: linear-gradient(100deg, #000 42%, transparent 58%);
+  mask-image: linear-gradient(100deg, #000 42%, transparent 58%);
+  -webkit-mask-size: 260% 100%;
+  mask-size: 260% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
 }
-.static-copy {
-  max-width: 40rem;
+.ink[data-ink="armed"] .ink-art {
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
 }
-.drawing-still {
-  width: 100%;
-  height: auto;
-  max-height: 70svh;
+.ink[data-ink="shown"] .ink-art {
+  transition: -webkit-mask-position 1.3s cubic-bezier(0.33, 0.6, 0.2, 1), mask-position 1.3s cubic-bezier(0.33, 0.6, 0.2, 1);
+}
+.ink[data-ink="armed"] .ink-notes > * {
+  opacity: 0;
+}
+.ink[data-ink="shown"] .ink-notes > * {
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink .ink-art {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }

@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Hedvig_Letters_Serif, IBM_Plex_Mono, Playpen_Sans, Schibsted_Grotesk } from "next/font/google";
+import { Figtree, IBM_Plex_Mono, Playpen_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/content/site";
 
-const text = Schibsted_Grotesk({ variable: "--font-text", subsets: ["latin"] });
-const display = Hedvig_Letters_Serif({ variable: "--font-display", subsets: ["latin"], axes: ["opsz"] });
+/* One open, light grotesque for headlines and text alike (Thryve's calm,
+   Sylvera's precision); the handwriting is kept for notes on drawings. */
+const text = Figtree({ variable: "--font-text", subsets: ["latin"], weight: ["300", "400", "500", "600"] });
+const display = Figtree({ variable: "--font-display", subsets: ["latin"], weight: ["300", "400"] });
 const note = Playpen_Sans({ variable: "--font-note", subsets: ["latin"] });
 /* Registry fields on the credit certificates: the typewriter of a carbon ledger. */
 const mono = IBM_Plex_Mono({ variable: "--font-mono-face", subsets: ["latin"], weight: ["400", "500"] });
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: site.name,
     description: site.description,
-    images: [{ url: "/photos/bamboo-transport.webp", width: 2400, height: 1578 }],
+    images: [{ url: "/photos/composite-factory.webp" }],
   },
   twitter: { card: "summary_large_image" },
 };

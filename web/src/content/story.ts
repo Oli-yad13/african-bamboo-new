@@ -1,6 +1,9 @@
+import type { IllustrationKey } from "@/content/illustrations";
+
 /**
- * The words of the pen-sketch story on the home page: one plot followed from
- * seed to structure. Every figure is from the client's content (site-content.json).
+ * The words of the home page path (chapter 3): one plot followed from seed to
+ * structure, each step beside its artist drawing. Every figure is from the
+ * client's content (site-content.json).
  */
 
 export const storyIntro = {
@@ -12,24 +15,29 @@ export const storyIntro = {
 export type StoryChapter = {
   title: string;
   body: string;
+  /** The drawing for this step (src/content/illustrations.ts). */
+  art: IllustrationKey;
   facts: { value: string; label: string }[];
 };
 
 export const storyChapters: StoryChapter[] = [
   {
     title: "It begins with half a hectare",
+    art: "plot",
     body:
       "Highland plots average half a hectare, farmed season after season with little tree cover, until the soil can no longer hold its water. We start where the farmer stands, with a planting design made for this plot, its soil and its water.",
     facts: [{ value: "0.5 ha", label: "average smallholder plot" }],
   },
   {
     title: "The same hectare, many harvests",
+    art: "grove",
     body:
       "Native highland bamboo and indigenous trees are planted among the crops and livestock already there. Roots hold the soil, the canopy holds the rain, and one hectare yields food, timber and certified forest carbon.",
     facts: [{ value: "VM0047", label: "Verra standard for the carbon project" }],
   },
   {
     title: "Nothing is wasted",
+    art: "kiln",
     body:
       "Selective harvesting keeps the grove healthy. The residue that was once burned becomes biochar in closed-loop kilns run by local enterprises, and returns to the same farms as an affordable fertiliser for acidic soils.",
     facts: [
@@ -39,6 +47,7 @@ export const storyChapters: StoryChapter[] = [
   },
   {
     title: "Fibre becomes structure",
+    art: "press",
     body:
       "Thermally modified and pressed, highland bamboo becomes an engineered fibre composite that outperforms tropical hardwood on strength and passes European certification, with process residues fuelling the line.",
     facts: [
@@ -49,6 +58,7 @@ export const storyChapters: StoryChapter[] = [
   },
   {
     title: "Held by many hands",
+    art: "cooperative",
     body:
       "Seventy cooperatives across Oromia and Sidama bring together about 8,000 smallholder farmers, half of them women. Women- and youth-led enterprises work at every step of the chain.",
     facts: [
@@ -59,6 +69,7 @@ export const storyChapters: StoryChapter[] = [
   },
   {
     title: "Restored landscapes, lasting income",
+    art: "ridge",
     body:
       "Each step is its own bankable pathway: forest and soil carbon, biochar and low-carbon technology. Together they make the restoration pay for itself.",
     facts: [],

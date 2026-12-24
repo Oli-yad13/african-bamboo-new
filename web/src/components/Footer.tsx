@@ -108,23 +108,33 @@ export function Footer() {
         <Layer name="front" />
       </div>
 
-      <div className="wrap pt-[clamp(2.5rem,5vw,4.5rem)] pb-10">
-        <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="sm:col-span-2 lg:col-span-4">
+      <div className="wrap pt-[clamp(2.75rem,5vw,4.5rem)] pb-8">
+        <div className="flex flex-col gap-8 border-b border-night-line pb-[clamp(2.5rem,5vw,4rem)] lg:flex-row lg:items-end lg:justify-between">
+          <p className="serif t-statement max-w-[24ch]">
+            Building nature-based economies that create higher-value markets in the Eastern Afromontane Arc.
+          </p>
+          <Link href="/contact-us" className="pill shrink-0 self-start lg:self-auto">
+            Contact us
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-[clamp(2.5rem,5vw,3.5rem)] sm:gap-x-10 lg:grid-cols-12">
+          <div className="col-span-2 lg:col-span-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/ab-logo-cropped-white.svg" alt={site.name} width={418} height={132} className="h-10 w-auto" />
-            <p className="mt-6 max-w-[30ch] text-night-mute">
-              Building nature-based economies that create higher-value markets in the Eastern Afromontane Arc.
-            </p>
+            <img src="/brand/ab-logo-cropped-white.svg" alt={site.name} width={418} height={132} className="h-9 w-auto" />
+            <p className="t-small mt-5 max-w-[30ch] text-night-mute">{site.places}</p>
           </div>
 
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title} className="lg:col-span-2">
               <h2 className="t-small text-night-mute">{col.title}</h2>
-              <ul className="mt-4 space-y-1">
+              <ul className="mt-3">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="inline-flex min-h-10 items-center hover:text-[#b9dcbf]">
+                    <Link
+                      href={l.href}
+                      className="inline-flex min-h-10 items-center text-[0.95rem] text-paper/90 decoration-1 underline-offset-[0.3em] transition-colors hover:text-paper hover:underline"
+                    >
                       {l.label}
                     </Link>
                   </li>
@@ -134,10 +144,9 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="t-small mt-[clamp(3rem,6vw,4.5rem)] flex flex-col gap-3 border-t border-night-line pt-6 text-night-mute sm:flex-row sm:items-center sm:justify-between">
+        <div className="t-small mt-[clamp(2.5rem,5vw,4rem)] flex flex-col gap-3 border-t border-night-line pt-6 text-night-mute sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} African Bamboo BV</p>
           <p>
-            {site.places}.{" "}
             {site.email ? (
               <a href={`mailto:${site.email}`} className="link text-paper">
                 {site.email}

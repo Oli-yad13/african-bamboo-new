@@ -222,3 +222,10 @@ export const projectPhoto: Record<number, Photo> = {
 
 /** "x hectares" → pending, anything else → a confirmed figure. */
 export const isPending = (figure: string) => /^x\b/i.test(figure.trim());
+
+/* The artist's ink drawings for each solution and project (inner pages). */
+export const solutionInk: Record<number, import("@/content/illustrations").IllustrationKey> = {
+  1: "grove",
+  2: "kiln",
+  3: "press",
+};

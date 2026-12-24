@@ -9,6 +9,35 @@ const ROLES = [
   { label: "Collaborator", extra: "Area of collaboration" },
 ];
 
+/** A radio drawn as a ruled chip; the native input stays in place for keyboard and screen readers. */
+export function ChoiceChip({
+  name,
+  value,
+  checked,
+  onChange,
+}: {
+  name: string;
+  value: string;
+  checked: boolean;
+  onChange: () => void;
+}) {
+  return (
+    <label className="relative inline-flex min-h-11 cursor-pointer items-center rounded-full border border-line bg-paper px-4 text-[0.95rem] transition-colors duration-150 select-none hover:border-ink/40 has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-ink">
+      <input type="radio" name={name} value={value} checked={checked} onChange={onChange} className="sr-only" />
+      {value}
+    </label>
+  );
+}
+
+/** A labelled field: the label above, in the text's own ink. */
+export function FieldLabel({ children, id }: { children: React.ReactNode; id?: string }) {
+  return (
+    <span id={id} className="t-small block pb-2 font-medium text-ink">
+      {children}
+    </span>
+  );
+}
+
 /**
  * The inquiry form. It has no backend yet, so sending it says so plainly
  * instead of pretending the message went anywhere.
@@ -29,15 +58,17 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div role="status" className="border-t-2 border-leaf pt-6">
-        <p className="t-h3">Your message has not been sent</p>
-        <p className="mt-3 max-w-[46ch] text-mute">
+      <div role="status" className="flex min-h-[24rem] flex-col justify-center">
+        <p className="serif t-h2 max-w-[16ch]">Your message has not been sent</p>
+        <p className="mt-4 max-w-[46ch] text-mute">
           This form is not connected to an inbox yet. Until it is, please write to the African Bamboo team
           directly. Nothing you typed has been stored.
         </p>
-        <button type="button" onClick={() => setSent(false)} className="link mt-6 inline-flex min-h-11 items-center">
-          Back to the form
-        </button>
+        <p className="mt-8">
+          <button type="button" onClick={() => setSent(false)} className="link inline-flex min-h-11 cursor-pointer items-center">
+            Back to the form
+          </button>
+        </p>
       </div>
     );
   }
@@ -48,55 +79,46 @@ export function ContactForm() {
         e.preventDefault();
         setSent(true);
       }}
-      className="space-y-8"
+      className="space-y-7"
     >
       <fieldset>
-        <legend className="t-small text-mute">I am a</legend>
-        <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
+        <legend className="t-small pb-3 font-medium text-ink">I am a</legend>
+        <div className="flex flex-wrap gap-2">
           {ROLES.map((r) => (
-            <label key={r.label} className="inline-flex min-h-11 cursor-pointer items-center gap-2.5">
-              <input
-                type="radio"
-                name="role"
-                value={r.label}
-                checked={role === r.label}
-                onChange={() => setRole(r.label)}
-                className="size-4 accent-[var(--leaf)]"
-              />
-              <span>{r.label}</span>
-            </label>
+            <ChoiceChip key={r.label} name="role" value={r.label} checked={role === r.label} onChange={() => setRole(r.label)} />
           ))}
         </div>
       </fieldset>
 
-      <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+      <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
         <label className="block">
-          <span className="t-small text-mute">Full name</span>
-          <input required name="name" autoComplete="name" className="field mt-1" />
+          <FieldLabel>Full name</FieldLabel>
+          <input required name="name" autoComplete="name" className="field" />
         </label>
         <label className="block">
-          <span className="t-small text-mute">Organization</span>
-          <input required name="organization" autoComplete="organization" className="field mt-1" />
+          <FieldLabel>Organization</FieldLabel>
+          <input required name="organization" autoComplete="organization" className="field" />
         </label>
         <label className="block sm:col-span-2">
-          <span className="t-small text-mute">Email</span>
-          <input required type="email" name="email" autoComplete="email" className="field mt-1" />
+          <FieldLabel>Email</FieldLabel>
+          <input required type="email" name="email" autoComplete="email" className="field" />
         </label>
         <label className="block sm:col-span-2">
-          <span className="t-small text-mute" id={`${id}-extra`}>
-            {current.extra}
-          </span>
-          <input name="detail" aria-labelledby={`${id}-extra`} className="field mt-1" />
+          <FieldLabel id={`${id}-extra`}>{current.extra}</FieldLabel>
+          <input name="detail" aria-labelledby={`${id}-extra`} className="field" />
         </label>
         <label className="block sm:col-span-2">
-          <span className="t-small text-mute">Message</span>
-          <textarea required name="message" rows={4} className="field mt-1" />
+          <FieldLabel>Message</FieldLabel>
+          <textarea required name="message" rows={4} className="field" />
         </label>
       </div>
 
-      <button type="submit" className="link inline-flex min-h-11 items-center text-[1.1rem] font-medium">
-        Send message
-      </button>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
+        <button type="submit" className="pill cursor-pointer">
+          Send message
+        </button>
+        <p className="t-small text-mute">All fields except the detail line are required.</p>
+      </div>
     </form>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChoiceChip, FieldLabel } from "@/components/ContactForm";
 
 const TIERS = ["Supporter", "Partner", "Champion"];
 
@@ -11,15 +12,17 @@ export function PledgeForm() {
 
   if (sent) {
     return (
-      <div role="status" className="border-t-2 border-leaf pt-6">
-        <p className="t-h3">Your pledge has not been sent</p>
-        <p className="mt-3 max-w-[46ch] text-mute">
+      <div role="status" className="flex min-h-[20rem] flex-col justify-center">
+        <p className="serif t-h2 max-w-[16ch]">Your pledge has not been sent</p>
+        <p className="mt-4 max-w-[46ch] text-mute">
           Pledges are not connected to an inbox yet, and nothing you typed has been stored. Please contact the
           African Bamboo team directly about a {tier} pledge.
         </p>
-        <button type="button" onClick={() => setSent(false)} className="link mt-6 inline-flex min-h-11 items-center">
-          Back to the form
-        </button>
+        <p className="mt-8">
+          <button type="button" onClick={() => setSent(false)} className="link inline-flex min-h-11 cursor-pointer items-center">
+            Back to the form
+          </button>
+        </p>
       </div>
     );
   }
@@ -30,44 +33,34 @@ export function PledgeForm() {
         e.preventDefault();
         setSent(true);
       }}
-      className="space-y-8"
+      className="space-y-7"
     >
       <fieldset>
-        <legend className="t-small text-mute">Pledge level</legend>
-        <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
+        <legend className="t-small pb-3 font-medium text-ink">Pledge level</legend>
+        <div className="flex flex-wrap gap-2">
           {TIERS.map((t) => (
-            <label key={t} className="inline-flex min-h-11 cursor-pointer items-center gap-2.5">
-              <input
-                type="radio"
-                name="tier"
-                value={t}
-                checked={tier === t}
-                onChange={() => setTier(t)}
-                className="size-4 accent-[var(--leaf)]"
-              />
-              <span>{t}</span>
-            </label>
+            <ChoiceChip key={t} name="tier" value={t} checked={tier === t} onChange={() => setTier(t)} />
           ))}
         </div>
-        <p className="t-small mt-2 text-mute">
+        <p className="t-small mt-3 text-mute">
           Amounts for each level: <span className="pending">to confirm</span>
         </p>
       </fieldset>
-      <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+      <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
         <label className="block">
-          <span className="t-small text-mute">Full name</span>
-          <input required name="name" autoComplete="name" className="field mt-1" />
+          <FieldLabel>Full name</FieldLabel>
+          <input required name="name" autoComplete="name" className="field" />
         </label>
         <label className="block">
-          <span className="t-small text-mute">Organization</span>
-          <input required name="organization" autoComplete="organization" className="field mt-1" />
+          <FieldLabel>Organization</FieldLabel>
+          <input required name="organization" autoComplete="organization" className="field" />
         </label>
         <label className="block sm:col-span-2">
-          <span className="t-small text-mute">Email</span>
-          <input required type="email" name="email" autoComplete="email" className="field mt-1" />
+          <FieldLabel>Email</FieldLabel>
+          <input required type="email" name="email" autoComplete="email" className="field" />
         </label>
       </div>
-      <button type="submit" className="link inline-flex min-h-11 items-center text-[1.1rem] font-medium">
+      <button type="submit" className="pill cursor-pointer">
         Send my pledge
       </button>
     </form>

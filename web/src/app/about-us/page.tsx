@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
 import { LeafShadow } from "@/components/LeafShadow";
 import { Photo } from "@/components/Photo";
-import { Print } from "@/components/Print";
 import { Chapter } from "@/components/Chapter";
 import { StoryThread } from "@/components/StoryThread";
 import { ScrubText } from "@/components/fx/ScrubText";
-import { advisors, photos, site, SKETCH_H, SKETCH_W, sketches, supportTeam, team } from "@/content/site";
 import { Panel } from "@/components/Panel";
+import { Ink } from "@/components/pages/Ink";
+import { PhotoBand } from "@/components/pages/PhotoBand";
+import { DotGrid } from "@/components/pages/Graphics";
+import { advisors, impact, photos, site, supportTeam, team } from "@/content/site";
 import { groupBy } from "@/content/format";
 
 export const metadata: Metadata = {
@@ -37,19 +39,23 @@ const exchangeTimeline = [
   { when: "Later", what: "Hochschule Rosenheim: market research on outdoor decking and wall cladding" },
 ];
 
-/* The story told as chapters: each paragraph of the brief, opened by its own first sentence. */
-const chapters = [
-  { word: "Where it starts", print: null },
-  { word: "The engine", print: { photo: photos.boards, sketch: sketches.press } },
-  { word: "The land", print: { photo: photos.sidama, sketch: sketches.kiln } },
-  { word: "The people", print: { photo: photos.farmers, sketch: sketches.cooperative } },
-  { word: "What comes next", print: { photo: photos.meeting, sketch: undefined } },
+/* The people, from the story's fourth paragraph. Each grid is drawn from
+   its own figure; the inked dots are the women's share where one is given. */
+const people = [
+  { value: impact.cooperatives, label: "cooperatives across Oromia and Sidama", dots: 70, filled: 70, key: "One dot, one cooperative" },
+  { value: `About ${impact.farmers}`, label: "smallholder farmers, 50% of them women", dots: 80, filled: 40, key: "One dot, 100 farmers; inked, women" },
+  { value: impact.msmes, label: "MSMEs led by women and youth", dots: 40, filled: 40, key: "One dot, 10 enterprises" },
+  { value: `Over ${impact.jobs}`, label: "jobs created, 50% female representation", dots: 45, filled: 23, key: "One dot, 100 jobs; inked, women" },
 ];
 
 const lead = (t: string) => {
   const i = t.search(/(?<=\.)\s/);
   return i < 0 ? [t, ""] : [t.slice(0, i), t.slice(i + 1)];
 };
+
+const [engineLead, engineRest] = lead(story[1]);
+const [landLead, landRest] = lead(story[2]);
+const [nextLead, nextRest] = lead(story[4]);
 
 export default function AboutPage() {
   return (
@@ -60,82 +66,133 @@ export default function AboutPage() {
         <Photo photo={photos.harvest} priority sizes="100vw" frame aspect="aspect-[4/3] sm:aspect-[21/9]" position="40% 40%" />
       </div>
 
-      <StoryThread>
-        <h2 id="story" className="sr-only">
-          Our story
-        </h2>
+      <h2 id="story" className="sr-only">
+        Our story
+      </h2>
 
+      <StoryThread>
         {/* 1. The resource and the gaps: the whole opening paragraph, read as one statement. */}
         <section aria-label="Where it starts" className="band relative isolate overflow-clip">
           <LeafShadow variant="contour" className="-top-10 -right-40 h-[110%]" flip tilt={10} strength={0.05} />
           <div className="wrap">
-            <Chapter n={1}>{chapters[0].word}</Chapter>
+            <Chapter n={1}>Where it starts</Chapter>
             <ScrubText className="serif t-statement mt-5 max-w-[38ch]" text={story[0]} />
           </div>
         </section>
 
-        {/* 2–5. One chapter per paragraph, each beside a print from the field. */}
-        {story.slice(1).map((para, k) => {
-          const i = k + 1;
-          const c = chapters[i];
-          const [first, rest] = lead(para);
-          const flip = i % 2 === 0;
-          return (
-            <section key={c.word} aria-label={c.word} className="pb-[clamp(3.5rem,7vw,6.5rem)]">
-              <div className="wrap grid items-center gap-x-10 gap-y-10 lg:grid-cols-12">
-                <div className={`lg:col-span-6 ${flip ? "lg:order-2 lg:col-start-7" : ""}`}>
-                  <Chapter n={i + 1}>{c.word}</Chapter>
-                  <p className="serif mt-4 text-[clamp(1.45rem,2.2vw,2rem)] leading-[1.22] tracking-[-0.01em]">{first}</p>
-                  {rest && <p className="prose-line mt-5 text-mute">{rest}</p>}
-                </div>
-                {c.print && (
-                  <Print
-                    photo={c.print.photo}
-                    sketch={c.print.sketch}
-                    aspect="aspect-[4/3]"
-                    className={`lg:col-span-5 ${flip ? "lg:order-1" : "lg:col-start-8"}`}
-                  />
-                )}
-              </div>
-            </section>
-          );
-        })}
+        {/* 2. The engine: the manufacturing that pays for the restoration. */}
+        <section aria-label="The engine" className="pb-[clamp(3.5rem,7vw,6rem)]">
+          <div className="wrap grid items-center gap-x-10 gap-y-8 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <Chapter n={2}>The engine</Chapter>
+              <p className="serif mt-4 text-[clamp(1.6rem,2.4vw,2.2rem)] leading-[1.18] tracking-[-0.02em]">{engineLead}</p>
+              <p className="prose-line mt-5 text-mute">{engineRest}</p>
+            </div>
+            <Ink name="press" sizes="(min-width: 1024px) 56vw, 100vw" className="lg:col-span-7" />
+          </div>
+        </section>
+      </StoryThread>
 
-        <section aria-labelledby="team">
-          <div className="wrap band">
+      {/* 3. The land, seen whole. */}
+      <PhotoBand
+        photo={photos.sidama}
+        position="50% 55%"
+        aria-label="The land"
+        aside={<p className="prose-line text-paper/85">{landRest}</p>}
+      >
+        <Chapter n={3} anchor={false}>
+          The land
+        </Chapter>
+        <p className="serif t-statement mt-4 max-w-[24ch]">{landLead}</p>
+      </PhotoBand>
+
+      <StoryThread>
+        {/* 4. The people: who the network is, counted. */}
+        <section aria-label="The people" className="band">
+          <div className="wrap">
+            <div className="grid items-center gap-x-10 gap-y-8 lg:grid-cols-12">
+              <Ink name="cooperative" sizes="(min-width: 1024px) 50vw, 100vw" className="lg:order-2 lg:col-span-6 lg:col-start-7" />
+              <div className="lg:order-1 lg:col-span-5">
+                <Chapter n={4}>The people</Chapter>
+                <p className="serif mt-4 text-[clamp(1.6rem,2.4vw,2.2rem)] leading-[1.18] tracking-[-0.02em]">{story[3]}</p>
+              </div>
+            </div>
+            <dl className="mt-[clamp(2rem,4vw,3rem)] grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {people.map((f) => (
+                <div key={f.label} className="card flex flex-col p-5">
+                  <dt className="t-small text-mute">{f.label}</dt>
+                  <dd className="serif mt-2 text-[clamp(2rem,3vw,2.75rem)] leading-none tracking-[-0.03em] tabular-nums">{f.value}</dd>
+                  <dd className="mt-auto pt-6 text-ink">
+                    <DotGrid count={f.dots} filled={f.filled} cols={20} className="max-w-none" />
+                    <span className="t-small mt-2 block text-mute">{f.key}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* 5. What comes next. */}
+        <section aria-label="What comes next" className="wash-low mx-[clamp(0.75rem,1.5vw,1.5rem)] overflow-hidden rounded-[clamp(1.25rem,2.5vw,2.25rem)]">
+          <div className="wrap grid items-end gap-x-10 gap-y-8 py-[clamp(3rem,6vw,5.5rem)] lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <Chapter n={5}>What comes next</Chapter>
+              <p className="serif t-statement mt-4 max-w-[26ch]">{nextLead}</p>
+              <p className="prose-line mt-5 text-mute">{nextRest}</p>
+              <p className="mt-8">
+                <Link href="/contact-us" className="pill">
+                  Contact us
+                </Link>
+              </p>
+            </div>
+            <Photo
+              photo={photos.meeting}
+              sizes="(min-width: 1024px) 22vw, 60vw"
+              aspect="aspect-[4/5]"
+              position="50% 30%"
+              className="max-w-[20rem] lg:col-span-3 lg:col-start-10 lg:max-w-none"
+            />
+          </div>
+        </section>
+
+        {/* 6. The team. */}
+        <section aria-labelledby="team" className="band">
+          <div className="wrap">
             <div className="grid gap-x-10 gap-y-6 lg:grid-cols-12 lg:items-end">
-              <div className="lg:col-span-4">
+              <div className="lg:col-span-5">
                 <Chapter n={6}>The team</Chapter>
                 <h2 id="team" className="serif t-h2 mt-4">
                   Our team
                 </h2>
               </div>
-              <p className="max-w-[60ch] text-mute lg:col-span-8">
+              <p className="max-w-[60ch] text-mute lg:col-span-7">
                 Our strength lies in our ecosystem; uniting our core staff with lead smallholder farmers, MSMEs, and
                 key stakeholders across Ethiopia, Kenya, Rwanda, and Ghana. Together, we bring deep expertise in
                 technology, project development, and finance to execute projects from design to delivery.
               </p>
             </div>
 
-            <div className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-x-10 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
-              {groupBy(team, (t) => t.dept).map(([dept, people]) => (
-                <div key={dept}>
-                  <h3 className="t-small border-b border-line pb-3 text-mute">{dept}</h3>
+            <div className="mt-[clamp(2rem,4vw,3rem)] gap-3 md:columns-2 xl:columns-3 [&>*]:mb-3 [&>*]:break-inside-avoid">
+              {groupBy(team, (t) => t.dept).map(([dept, members]) => (
+                <div key={dept} className="card px-5 pt-4 pb-2">
+                  <h3 className="t-small pb-2 text-mute">{dept}</h3>
                   <ul>
-                    {people.map((p) => (
-                      <li key={p.name} className="border-b border-line">
+                    {members.map((p) => (
+                      <li key={p.name} className="border-t border-rule">
                         {p.bio ? (
                           <details className="group">
-                            <summary className="flex min-h-14 cursor-pointer list-none items-baseline justify-between gap-4 py-3 [&::-webkit-details-marker]:hidden">
+                            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 [&::-webkit-details-marker]:hidden">
                               <span>
                                 <span className="block font-medium">{p.name}</span>
                                 <span className="t-small block text-mute">{p.role}</span>
                               </span>
-                              <span aria-hidden="true" className="t-small text-leaf group-open:hidden">
-                                Bio
-                              </span>
-                              <span aria-hidden="true" className="t-small hidden text-leaf group-open:inline">
-                                Close
+                              <span
+                                aria-hidden="true"
+                                className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-rule transition-transform duration-200 group-open:rotate-45"
+                              >
+                                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 fill-none stroke-current stroke-[1.5]">
+                                  <path d="M8 3v10M3 8h10" strokeLinecap="round" />
+                                </svg>
                               </span>
                             </summary>
                             <p className="t-small pb-5 text-mute">{p.bio}</p>
@@ -152,11 +209,13 @@ export default function AboutPage() {
                 </div>
               ))}
 
-              <div>
-                <h3 className="t-small border-b border-line pb-3 text-mute">Support team</h3>
-                <ul className="mt-3 space-y-1.5">
-                  {supportTeam.map((n) => (
-                    <li key={n}>{n}</li>
+              <div className="card bg-cloud px-5 pt-4 pb-4">
+                <h3 className="t-small pb-2 text-mute">Support team</h3>
+                <ul className="border-t border-rule pt-3">
+                  {supportTeam.map((name) => (
+                    <li key={name} className="py-1">
+                      {name}
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -164,6 +223,7 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* 7. Advisors. */}
         <Panel aria-labelledby="advisors">
           <div className="wrap band grid gap-x-10 gap-y-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
@@ -180,7 +240,7 @@ export default function AboutPage() {
                 >
                   <dt>
                     <span className="t-h3 block">{a.name}</span>
-                    <span className="note mt-1 block text-leaf">{a.tag}</span>
+                    <span className="note mt-1 block text-sky">{a.tag}</span>
                   </dt>
                   <dd className="text-mute sm:pt-1">{a.bio}</dd>
                 </div>
@@ -189,41 +249,40 @@ export default function AboutPage() {
           </div>
         </Panel>
 
-        <section aria-labelledby="exchange">
-          <div className="wrap band grid gap-x-10 gap-y-10 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <Chapter n={8}>The exchange</Chapter>
-              <h2 id="exchange" className="serif t-h2 mt-4 max-w-[18ch]">
-                North to South knowledge and experience exchange
-              </h2>
-              <Image
-                src={sketches.exchange.src}
-                alt={sketches.exchange.alt}
-                width={SKETCH_W}
-                height={SKETCH_H}
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="mt-8 h-auto w-full mix-blend-multiply"
-              />
-            </div>
-            <div className="lg:col-span-6 lg:pt-2">
-              {exchange.map((para) => (
-                <p key={para.slice(0, 24)} className="prose-line mt-5 text-mute first:mt-0">
-                  {para}
-                </p>
-              ))}
-              <ol className="mt-10">
-                {exchangeTimeline.map((e) => (
-                  <li key={e.what} className="grid grid-cols-[5rem_1fr] gap-x-4 border-t border-line py-3 last:border-b">
-                    <span className="note text-leaf">{e.when}</span>
-                    <span className="t-small">{e.what}</span>
-                  </li>
+        {/* 8. The exchange. */}
+        <section aria-labelledby="exchange" className="band">
+          <div className="wrap">
+            <div className="grid items-center gap-x-10 gap-y-8 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <Chapter n={8}>The exchange</Chapter>
+                <h2 id="exchange" className="serif t-h2 mt-4 max-w-[18ch]">
+                  North to South knowledge and experience exchange
+                </h2>
+                {exchange.map((para) => (
+                  <p key={para.slice(0, 24)} className="prose-line mt-5 text-mute">
+                    {para}
+                  </p>
                 ))}
-              </ol>
-              <p className="t-small mt-6 text-mute">
-                Names, years and pictures of the past interns, with a short quote from each, will be added once
-                supplied.
-              </p>
+              </div>
+              <Ink name="exchange" sizes="(min-width: 1024px) 56vw, 100vw" className="lg:col-span-7" />
             </div>
+
+            {/* The years, along one ruled line. */}
+            <ol className="relative mt-[clamp(2.5rem,5vw,4rem)] grid gap-x-8 gap-y-6 border-t border-ink/20 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+              {exchangeTimeline.map((e) => (
+                <li key={e.what} className="relative">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -top-[1.85rem] left-0 hidden h-2.5 w-2.5 rounded-full border border-ink bg-paper sm:block"
+                  />
+                  <span className="serif block text-[clamp(1.6rem,2.2vw,2rem)] leading-none tracking-[-0.02em]">{e.when}</span>
+                  <span className="t-small mt-3 block text-mute">{e.what}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="t-small mt-8 text-mute">
+              Names, years and pictures of the past interns, with a short quote from each, will be added once supplied.
+            </p>
           </div>
         </section>
       </StoryThread>

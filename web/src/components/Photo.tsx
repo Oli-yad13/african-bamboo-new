@@ -15,6 +15,7 @@ export function Photo({
   photo: PhotoT;
   className?: string;
   sizes?: string;
+  /** The page's first, largest image: preloaded. */
   priority?: boolean;
   caption?: string;
   aspect?: string;
@@ -30,7 +31,7 @@ export function Photo({
         width={photo.w}
         height={photo.h}
         sizes={sizes}
-        priority={priority}
+        preload={priority}
         className={aspect ? "absolute inset-0 h-full w-full object-cover" : "h-auto w-full"}
         style={{ objectPosition: position }}
       />

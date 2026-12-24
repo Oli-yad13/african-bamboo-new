@@ -7,18 +7,20 @@ import { Photo } from "@/components/Photo";
 import {
   approach,
   isPending,
+  photos,
   projectPhoto,
   projects,
-  SKETCH_H,
-  SKETCH_W,
-  solutionArt,
   solutionShort,
   solutionSlug,
 } from "@/content/site";
 import { placeCase } from "@/content/format";
 
+/* On the home page the factory photograph opens the page, so the
+   manufacturing project shows its boards here instead: no print repeats. */
+const homePhoto = (id: number) => (id === 3 ? photos.boards : projectPhoto[id]);
+
 /* Where each photograph's subject sits, so the crop keeps it in frame. */
-const focus: Record<number, string> = { 1: "62% 45%", 2: "50% 50%", 3: "35% 55%" };
+const focus: Record<number, string> = { 1: "62% 45%", 2: "50% 50%", 3: "50% 50%" };
 
 const firstSentence = (t: string) => t.split(/(?<=\.)\s/)[0];
 
@@ -62,13 +64,13 @@ export function ProjectStories({ header }: { header: React.ReactNode }) {
   }, []);
 
   return (
-    <div className="grid px-[clamp(1.25rem,4vw,4rem)] lg:grid-cols-[minmax(0,1fr)_minmax(22rem,27rem)] lg:gap-x-[clamp(2.5rem,4vw,4.5rem)] lg:pr-[clamp(1.25rem,4vw,4rem)] lg:pl-[clamp(0.75rem,1.5vw,1.5rem)]">
+    <div className="grid px-[clamp(1.25rem,4vw,4rem)] lg:grid-cols-[minmax(0,1fr)_minmax(20rem,25rem)] lg:gap-x-[clamp(2rem,3.2vw,3.75rem)] lg:pr-[clamp(1.25rem,4vw,4rem)] lg:pl-[clamp(0.75rem,1.5vw,1.5rem)]">
       {/* The photograph, pinned while its story scrolls past. */}
       <div className="hidden lg:block" aria-hidden="true">
         <div className="sticky top-[calc(4.5rem+0.75rem)] h-[calc(100svh-4.5rem-1.5rem)]">
           <div className="relative h-full overflow-hidden rounded-frame bg-raised">
             {projects.map((p, i) => {
-              const photo = projectPhoto[p.id];
+              const photo = homePhoto(p.id);
               return (
                 <Image
                   key={p.id}
@@ -84,30 +86,11 @@ export function ProjectStories({ header }: { header: React.ReactNode }) {
               );
             })}
           </div>
-          {/* The field sketch of the same work, pinned to the corner of the print. */}
-          <div className="absolute right-5 bottom-5 w-[34%] max-w-[22rem] rotate-[1.5deg] rounded-photo bg-paper p-2 shadow-[0_14px_34px_-14px_rgb(10_26_62/0.45)]">
-            {projects.map((p, i) => {
-              const s = solutionArt[p.solutionId].sketch;
-              return (
-                <Image
-                  key={p.id}
-                  src={s.src}
-                  alt=""
-                  width={SKETCH_W}
-                  height={SKETCH_H}
-                  sizes="20vw"
-                  className={`h-auto w-full transition-opacity duration-700 motion-reduce:transition-none ${
-                    i === active ? "relative opacity-100" : "absolute inset-2 w-[calc(100%-1rem)] opacity-0"
-                  }`}
-                />
-              );
-            })}
-          </div>
         </div>
       </div>
 
       <div>
-        <div className="pt-[clamp(1.5rem,3vw,2.5rem)] lg:pt-[clamp(3rem,10svh,6rem)]">{header}</div>
+        <div className="pt-[clamp(1.5rem,3vw,2.5rem)] lg:pt-[clamp(1.5rem,5svh,3rem)]">{header}</div>
         {projects.map((p, i) => {
           const a = approach[p.solutionId - 1];
           return (
@@ -118,16 +101,16 @@ export function ProjectStories({ header }: { header: React.ReactNode }) {
               ref={(n) => {
                 steps.current[i] = n;
               }}
-              className="flex flex-col justify-center py-10 lg:min-h-[76svh] lg:py-8"
+              className="flex flex-col justify-center py-8 lg:min-h-[70svh] lg:py-6"
             >
               <Photo
-                photo={projectPhoto[p.id]}
-                className="-mx-[calc(clamp(1.25rem,4vw,4rem)-0.75rem)] mb-8 lg:hidden"
+                photo={homePhoto(p.id)}
+                className="-mx-[calc(clamp(1.25rem,4vw,4rem)-0.75rem)] mb-6 lg:hidden"
                 sizes="100vw"
                 aspect="aspect-[4/5] sm:aspect-[4/3]"
                 position={focus[p.id]}
               />
-              <p className="note text-leaf">{placeCase(p.location)}</p>
+              <p className="note text-[var(--pen-blue)]">{placeCase(p.location)}</p>
               <h3 className="serif t-h2 mt-2">{p.title}</h3>
 
               <dl className="mt-8 space-y-6">

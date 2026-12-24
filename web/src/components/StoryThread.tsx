@@ -99,7 +99,7 @@ export function StoryThread({ children }: { children: React.ReactNode }) {
           width="100%"
           height={geo.h}
         >
-          <path ref={line} d={geo.d} fill="none" stroke="var(--ink)" strokeOpacity="0.5" strokeWidth="1.4" strokeLinecap="round" />
+          <path ref={line} d={geo.d} fill="none" stroke="var(--ink)" strokeOpacity="0.32" strokeWidth="1.3" strokeLinecap="round" />
           {geo.marks.map((m, i) => (
             <g
               key={i}
@@ -107,8 +107,8 @@ export function StoryThread({ children }: { children: React.ReactNode }) {
               data-y={m.y}
               className="opacity-0 transition-opacity duration-500 data-[on]:opacity-100 motion-reduce:transition-none"
             >
-              <ellipse cx={geo.x} cy={m.y} rx="4.2" ry="2.1" fill="var(--paper)" stroke="var(--leaf)" strokeWidth="1.6" />
-              <path d={tie(geo.x + 5, m)} fill="none" stroke="var(--leaf)" strokeWidth="1.5" strokeLinecap="round" />
+              <ellipse cx={geo.x} cy={m.y} rx="4.2" ry="2.1" fill="var(--paper)" stroke="var(--ink)" strokeWidth="1.4" />
+              <path d={tie(geo.x + 5, m)} fill="none" stroke="var(--ink)" strokeOpacity="0.7" strokeWidth="1.3" strokeLinecap="round" />
             </g>
           ))}
         </svg>
