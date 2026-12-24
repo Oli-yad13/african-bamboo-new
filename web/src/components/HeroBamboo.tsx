@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
 
 /**
  * The hero bamboo clump, drawn in ink on load and then left swaying.
@@ -40,15 +40,21 @@ type Culm = {
 };
 type Data = { w: number; h: number; ink: string; paper: string; tint: string; culms: Culm[] };
 
-let cache: Promise<Data> | null = null;
-const load = () =>
-  (cache ??= fetch(SRC).then((r) => {
-    if (!r.ok) throw new Error(`${SRC}: ${r.status}`);
-    return r.json() as Promise<Data>;
-  }).catch((e) => {
-    cache = null;
-    throw e;
-  }));
+const cache = new Map<string, Promise<Data>>();
+const load = (src: string) => {
+  let p = cache.get(src);
+  if (!p) {
+    p = fetch(src).then((r) => {
+      if (!r.ok) throw new Error(`${src}: ${r.status}`);
+      return r.json() as Promise<Data>;
+    }).catch((e) => {
+      cache.delete(src);
+      throw e;
+    });
+    cache.set(src, p);
+  }
+  return p;
+};
 
 /* ---------- timing (seconds) ---------- */
 const START = 0.15; // first pen down
@@ -98,7 +104,27 @@ function easeInverse(ease: string, p: number) {
   return (lo + hi) / 2;
 }
 
-export function HeroBamboo({ className }: { className?: string }) {
+/**
+ * `scrub`: a selector for the section that drives the drawing. On wide
+ * screens the first culms rise on load (to `intro` of the drawing) and the
+ * rest of the stand grows as that section scrolls past; scrolling back
+ * reverses it. Without it, or on small screens, the drawing plays once.
+ */
+export function HeroBamboo({
+  className,
+  scrub,
+  intro = 0.2,
+  src = SRC,
+  aspect = "900 / 1100",
+}: {
+  className?: string;
+  scrub?: string;
+  intro?: number;
+  /** Animation data from `bamboo-sketch.mjs --anim`. */
+  src?: string;
+  /** Its width / height, so the box is sized before the data arrives. */
+  aspect?: string;
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [data, setData] = useState<Data | null>(null);
@@ -114,7 +140,7 @@ export function HeroBamboo({ className }: { className?: string }) {
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         io.disconnect();
-        load()
+        load(src)
           .then((d) => {
             if (!live) return;
             setStill(prefersReducedMotion());
@@ -129,12 +155,13 @@ export function HeroBamboo({ className }: { className?: string }) {
       live = false;
       io.disconnect();
     };
-  }, []);
+  }, [src]);
 
   // Draw-in, then idle sway.
   useEffect(() => {
     const root = rootRef.current;
     if (!root || !data || still) return;
+    const trigger = scrub && window.matchMedia("(min-width: 1024px)").matches ? document.querySelector(scrub) : null;
 
     const q = <T extends Element>(sel: string) => Array.from(root.querySelectorAll<T>(sel));
     const idle: Animation[] = [];
@@ -143,6 +170,7 @@ export function HeroBamboo({ className }: { className?: string }) {
     let tl: gsap.core.Timeline | null = null;
 
     const finish = () => {
+      if (trigger) return; // scrolled drawings can run backwards, so the masks stay
       done = true;
       // The reveal masks have done their job; drop them so nothing is re-masked.
       q<SVGGElement>("[data-masked]").forEach((g) => g.removeAttribute("mask"));
@@ -212,6 +240,22 @@ export function HeroBamboo({ className }: { className?: string }) {
       });
     }, root);
 
+    let st: ScrollTrigger | null = null;
+    if (trigger && tl) {
+      const line = tl as gsap.core.Timeline;
+      done = true; // the timeline follows the scroll, never plays by itself
+      const target = (p: number) => intro + (1 - intro) * p;
+      st = ScrollTrigger.create({
+        trigger,
+        start: "top top",
+        end: "bottom bottom",
+        onUpdate: (self) =>
+          gsap.to(line, { progress: target(self.progress), duration: 0.7, ease: "power2.out", overwrite: true }),
+      });
+      gsap.to(line, { progress: target(st.progress), duration: 1.6, ease: "power2.out", delay: 0.15 });
+      startIdle(); // the stand sways while it grows
+    }
+
     function startIdle() {
       data!.culms.forEach((c, i) => {
         const culmEl = root!.querySelector<HTMLElement>(`[data-culm="${i}"]`);
@@ -265,9 +309,10 @@ export function HeroBamboo({ className }: { className?: string }) {
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
       idle.forEach((a) => a.cancel());
+      st?.kill();
       ctx.revert();
     };
-  }, [data, still]);
+  }, [data, still, scrub, intro]);
 
   const drawing = useMemo(() => {
     if (!data) return null;
@@ -388,7 +433,7 @@ export function HeroBamboo({ className }: { className?: string }) {
       className={`pointer-events-none select-none ${className ?? "relative w-full"}`}
       // Clip only the foot, so culm bases end exactly on the bottom edge while
       // swaying crowns and leaves may run past the other sides.
-      style={{ aspectRatio: "900 / 1100", clipPath: "inset(-60% -60% 0 -60%)" }}
+      style={{ aspectRatio: aspect, clipPath: "inset(-60% -60% 0 -60%)" }}
     >
       {drawing}
     </div>

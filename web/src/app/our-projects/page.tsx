@@ -7,6 +7,7 @@ import { Chapter } from "@/components/Chapter";
 import { StoryThread } from "@/components/StoryThread";
 import { approach, impact, projectPhoto, projects, site, solutionArt, solutionShort, solutionSlug } from "@/content/site";
 import { LeafShadow } from "@/components/LeafShadow";
+import { Panel } from "@/components/Panel";
 import { placeCase } from "@/content/format";
 
 export const metadata: Metadata = {
@@ -135,8 +136,7 @@ export default function ProjectsPage() {
           );
         })}
 
-        <section aria-labelledby="programs" className="relative isolate mt-[clamp(3.5rem,7vw,6.5rem)] overflow-clip bg-mist">
-        <LeafShadow variant="contour" className="-top-20 -right-28 h-[150%]" flip tilt={6} strength={0.07} />
+        <Panel tone="leaf" aria-labelledby="programs" className="mt-[clamp(3.5rem,7vw,6.5rem)] mb-[clamp(0.75rem,1.5vw,1.5rem)]">
         <div className="wrap band grid gap-x-10 gap-y-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Chapter n={4}>Who holds us to it</Chapter>
@@ -148,7 +148,7 @@ export default function ProjectsPage() {
             {programs.map((g) => (
               <div
                 key={g.role}
-                className="grid gap-x-8 gap-y-1 border-t border-ink/15 py-5 last:border-b sm:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"
+                className="grid gap-x-8 gap-y-1 border-t border-paper/20 py-5 last:border-b sm:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"
               >
                 <dt className="t-small pt-1 text-mute">{g.role}</dt>
                 <dd className="t-h3 font-normal">{g.names}</dd>
@@ -157,7 +157,7 @@ export default function ProjectsPage() {
           </dl>
           <p className="t-small text-mute lg:col-span-8 lg:col-start-5">Partner and program logos will be added here once the files are supplied.</p>
         </div>
-      </section>
+      </Panel>
       </StoryThread>
     </>
   );

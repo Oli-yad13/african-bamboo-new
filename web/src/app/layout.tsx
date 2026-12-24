@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hedvig_Letters_Serif, Playpen_Sans, Schibsted_Grotesk } from "next/font/google";
+import { Hedvig_Letters_Serif, IBM_Plex_Mono, Playpen_Sans, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -9,6 +9,8 @@ import { site } from "@/content/site";
 const text = Schibsted_Grotesk({ variable: "--font-text", subsets: ["latin"] });
 const display = Hedvig_Letters_Serif({ variable: "--font-display", subsets: ["latin"], axes: ["opsz"] });
 const note = Playpen_Sans({ variable: "--font-note", subsets: ["latin"] });
+/* Registry fields on the credit certificates: the typewriter of a carbon ledger. */
+const mono = IBM_Plex_Mono({ variable: "--font-mono-face", subsets: ["latin"], weight: ["400", "500"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -35,7 +37,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${text.variable} ${display.variable} ${note.variable} antialiased`}>
+    <html lang="en" className={`${text.variable} ${display.variable} ${note.variable} ${mono.variable} antialiased`}>
       <body className="flex min-h-svh flex-col">
         <a
           href="#main"

@@ -6,6 +6,7 @@ import { Photo } from "@/components/Photo";
 import { Chapter } from "@/components/Chapter";
 import { StoryThread } from "@/components/StoryThread";
 import { LeafShadow } from "@/components/LeafShadow";
+import { Panel } from "@/components/Panel";
 import {
   approach,
   getSolution,
@@ -132,7 +133,7 @@ export default async function SolutionPage({ params }: Props) {
 
         {/* The measured result, where there is one. */}
         {s.benchmarks && (
-          <section aria-labelledby="benchmarks" className="band bg-mist">
+          <Panel aria-labelledby="benchmarks" className="band">
             <div className="wrap">
               <Chapter n={ch()}>How it measures up</Chapter>
               <h2 id="benchmarks" className="serif t-h2 mt-4">
@@ -140,7 +141,7 @@ export default async function SolutionPage({ params }: Props) {
               </h2>
               <dl className="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
                 {s.benchmarks.map((b) => (
-                  <div key={b.label} className="border-t border-ink/15 py-6">
+                  <div key={b.label} className="border-t border-paper/20 py-6">
                     <dt className="t-small text-mute">{b.label}</dt>
                     <dd className="serif mt-2 text-[clamp(2.2rem,3.6vw,3.2rem)] leading-none tabular-nums">{b.value}</dd>
                     {b.note && <dd className="t-small mt-3 text-mute">{b.note}</dd>}
@@ -148,7 +149,7 @@ export default async function SolutionPage({ params }: Props) {
                 ))}
               </dl>
             </div>
-          </section>
+          </Panel>
         )}
 
         {/* Where it runs, and where to go next. */}

@@ -16,7 +16,7 @@ export function Chapter({
   className?: string;
 }) {
   return (
-    <p data-chapter={anchor ? n : undefined} className={`note text-[1.1rem] text-leaf ${className}`}>
+    <p data-chapter={anchor ? n : undefined} className={`chapter-mark note text-[1.1rem] text-leaf ${className}`}>
       {n}. {children}
     </p>
   );

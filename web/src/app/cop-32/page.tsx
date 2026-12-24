@@ -4,6 +4,7 @@ import { PledgeForm } from "@/components/PledgeForm";
 import { LeafShadow } from "@/components/LeafShadow";
 import { Chapter } from "@/components/Chapter";
 import { StoryThread } from "@/components/StoryThread";
+import { Panel } from "@/components/Panel";
 import { SKETCH_H, SKETCH_W, sketches } from "@/content/site";
 
 /* This page comes from the previous build, not from the client brief of
@@ -88,8 +89,7 @@ export default function CopPage() {
         </div>
       </section>
 
-      <section aria-labelledby="pledge" className="relative isolate overflow-clip bg-mist">
-        <LeafShadow className="-top-16 -right-24 h-[140%]" flip tilt={8} strength={0.09} />
+      <Panel tone="leaf" aria-labelledby="pledge" className="mb-[clamp(0.75rem,1.5vw,1.5rem)]">
         <div className="wrap band grid gap-x-10 gap-y-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Chapter n={3}>Your pledge</Chapter>
@@ -103,11 +103,11 @@ export default function CopPage() {
               ))}
             </ul>
           </div>
-          <div className="lg:col-span-6 lg:col-start-7 lg:pt-2 [&_.field]:border-ink/25">
+          <div className="lg:col-span-6 lg:col-start-7 lg:pt-2">
             <PledgeForm />
           </div>
         </div>
-      </section>
+      </Panel>
       </StoryThread>
     </>
   );

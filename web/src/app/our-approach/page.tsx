@@ -7,6 +7,7 @@ import { Chapter } from "@/components/Chapter";
 import { StoryThread } from "@/components/StoryThread";
 import { HandArrow } from "@/components/HandArrow";
 import { Photo } from "@/components/Photo";
+import { Panel } from "@/components/Panel";
 import { approach, site, SKETCH_H, SKETCH_W, solutionArt, solutionShort, solutionSlug } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -78,8 +79,7 @@ export default function ApproachPage() {
         })}
 
         {/* 4. How the three pathways add up. */}
-        <section aria-labelledby="together" className="band relative isolate overflow-clip bg-mist">
-          <LeafShadow className="-bottom-16 -left-24 h-[120%]" tilt={-6} strength={0.09} />
+        <Panel tone="leaf" aria-labelledby="together" className="band mb-[clamp(0.75rem,1.5vw,1.5rem)]">
           <div className="wrap">
             <Chapter n={4}>Together</Chapter>
             <h2 id="together" className="sr-only">
@@ -92,7 +92,7 @@ export default function ApproachPage() {
               </Link>
             </p>
           </div>
-        </section>
+        </Panel>
       </StoryThread>
     </>
   );

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
 import { Chapter } from "@/components/Chapter";
 import { StoryThread } from "@/components/StoryThread";
+import { Panel } from "@/components/Panel";
 import { articles, news, solutionShort, solutionSlug } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -67,7 +68,7 @@ export default function InsightsPage() {
         </div>
       </section>
 
-      <section aria-labelledby="press" className="bg-mist">
+      <Panel tone="leaf" aria-labelledby="press" className="mb-[clamp(0.75rem,1.5vw,1.5rem)]">
         <div className="wrap band grid gap-x-10 gap-y-8 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <Chapter n={3}>What others write</Chapter>
@@ -77,7 +78,7 @@ export default function InsightsPage() {
           </div>
           <ul className="lg:col-span-9">
             {news.map((n) => (
-              <li key={n.url + n.title} className="border-t border-line last:border-b">
+              <li key={n.url + n.title} className="border-t border-paper/20 last:border-b">
                 <a
                   href={n.url}
                   target="_blank"
@@ -85,7 +86,7 @@ export default function InsightsPage() {
                   className="group grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[minmax(0,3fr)_minmax(0,7fr)_auto]"
                 >
                   <span className="t-small pt-1 text-mute">{n.outlet}</span>
-                  <span className="group-hover:text-leaf group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
+                  <span className="group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
                     {n.title}
                     <span className="sr-only"> (opens in a new tab)</span>
                   </span>
@@ -95,7 +96,7 @@ export default function InsightsPage() {
             ))}
           </ul>
         </div>
-      </section>
+      </Panel>
       </StoryThread>
     </>
   );

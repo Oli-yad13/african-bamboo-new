@@ -8,6 +8,7 @@ import { Chapter } from "@/components/Chapter";
 import { StoryThread } from "@/components/StoryThread";
 import { ScrubText } from "@/components/fx/ScrubText";
 import { advisors, photos, site, SKETCH_H, SKETCH_W, sketches, supportTeam, team } from "@/content/site";
+import { Panel } from "@/components/Panel";
 import { groupBy } from "@/content/format";
 
 export const metadata: Metadata = {
@@ -163,8 +164,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section aria-labelledby="advisors" className="relative isolate overflow-clip bg-mist">
-          <LeafShadow className="-bottom-24 -left-32 h-[120%]" tilt={-8} strength={0.08} />
+        <Panel tone="leaf" aria-labelledby="advisors">
           <div className="wrap band grid gap-x-10 gap-y-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <Chapter n={7}>Advisors</Chapter>
@@ -176,7 +176,7 @@ export default function AboutPage() {
               {advisors.map((a) => (
                 <div
                   key={a.name}
-                  className="grid gap-x-8 gap-y-1 border-t border-ink/15 py-6 last:border-b sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+                  className="grid gap-x-8 gap-y-1 border-t border-paper/20 py-6 last:border-b sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
                 >
                   <dt>
                     <span className="t-h3 block">{a.name}</span>
@@ -187,7 +187,7 @@ export default function AboutPage() {
               ))}
             </dl>
           </div>
-        </section>
+        </Panel>
 
         <section aria-labelledby="exchange">
           <div className="wrap band grid gap-x-10 gap-y-10 lg:grid-cols-12">

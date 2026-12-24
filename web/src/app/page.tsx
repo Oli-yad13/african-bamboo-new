@@ -9,6 +9,9 @@ import { Chapter } from "@/components/Chapter";
 import { LeafShadow } from "@/components/LeafShadow";
 import { ScrubText } from "@/components/fx/ScrubText";
 import { HandArrow } from "@/components/HandArrow";
+import { Panel } from "@/components/Panel";
+import { Credits } from "@/components/Credits";
+import { InkNotes } from "@/components/InkNotes";
 import { partners, photos, site, SKETCH_H, SKETCH_W, sketches, solutionSlug } from "@/content/site";
 import { audiences, groupBy } from "@/content/format";
 
@@ -40,19 +43,26 @@ const gaps = [
 export default function Home() {
   return (
     <>
-      {/* The first screen: what African Bamboo builds, with a stand of highland
-          bamboo drawing itself out of the photograph of the land below. */}
-      <section className="relative overflow-hidden">
-        <div className="wrap grid lg:grid-cols-12 lg:gap-x-10">
-          <div className="pt-[clamp(2.5rem,6vw,5rem)] pb-[clamp(2rem,4vw,3.5rem)] lg:col-span-7">
-            <h1 className="serif t-hero max-w-[22ch]">
-              We build nature‑based economies that create higher‑value markets in the Eastern Afromontane Arc.
-            </h1>
-            <p className="mt-7 max-w-[46ch] text-mute">{site.mission}</p>
+      {/* The first screen: what African Bamboo builds. On wide screens the stage
+          holds while a stand of highland bamboo grows up beside the headline as
+          you scroll; the photograph of the land then rises under its roots. */}
+      <section id="hero" className="relative lg:h-[175svh]">
+        <div className="relative overflow-hidden lg:sticky lg:top-[4.5rem] lg:h-[calc(100svh-4.5rem)]">
+          <div className="wrap relative z-10 lg:flex lg:h-full lg:items-center">
+            <div className="pt-[clamp(2.5rem,6vw,5rem)] pb-6 lg:max-w-[57%] lg:py-0">
+              <h1 className="serif t-hero">
+                We build nature‑based economies that create higher‑value markets in the Eastern Afromontane Arc.
+              </h1>
+              <p className="mt-7 max-w-[46ch] text-mute">{site.mission}</p>
+            </div>
           </div>
-          <div className="relative hidden lg:col-span-5 lg:block" aria-hidden="true">
-            <HeroBamboo className="absolute right-[-4%] bottom-0 h-[122%] w-auto max-w-none" />
-          </div>
+          <HeroBamboo
+            scrub="#hero"
+            intro={0.38}
+            src="/sketches/bamboo-hero-wide.json"
+            aspect="1400 / 1100"
+            className="relative w-full lg:absolute lg:right-[-7%] lg:bottom-0 lg:w-[64vw]"
+          />
         </div>
       </section>
 
@@ -65,6 +75,10 @@ export default function Home() {
           aspect="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]"
           position="50% 62%"
         />
+        {/* Field notes on the print, where the crop is fixed at 21:9. */}
+        <div className="absolute top-0 inset-x-[clamp(0.75rem,1.5vw,1.5rem)] hidden aspect-[21/9] lg:block">
+          <InkNotes notes={[{ x: 52.5, y: 51, rx: 4.6, ry: 13, label: "A load of culms, by donkey", lx: 64, ly: 28 }]} />
+        </div>
         <figcaption className="wrap mt-4 flex items-start gap-3">
           <HandArrow className="mt-[-1.4rem] h-10 w-12 shrink-0 text-leaf" />
           <span className="note">Transporting bamboo culms in rural Ethiopia</span>
@@ -132,8 +146,9 @@ export default function Home() {
         {/* 3. The culm's road, from plot to board. */}
         <ValueChain />
 
-        {/* 4. Who the chain reaches, as the client states it. */}
-        <section aria-labelledby="reach" className="band">
+        {/* 4. Who the chain reaches, as the client states it: the one chapter
+            set inside the grove itself. */}
+        <Panel tone="leaf" aria-labelledby="reach" className="band">
           <div className="wrap grid items-center gap-x-10 gap-y-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <Chapter n={4}>The people</Chapter>
@@ -156,7 +171,7 @@ export default function Home() {
               caption="Women splitting bamboo culms into strips"
             />
           </div>
-        </section>
+        </Panel>
 
         {/* 5. The projects, each told as a short story beside its photograph. */}
         <section aria-labelledby="projects" className="pt-[clamp(1rem,3vw,2rem)] pb-[clamp(2.5rem,5vw,4.5rem)]">
@@ -173,12 +188,31 @@ export default function Home() {
           />
         </section>
 
-        {/* 6. Your part: three ways in, and who is already working with us. */}
+        {/* 6. What a buyer receives, set as the certificates themselves. */}
+        <Panel aria-labelledby="credits" className="band mt-[clamp(1rem,3vw,2rem)]">
+          <div className="wrap grid gap-x-10 gap-y-12 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <Chapter n={6}>The credits</Chapter>
+              <h2 id="credits" className="serif t-h2 mt-4 max-w-[16ch]">
+                Two kinds of credit from one stand of bamboo
+              </h2>
+              <p className="mt-6 max-w-[40ch] text-paper/80">
+                The stands we plant are forest carbon, registered with Verra. The green waste from their
+                harvest becomes biochar, a durable removal registered with Isometric.
+              </p>
+            </div>
+            <div className="lg:col-span-8">
+              <Credits />
+            </div>
+          </div>
+        </Panel>
+
+        {/* 7. Your part: three ways in, and who is already working with us. */}
         <section aria-labelledby="work-with-us" className="band relative isolate overflow-clip bg-mist">
           <LeafShadow className="-right-24 -bottom-16 h-[115%]" flip tilt={6} strength={0.09} />
           <div className="wrap grid gap-x-10 gap-y-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <Chapter n={6}>Your part</Chapter>
+              <Chapter n={7}>Your part</Chapter>
               <h2 id="work-with-us" className="serif t-h2 mt-4">
                 Work with us
               </h2>

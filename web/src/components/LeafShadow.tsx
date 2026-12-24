@@ -56,7 +56,9 @@ const DRAWINGS: Record<Variant, string[]> = {
 
 /* How dense each variant is per unit of `strength`: contour lines are thin, so
    they take more opacity to read at the same quietness as a pool of shade. */
-const GAIN: Record<Variant, number> = { canopy: 1, contour: 1.7 };
+const GAIN: Record<Variant, number> = { canopy: 2.4, contour: 3 };
+/* The darkest shade muted text may sit on and still read at 4.5:1. */
+const MAX = 0.2;
 
 function hash(str: string) {
   let h = 2166136261;
@@ -93,7 +95,7 @@ export function LeafShadow({
   flip?: boolean;
   /** Rotate the drawing, in degrees. */
   tilt?: number;
-  /** Overall opacity of the darkest shade (0–1). Keep it under ~0.12. */
+  /** How present the layer is; scaled per variant and capped at MAX. */
   strength?: number;
   variant?: Variant;
   /** Pick a drawing (any integer). Defaults to a hash of `className`. */
@@ -128,7 +130,7 @@ export function LeafShadow({
     transformOrigin: "50% 60%",
     ...(tone ? ({ "--atmos-tone": tone } as CSSProperties) : null),
   };
-  const opacity = Math.min(1, strength * GAIN[variant]);
+  const opacity = Math.min(MAX, strength * GAIN[variant]);
 
   return (
     <div
