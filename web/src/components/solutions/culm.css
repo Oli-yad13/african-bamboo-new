@@ -1,0 +1,131 @@
+/* The delivery mechanisms on a culm: one stem, a node at every step.
+   Default (no script, reduced motion): the culm is drawn and every node is
+   lit. Live (Culm.tsx): the culm grows down as the page scrolls and each
+   node lights as it is reached. `--fill` runs 0..1. */
+
+.culm-list {
+  --culm-x: 0.7rem;
+  --indent: clamp(3.25rem, 6vw, 5.5rem);
+  --node-y: clamp(2.6rem, 3.4vw, 3.3rem);
+  --fill: 1;
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* The stem, and the stem already grown. */
+.culm-track,
+.culm-fill {
+  position: absolute;
+  top: var(--node-y);
+  bottom: 0;
+  left: calc(var(--culm-x) - 2px);
+  width: 4px;
+  border-radius: 4px;
+}
+.culm-track {
+  background: var(--rule);
+}
+.culm-fill {
+  background: linear-gradient(180deg, var(--sky-deep), var(--sky));
+  transform-origin: 50% 0;
+  transform: scaleY(var(--fill));
+}
+
+.culm-item {
+  position: relative;
+  padding-left: var(--indent);
+}
+
+/* A node: a ring on the stem with a short rule reaching for the step. */
+.culm-mark {
+  position: absolute;
+  left: calc(var(--culm-x) - 0.55rem);
+  top: calc(var(--node-y) - 0.55rem);
+  width: calc(var(--indent) - var(--culm-x) - 0.25rem);
+  height: 1.1rem;
+}
+.culm-mark::before {
+  content: "";
+  position: absolute;
+  left: 1.1rem;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  transform: translateY(-50%);
+  background: currentColor;
+  transition: opacity 0.6s var(--ease-out);
+}
+.culm-mark::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 999px;
+  background: var(--sky-deep);
+  box-shadow:
+    0 0 0 2px var(--sky-deep),
+    0 0 0 6px color-mix(in srgb, var(--sky) 28%, transparent);
+  transition:
+    background-color 0.5s var(--ease-out),
+    box-shadow 0.6s var(--ease-out);
+}
+.culm-mark {
+  color: var(--sky-deep);
+}
+
+.culm-body {
+  display: grid;
+  gap: 0.6rem 2rem;
+  padding-top: clamp(1.75rem, 2.6vw, 2.25rem);
+  padding-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  border-top: 1px solid var(--rule);
+}
+@media (min-width: 640px) {
+  .culm-body {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+}
+.culm-num {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2rem, 2.8vw, 2.75rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--sky-deep);
+  transition: color 0.6s var(--ease-out);
+}
+.culm-words {
+  transition: opacity 0.7s var(--ease-out);
+}
+
+/* Live: not yet reached. */
+.culm-list[data-live] .culm-item:not([data-lit]) .culm-mark::after {
+  background: var(--paper);
+  box-shadow:
+    0 0 0 2px var(--rule),
+    0 0 0 6px transparent;
+}
+.culm-list[data-live] .culm-item:not([data-lit]) .culm-mark::before {
+  opacity: 0;
+}
+.culm-list[data-live] .culm-item:not([data-lit]) .culm-num {
+  color: var(--rule);
+}
+.culm-list[data-live] .culm-item:not([data-lit]) .culm-words {
+  opacity: 0.5;
+}
+
+/* The running count beside the heading (live, wide screens only). */
+.culm-count {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .culm-count[data-live] {
+    display: flex;
+  }
+}

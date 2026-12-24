@@ -1,291 +1,237 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { PageIntro } from "@/components/PageIntro";
-import { LeafShadow } from "@/components/LeafShadow";
-import { Photo } from "@/components/Photo";
-import { Chapter } from "@/components/Chapter";
-import { StoryThread } from "@/components/StoryThread";
-import { ScrubText } from "@/components/fx/ScrubText";
-import { Panel } from "@/components/Panel";
-import { Ink } from "@/components/pages/Ink";
-import { PhotoBand } from "@/components/pages/PhotoBand";
-import { DotGrid } from "@/components/pages/Graphics";
-import { advisors, impact, photos, site, supportTeam, team } from "@/content/site";
-import { groupBy } from "@/content/format";
+import Image from "next/image";
+import type { ReactNode } from "react";
+import { photos } from "@/content/media";
+import { advisors, evolution, experts, journey, leadership, mission, vision, widerTeam } from "@/content/about";
+import { CtaBand } from "@/components/CtaBand";
+import { Kicker, Pic, ToConfirm } from "@/components/ui";
+import { Reveal } from "@/components/fx/Reveal";
+import { Uncover } from "@/components/fx/Uncover";
+import { JourneyStrip } from "@/components/about/JourneyStrip";
+import { ExpertCard } from "@/components/about/ExpertCard";
+import { Monogram } from "@/components/about/Monogram";
 
 export const metadata: Metadata = {
   title: "About us",
-  description: site.mission,
+  description: mission.title,
 };
 
-/* Our story, as supplied in the brief (17 Dec 2026). */
-const story = [
-  "The Afromontane Arc spans four countries: Ethiopia, Rwanda, Tanzania and Kenya. It is one of the world’s most underleveraged natural resources, with significant ecological and livelihood benefits. Ethiopia holds 67% of it, a vast highland bamboo resource that generated almost no economic return for the communities living alongside it. The problem was never the resource. It was the structural gaps: no technology, no landscape management systems and no community infrastructure to operate it at scale.",
-  "We developed the IP and manufacturing processes to produce high-performance structural materials from highland bamboo. Our products outperform tropical hardwood on strength, pass European certification standards and use 50% less energy than conventional alternatives. This commercial capability is our economic engine: it creates market pull for the resource and makes the restoration and livelihood work self-financing over time, not permanently grant-dependent.",
-  "We actively restore the Eastern Afromontane biodiversity hotspot through agroforestry, integrating native bamboo and indigenous tree species into crop and livestock systems. This rebuilds soil health, improves watershed management and slows degradation in the highland regions. Bamboo management also generates significant forest residue, which we convert into biochar-based biofertilizer rather than burning or discarding it. What starts as a waste management problem becomes a soil health solution, a food security intervention and an additional income stream within the network.",
-  "Today, 70 cooperatives across Oromia and Sidama bring together approximately 8,000 smallholder farmers, 50% of them women. 400 MSMEs, led by women and youth, are embedded at every node of the value chain, and over 4,500 jobs have been created to date, with 50% female representation.",
-  "The model is ready to scale further within Ethiopia and to move to a regional level across the Afromontane Arc. The work ahead is more hectares under active stewardship, deeper community ownership, and the right long-term partners to move at the speed the resource demands.",
-];
-
-const exchange = [
-  "From our earliest days, African Bamboo has opened its work in Ethiopia to students and young professionals from universities in the Global North. Through this exchange, they joined our team on the ground and worked alongside Ethiopian colleagues, smallholder farmers and local enterprises, while we gained research capacity and fresh perspectives.",
-  "The exchange shaped our technology from the start. When our pilot plant opened in Addis Ababa in 2013, a master’s student from the University of Hamburg studied the basic properties of Ethiopian highland bamboo and how to prepare it as a raw material. That research grew into a doctoral thesis at the University of Hamburg (2020) on industrialized bamboo in East Africa and the production process for our scrimber composite. A researcher from the University of British Columbia worked with us as an associate engineer on manufacturing, and Hochschule Rosenheim prepared market research on outdoor decking and wall cladding for us.",
-];
-
-const exchangeTimeline = [
-  { when: "2013", what: "Pilot plant opens in Addis Ababa; University of Hamburg research on highland bamboo begins" },
-  { when: "2020", what: "Doctoral thesis, University of Hamburg: industrialized bamboo in East Africa and the scrimber process" },
-  { when: "Later", what: "University of British Columbia: associate engineering on manufacturing" },
-  { when: "Later", what: "Hochschule Rosenheim: market research on outdoor decking and wall cladding" },
-];
-
-/* The people, from the story's fourth paragraph. Each grid is drawn from
-   its own figure; the inked dots are the women's share where one is given. */
-const people = [
-  { value: impact.cooperatives, label: "cooperatives across Oromia and Sidama", dots: 70, filled: 70, key: "One dot, one cooperative" },
-  { value: `About ${impact.farmers}`, label: "smallholder farmers, 50% of them women", dots: 80, filled: 40, key: "One dot, 100 farmers; inked, women" },
-  { value: impact.msmes, label: "MSMEs led by women and youth", dots: 40, filled: 40, key: "One dot, 10 enterprises" },
-  { value: `Over ${impact.jobs}`, label: "jobs created, 50% female representation", dots: 45, filled: 23, key: "One dot, 100 jobs; inked, women" },
-];
-
-const lead = (t: string) => {
-  const i = t.search(/(?<=\.)\s/);
-  return i < 0 ? [t, ""] : [t.slice(0, i), t.slice(i + 1)];
-};
-
-const [engineLead, engineRest] = lead(story[1]);
-const [landLead, landRest] = lead(story[2]);
-const [nextLead, nextRest] = lead(story[4]);
+/** The kicker, as the section's heading where the copy gives no other. */
+function LabelHeading({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <h2 id={id} className="kicker">
+      <span className="node" aria-hidden="true" />
+      {children}
+    </h2>
+  );
+}
 
 export default function AboutPage() {
+  const [khalid, rania, mohamedamin] = leadership.people;
+
   return (
     <>
-      <PageIntro title="Restored landscapes that pay for themselves" lede={site.mission} />
-
-      <div className="px-[clamp(0.75rem,1.5vw,1.5rem)]">
-        <Photo photo={photos.harvest} priority sizes="100vw" frame aspect="aspect-[4/3] sm:aspect-[21/9]" position="40% 40%" />
-      </div>
-
-      <h2 id="story" className="sr-only">
-        Our story
-      </h2>
-
-      <StoryThread>
-        {/* 1. The resource and the gaps: the whole opening paragraph, read as one statement. */}
-        <section aria-label="Where it starts" className="band relative isolate overflow-clip">
-          <LeafShadow variant="contour" className="-top-10 -right-40 h-[110%]" flip tilt={10} strength={0.05} />
-          <div className="wrap">
-            <Chapter n={1}>Where it starts</Chapter>
-            <ScrubText className="serif t-statement mt-5 max-w-[38ch]" text={story[0]} />
-          </div>
-        </section>
-
-        {/* 2. The engine: the manufacturing that pays for the restoration. */}
-        <section aria-label="The engine" className="pb-[clamp(3.5rem,7vw,6rem)]">
-          <div className="wrap grid items-center gap-x-10 gap-y-8 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <Chapter n={2}>The engine</Chapter>
-              <p className="serif mt-4 text-[clamp(1.6rem,2.4vw,2.2rem)] leading-[1.18] tracking-[-0.02em]">{engineLead}</p>
-              <p className="prose-line mt-5 text-mute">{engineRest}</p>
-            </div>
-            <Ink name="press" sizes="(min-width: 1024px) 56vw, 100vw" className="lg:col-span-7" />
-          </div>
-        </section>
-      </StoryThread>
-
-      {/* 3. The land, seen whole. */}
-      <PhotoBand
-        photo={photos.sidama}
-        position="50% 55%"
-        aria-label="The land"
-        aside={<p className="prose-line text-paper/85">{landRest}</p>}
+      {/* Mission: the thesis, set large over the highland bamboo. */}
+      <section
+        id="mission"
+        data-header-dark
+        aria-labelledby="mission-title"
+        className="on-night relative isolate flex min-h-[100svh] items-end overflow-hidden"
       >
-        <Chapter n={3} anchor={false}>
-          The land
-        </Chapter>
-        <p className="serif t-statement mt-4 max-w-[24ch]">{landLead}</p>
-      </PhotoBand>
-
-      <StoryThread>
-        {/* 4. The people: who the network is, counted. */}
-        <section aria-label="The people" className="band">
-          <div className="wrap">
-            <div className="grid items-center gap-x-10 gap-y-8 lg:grid-cols-12">
-              <Ink name="cooperative" sizes="(min-width: 1024px) 50vw, 100vw" className="lg:order-2 lg:col-span-6 lg:col-start-7" />
-              <div className="lg:order-1 lg:col-span-5">
-                <Chapter n={4}>The people</Chapter>
-                <p className="serif mt-4 text-[clamp(1.6rem,2.4vw,2.2rem)] leading-[1.18] tracking-[-0.02em]">{story[3]}</p>
-              </div>
-            </div>
-            <dl className="mt-[clamp(2rem,4vw,3rem)] grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {people.map((f) => (
-                <div key={f.label} className="card flex flex-col p-5">
-                  <dt className="t-small text-mute">{f.label}</dt>
-                  <dd className="serif mt-2 text-[clamp(2rem,3vw,2.75rem)] leading-none tracking-[-0.03em] tabular-nums">{f.value}</dd>
-                  <dd className="mt-auto pt-6 text-ink">
-                    <DotGrid count={f.dots} filled={f.filled} cols={20} className="max-w-none" />
-                    <span className="t-small mt-2 block text-mute">{f.key}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
+        <div className="intro-settle absolute inset-0 -z-20">
+          <Image
+            src={photos.groveSlope.src}
+            alt={photos.groveSlope.alt}
+            fill
+            preload
+            fetchPriority="high"
+            sizes="100vw"
+            className="object-cover object-[50%_40%]"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(10_26_62/0.55)_0%,rgb(10_26_62/0.45)_30%,rgb(6_17_43/0.88)_72%,rgb(6_17_43/0.96)_100%)]"
+        />
+        <div className="wrap w-full pt-[calc(var(--header-h)+clamp(3rem,8vw,7rem))] pb-[clamp(3rem,7vw,6.5rem)]">
+          <Kicker className="intro-fade [--d:0.1s]">{mission.kicker}</Kicker>
+          <Reveal
+            as="h1"
+            id="mission-title"
+            immediate
+            className="display mt-6 max-w-[24ch] text-[clamp(2.2rem,4.4vw,4.6rem)] leading-[1.06] tracking-[-0.038em]"
+          >
+            {mission.title}
+          </Reveal>
+          <div className="mt-[clamp(2.5rem,5vw,4.5rem)] grid gap-6 border-t border-white/20 pt-6 lg:grid-cols-12">
+            <p className="t-lede intro-fade text-night-mute [--d:1.4s] lg:col-span-6 lg:col-start-7">{mission.text}</p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 5. What comes next. */}
-        <section aria-label="What comes next" className="wash-low mx-[clamp(0.75rem,1.5vw,1.5rem)] overflow-hidden rounded-[clamp(1.25rem,2.5vw,2.25rem)]">
-          <div className="wrap grid items-end gap-x-10 gap-y-8 py-[clamp(3rem,6vw,5.5rem)] lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <Chapter n={5}>What comes next</Chapter>
-              <p className="serif t-statement mt-4 max-w-[26ch]">{nextLead}</p>
-              <p className="prose-line mt-5 text-mute">{nextRest}</p>
-              <p className="mt-8">
-                <Link href="/contact-us" className="pill">
-                  Contact us
-                </Link>
+      {/* Vision: the founders and their words. */}
+      <section id="vision" aria-labelledby="vision-title" className="wrap band">
+        <div className="grid items-center gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-12">
+          <Uncover className="aspect-[4/3] lg:col-span-7">
+            <Pic img={vision.photo} sizes="(min-width: 1024px) 55vw, 100vw" />
+          </Uncover>
+          <figure className="lg:col-span-5">
+            <LabelHeading id="vision-title">{vision.kicker}</LabelHeading>
+            <blockquote className="mt-8">
+              <p className="display t-statement">
+                <span aria-hidden="true" className="-ml-[0.42em] text-sky-deep">
+                  “
+                </span>
+                {vision.quote}
+                <span aria-hidden="true" className="text-sky-deep">
+                  ”
+                </span>
               </p>
-            </div>
-            <Photo
-              photo={photos.meeting}
-              sizes="(min-width: 1024px) 22vw, 60vw"
-              aspect="aspect-[4/5]"
-              position="50% 30%"
-              className="max-w-[20rem] lg:col-span-3 lg:col-start-10 lg:max-w-none"
-            />
+            </blockquote>
+            <figcaption className="mt-8 flex items-center gap-3 text-mute">
+              <span aria-hidden="true" className="h-px w-8 bg-rule" />
+              {vision.attribution}
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* Evolution: long reading, with the title and the factory held beside it. */}
+      <section id="evolution" aria-labelledby="evolution-title" className="bg-mist">
+        <div className="wrap band grid gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-12">
+          <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:col-span-5 lg:self-start">
+            <LabelHeading id="evolution-title">{evolution.kicker}</LabelHeading>
+            <Uncover className="mt-8 aspect-[4/3] lg:aspect-[5/6]">
+              <Pic img={photos.factory} sizes="(min-width: 1024px) 38vw, 100vw" className="object-[78%_50%]" />
+            </Uncover>
           </div>
-        </section>
-
-        {/* 6. The team. */}
-        <section aria-labelledby="team" className="band">
-          <div className="wrap">
-            <div className="grid gap-x-10 gap-y-6 lg:grid-cols-12 lg:items-end">
-              <div className="lg:col-span-5">
-                <Chapter n={6}>The team</Chapter>
-                <h2 id="team" className="serif t-h2 mt-4">
-                  Our team
-                </h2>
-              </div>
-              <p className="max-w-[60ch] text-mute lg:col-span-7">
-                Our strength lies in our ecosystem; uniting our core staff with lead smallholder farmers, MSMEs, and
-                key stakeholders across Ethiopia, Kenya, Rwanda, and Ghana. Together, we bring deep expertise in
-                technology, project development, and finance to execute projects from design to delivery.
-              </p>
-            </div>
-
-            <div className="mt-[clamp(2rem,4vw,3rem)] gap-3 md:columns-2 xl:columns-3 [&>*]:mb-3 [&>*]:break-inside-avoid">
-              {groupBy(team, (t) => t.dept).map(([dept, members]) => (
-                <div key={dept} className="card px-5 pt-4 pb-2">
-                  <h3 className="t-small pb-2 text-mute">{dept}</h3>
-                  <ul>
-                    {members.map((p) => (
-                      <li key={p.name} className="border-t border-rule">
-                        {p.bio ? (
-                          <details className="group">
-                            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 [&::-webkit-details-marker]:hidden">
-                              <span>
-                                <span className="block font-medium">{p.name}</span>
-                                <span className="t-small block text-mute">{p.role}</span>
-                              </span>
-                              <span
-                                aria-hidden="true"
-                                className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-rule transition-transform duration-200 group-open:rotate-45"
-                              >
-                                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 fill-none stroke-current stroke-[1.5]">
-                                  <path d="M8 3v10M3 8h10" strokeLinecap="round" />
-                                </svg>
-                              </span>
-                            </summary>
-                            <p className="t-small pb-5 text-mute">{p.bio}</p>
-                          </details>
-                        ) : (
-                          <div className="py-3">
-                            <span className="block font-medium">{p.name}</span>
-                            <span className="t-small block text-mute">{p.role}</span>
-                          </div>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+          <div className="lg:col-span-6 lg:col-start-7 lg:pt-14">
+            <p className="display t-statement text-night">{evolution.opening}</p>
+            <Reveal as="p" className="display t-h2 mt-[clamp(2.5rem,5vw,4.5rem)] text-sky-deep">
+              {evolution.turn}
+            </Reveal>
+            <div className="mt-[clamp(2.5rem,5vw,4.5rem)] space-y-6 text-[1.125rem] leading-[1.7]">
+              {evolution.body.map((p) => (
+                <p key={p} className="prose-line">
+                  {p}
+                </p>
               ))}
+            </div>
+            <p className="t-lede prose-line mt-10 border-l-2 border-sky pl-6 font-medium">{evolution.close}</p>
+          </div>
+        </div>
+      </section>
 
-              <div className="card bg-cloud px-5 pt-4 pb-4">
-                <h3 className="t-small pb-2 text-mute">Support team</h3>
-                <ul className="border-t border-rule pt-3">
-                  {supportTeam.map((name) => (
-                    <li key={name} className="py-1">
-                      {name}
+      {/* The team that shaped African Bamboo: the journey strip. */}
+      <section id="team" aria-labelledby="team-title" data-header-dark className="on-night band overflow-hidden">
+        <div className="wrap">
+          <Kicker>{journey.kicker}</Kicker>
+          <Reveal id="team-title" className="display t-h2 mt-6 max-w-[16ch]">
+            {journey.title}
+          </Reveal>
+        </div>
+        <div className="mt-[clamp(2.5rem,5vw,4.5rem)]">
+          <JourneyStrip people={journey.people} label="People who have been part of the journey" />
+        </div>
+      </section>
+
+      {/* Leadership. */}
+      <section aria-labelledby="leadership-title" className="wrap band">
+        <div className="grid gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-12">
+          <div className="lg:col-span-3">
+            <Reveal as="h2" id="leadership-title" className="display t-h2 lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
+              {leadership.title}
+            </Reveal>
+          </div>
+          <div className="lg:col-span-9">
+            <div className="grid gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-14 sm:grid-cols-2">
+              {[khalid, rania].map((p) => (
+                <article key={p.name}>
+                  <Uncover className="aspect-[5/6]">
+                    {p.photo ? <Pic img={p.photo} sizes="(min-width: 1024px) 34vw, (min-width: 640px) 46vw, 100vw" /> : null}
+                  </Uncover>
+                  <h3 className="t-h3 mt-6">{p.name}</h3>
+                  <p className="mt-1 font-medium text-sky-deep">{p.role}</p>
+                  <p className="mt-4 max-w-[54ch] text-mute">{p.bio}</p>
+                </article>
+              ))}
+            </div>
+            <article className="mt-14 grid gap-6 border-t border-rule pt-10 sm:grid-cols-[auto_1fr] sm:gap-10">
+              <div className="flex flex-col items-start gap-3">
+                <Monogram name={mohamedamin.name} className="photo size-[clamp(7.5rem,13vw,11rem)] text-[clamp(2.4rem,4vw,3.6rem)]" />
+                <ToConfirm />
+              </div>
+              <div>
+                <h3 className="t-h3">{mohamedamin.name}</h3>
+                <p className="mt-1 font-medium text-sky-deep">{mohamedamin.role}</p>
+                <p className="mt-4 max-w-[62ch] text-mute">{mohamedamin.bio}</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* Key experts in four groups, then the wider team. */}
+      <section aria-labelledby="experts-title" className="bg-mist">
+        <div className="wrap band">
+          <Reveal id="experts-title" className="display t-h2">
+            {experts.title}
+          </Reveal>
+          <div className="mt-[clamp(2.5rem,5vw,4.5rem)] divide-y divide-rule border-y border-rule">
+            {experts.groups.map((g) => (
+              <div key={g.title} className="grid gap-6 py-10 lg:grid-cols-12 lg:gap-10">
+                <h3 className="t-h3 lg:col-span-4">{g.title}</h3>
+                <ul className="grid items-start gap-3 sm:grid-cols-2 lg:col-span-8">
+                  {g.people.map((p) => (
+                    <li key={p.name}>
+                      <ExpertCard person={p} />
                     </li>
                   ))}
                 </ul>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 7. Advisors. */}
-        <Panel aria-labelledby="advisors">
-          <div className="wrap band grid gap-x-10 gap-y-8 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <Chapter n={7}>Advisors</Chapter>
-              <h2 id="advisors" className="serif t-h2 mt-4">
-                Our advisors
-              </h2>
-            </div>
-            <dl className="lg:col-span-8">
-              {advisors.map((a) => (
-                <div
-                  key={a.name}
-                  className="grid gap-x-8 gap-y-1 border-t border-paper/20 py-6 last:border-b sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
-                >
-                  <dt>
-                    <span className="t-h3 block">{a.name}</span>
-                    <span className="note mt-1 block text-sky">{a.tag}</span>
-                  </dt>
-                  <dd className="text-mute sm:pt-1">{a.bio}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </Panel>
-
-        {/* 8. The exchange. */}
-        <section aria-labelledby="exchange" className="band">
-          <div className="wrap">
-            <div className="grid items-center gap-x-10 gap-y-8 lg:grid-cols-12">
-              <div className="lg:col-span-5">
-                <Chapter n={8}>The exchange</Chapter>
-                <h2 id="exchange" className="serif t-h2 mt-4 max-w-[18ch]">
-                  North to South knowledge and experience exchange
-                </h2>
-                {exchange.map((para) => (
-                  <p key={para.slice(0, 24)} className="prose-line mt-5 text-mute">
-                    {para}
-                  </p>
+            ))}
+            <div className="grid gap-6 py-10 lg:grid-cols-12 lg:gap-10">
+              <h3 className="t-h3 lg:col-span-4">{widerTeam.title}</h3>
+              <ul className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:col-span-8">
+                {widerTeam.people.map((p) => (
+                  <li key={p.name}>
+                    <span className="font-medium">{p.name}</span>
+                    <span className="block text-mute">{p.role}</span>
+                  </li>
                 ))}
-              </div>
-              <Ink name="exchange" sizes="(min-width: 1024px) 56vw, 100vw" className="lg:col-span-7" />
+              </ul>
             </div>
-
-            {/* The years, along one ruled line. */}
-            <ol className="relative mt-[clamp(2.5rem,5vw,4rem)] grid gap-x-8 gap-y-6 border-t border-ink/20 pt-6 sm:grid-cols-2 lg:grid-cols-4">
-              {exchangeTimeline.map((e) => (
-                <li key={e.what} className="relative">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -top-[1.85rem] left-0 hidden h-2.5 w-2.5 rounded-full border border-ink bg-paper sm:block"
-                  />
-                  <span className="serif block text-[clamp(1.6rem,2.2vw,2rem)] leading-none tracking-[-0.02em]">{e.when}</span>
-                  <span className="t-small mt-3 block text-mute">{e.what}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="t-small mt-8 text-mute">
-              Names, years and pictures of the past interns, with a short quote from each, will be added once supplied.
-            </p>
           </div>
-        </section>
-      </StoryThread>
+        </div>
+      </section>
+
+      {/* Board of advisors. */}
+      <section aria-labelledby="advisors-title" className="wrap band">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <Kicker>{advisors.kicker}</Kicker>
+            <Reveal id="advisors-title" className="display t-h2 mt-6">
+              {advisors.title}
+            </Reveal>
+          </div>
+          <p className="t-lede text-mute lg:col-span-5 lg:col-start-8 lg:self-end">{advisors.text}</p>
+        </div>
+        <ul className="mt-[clamp(2.5rem,5vw,4.5rem)] grid gap-x-[clamp(2rem,5vw,5rem)] sm:grid-cols-2">
+          {advisors.people.map((a) => (
+            <li key={a.name} className="grid grid-cols-[auto_1fr] gap-x-6 border-t border-rule py-8">
+              <span aria-hidden="true" className="display w-[2.2em] text-[clamp(2.2rem,3.4vw,3.2rem)] leading-none text-sky-deep">
+                {a.initials}
+              </span>
+              <div>
+                <h3 className="t-h3">{a.name}</h3>
+                <p className="mt-3 max-w-[52ch] text-mute">{a.bio}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <CtaBand />
     </>
   );
 }

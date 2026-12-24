@@ -1,70 +1,58 @@
 @import "tailwindcss";
 
-/* African Bamboo: highland air and a carbon ledger.
-   White paper and a cloud-grey ground, the logo's navy as ink and for the
-   dark chapters, a sky-to-sage wash where the page opens (Thryve), thin
-   ruled cards and one lime action per section (Sylvera). Fine-line ink
-   drawings sit on the white with no frame around them. */
+/* African Bamboo v3. Brand navy and sky from the logo and the team's
+   mockup; photographs carry every other colour. See
+   docs/superpowers/specs/2026-12-24-african-bamboo-v3-design.md. */
+
 :root {
-  --paper: #ffffff;
-  --raised: #f3f4f7;
-  --line: #dcdfe6;
-  --ink: #0a1a3e;
-  --mute: #4a5571;
-  --leaf: #2f6b3f;
-  --mist: #ebeff6;
   --night: #0a1a3e;
-  --night-mute: #b9c1d6;
-  --night-line: #2a3a61;
-  --cloud: #f5f6f1;
-  --rule: #e2e5dc;
-  --lime: #d2f26b;
-  --lime-deep: #b9df3c;
-  --sky: #d7e8f3;
-  --sage: #dcebdf;
-  color-scheme: light;
+  --night-deep: #06112b;
+  --night-line: #22345c;
+  --night-mute: #a9b5cd;
+  --paper: #ffffff;
+  --mist: #eef3f8;
+  --rule: #dde3ec;
+  --mute: #56617a;
+  --sky: #6bbceb;
+  --sky-deep: #1f62b8;
+
+  --radius-photo: clamp(1rem, 1.6vw, 1.75rem);
+  --radius-card: 1.25rem;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --band: clamp(5rem, 10vw, 10rem);
+  --header-h: 4.75rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-raised: var(--raised);
-  --color-line: var(--line);
-  --color-ink: var(--ink);
-  --color-mute: var(--mute);
-  --color-leaf: var(--leaf);
-  --color-mist: var(--mist);
   --color-night: var(--night);
-  --color-night-mute: var(--night-mute);
+  --color-night-deep: var(--night-deep);
   --color-night-line: var(--night-line);
-  --color-cloud: var(--cloud);
+  --color-night-mute: var(--night-mute);
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
   --color-rule: var(--rule);
-  --color-lime: var(--lime);
+  --color-mute: var(--mute);
   --color-sky: var(--sky);
-  --color-sage: var(--sage);
+  --color-sky-deep: var(--sky-deep);
   --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  --font-hand: var(--font-note), ui-rounded, sans-serif;
-  --font-mono: var(--font-mono-face), ui-monospace, monospace;
-  --color-leaf-ink: #b9dcbf;
-  /* Photographs are prints with softened corners; large frames a little rounder. */
-  --radius-photo: 0.875rem;
-  --radius-frame: 1.25rem;
+  --font-display: var(--font-jost), var(--font-text), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
-/* On wide screens the layout scales with the window instead of sitting in
-   a narrow column: 16 px per rem up to 1600 px wide, then 1% of the width,
-   capped at 26 px. */
+/* Like DtMF: past 1600 px the whole layout scales with the window. */
 @media (min-width: 1600px) {
   html {
-    font-size: min(1vw, 26px);
+    font-size: min(1vw, 30px);
   }
 }
 
 html {
   background: var(--paper);
-  color: var(--ink);
+  color: var(--night);
   -webkit-text-size-adjust: 100%;
-  scrollbar-color: var(--line) var(--paper);
+  scroll-padding-top: calc(var(--header-h) + 1rem);
 }
 
 body {
@@ -72,710 +60,390 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
-  caret-color: var(--ink);
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--lime);
-  color: var(--ink);
+  background: var(--sky);
+  color: var(--night);
 }
 
-/* Focus: a navy ring on paper, a lime ring on the navy chapters. */
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--sky-deep);
   outline-offset: 3px;
   border-radius: 4px;
 }
-.on-night :focus-visible {
-  outline-color: var(--lime);
+.on-night :focus-visible,
+.on-night:focus-visible {
+  outline-color: var(--sky);
 }
-.on-night .on-paper :focus-visible {
-  outline-color: var(--ink);
+
+img {
+  user-select: none;
 }
 
 @layer components {
-  /* Layout ------------------------------------------------------------ */
-
+  /* Layout ---------------------------------------------------------- */
   .wrap {
     width: 100%;
-    max-width: 92.5rem;
+    max-width: 92rem;
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4vw, 4rem);
+    padding-inline: var(--gutter);
   }
-
   .band {
-    padding-block: clamp(3.5rem, 7vw, 6.5rem);
+    padding-block: var(--band);
   }
 
-  /* Type -------------------------------------------------------------- */
-
-  /* The display voice: large, light and tightly set. (The class keeps its
-     old name so every heading on the site moved over at once.) */
-  .serif {
-    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  /* Type ------------------------------------------------------------ */
+  .display {
+    font-family: var(--font-display);
     font-weight: 300;
-  }
-
-  .t-hero {
-    font-size: clamp(2.9rem, 6.2vw, 6.25rem);
-    line-height: 1;
-    letter-spacing: -0.045em;
-    text-wrap: balance;
-  }
-
-  .t-page {
-    font-size: clamp(2.6rem, 5.4vw, 5.5rem);
-    line-height: 1.02;
-    letter-spacing: -0.04em;
-    text-wrap: balance;
-  }
-
-  .t-h2 {
-    font-size: clamp(2rem, 3.6vw, 3.4rem);
-    line-height: 1.06;
     letter-spacing: -0.035em;
+    line-height: 1.02;
     text-wrap: balance;
   }
-
+  .t-hero {
+    font-size: clamp(3.2rem, 7.4vw, 7rem);
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+  }
+  .t-page {
+    font-size: clamp(2.8rem, 5.8vw, 5.5rem);
+    letter-spacing: -0.042em;
+  }
+  .t-h2 {
+    font-size: clamp(2.1rem, 3.9vw, 3.6rem);
+    line-height: 1.04;
+  }
   .t-statement {
-    font-size: clamp(1.6rem, 3vw, 2.8rem);
-    line-height: 1.16;
-    letter-spacing: -0.03em;
+    font-size: clamp(1.7rem, 3vw, 2.75rem);
+    line-height: 1.14;
+    letter-spacing: -0.028em;
+  }
+  .t-h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.25rem, 1.7vw, 1.6rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
-
-  .t-h3 {
-    font-size: clamp(1.25rem, 1.7vw, 1.55rem);
-    line-height: 1.25;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-
   .t-lede {
-    font-size: clamp(1.125rem, 1.45vw, 1.35rem);
+    font-size: clamp(1.15rem, 1.45vw, 1.4rem);
     line-height: 1.5;
     text-wrap: pretty;
   }
-
   .t-small {
     font-size: 0.875rem;
     line-height: 1.5;
   }
-
+  .t-figure {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2.6rem, 4.6vw, 4.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  /* A short label above a section: sentence case, in the accent ink, with
+     the culm node in front. The site's one sequence marker. */
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--sky-deep);
+  }
+  .on-night .kicker {
+    color: var(--sky);
+  }
   .prose-line {
-    max-width: 64ch;
+    max-width: 62ch;
     text-wrap: pretty;
   }
 
-  /* The handwriting from the drawings, used only for notes on the page. */
-  .note {
-    font-family: var(--font-note), ui-rounded, sans-serif;
-    font-size: 1.02rem;
-    line-height: 1.2;
-    color: var(--ink);
+  /* Controls -------------------------------------------------------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    min-height: 3.1rem;
+    padding: 0.4rem 0.45rem 0.4rem 1.45rem;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1;
+    transition:
+      background-color 0.3s var(--ease-out),
+      color 0.3s var(--ease-out),
+      box-shadow 0.3s var(--ease-out);
+  }
+  .btn-arrow {
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 999px;
+    transition: transform 0.45s var(--ease-out);
+  }
+  .btn:hover .btn-arrow,
+  .btn:focus-visible .btn-arrow {
+    transform: translateX(0.18rem) rotate(-45deg);
+  }
+  .btn-primary {
+    background: var(--night);
+    color: var(--paper);
+  }
+  .btn-primary .btn-arrow {
+    background: var(--sky);
+    color: var(--night);
+  }
+  .btn-primary:hover {
+    background: #13285a;
+  }
+  .on-night .btn-primary,
+  .btn-sky {
+    background: var(--sky);
+    color: var(--night);
+  }
+  .on-night .btn-primary .btn-arrow,
+  .btn-sky .btn-arrow {
+    background: var(--night);
+    color: var(--paper);
+  }
+  .on-night .btn-primary:hover,
+  .btn-sky:hover {
+    background: #8ccdf1;
+  }
+  .btn-ghost {
+    padding-right: 1.45rem;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 32%, transparent);
+  }
+  .btn-ghost:hover {
+    box-shadow: inset 0 0 0 1px currentColor;
   }
 
-  /* Chapter marks: a margin note in the hand, in muted ink. */
-  .chapter-mark {
-    color: var(--mute);
-  }
-
-  /* Controls ---------------------------------------------------------- */
-
-  /* Secondary actions are text links: a fine rule in the text's own
-     colour that firms up on hover. */
+  /* An inline text link: a fine rule in the text's own colour. */
   .link {
-    text-decoration: underline;
-    text-decoration-color: color-mix(in oklab, currentColor 38%, transparent);
+    text-decoration-line: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.3em;
-    transition: text-decoration-color 160ms ease, text-decoration-thickness 160ms ease;
+    text-underline-offset: 0.28em;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    transition: text-decoration-color 0.25s;
   }
-
   .link:hover {
     text-decoration-color: currentColor;
-    text-decoration-thickness: 2px;
   }
 
-  /* A ruled input box (Sylvera): thin rule, soft radius, a navy focus ring. */
-  .field {
-    width: 100%;
-    min-height: 3rem;
-    padding: 0.7rem 0.95rem;
+  /* Surfaces -------------------------------------------------------- */
+  .photo {
+    border-radius: var(--radius-photo);
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--mist);
+  }
+  .on-night .photo {
+    background: var(--night-deep);
+  }
+  .card {
+    border-radius: var(--radius-card);
     background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 0.75rem;
-    color: var(--ink);
-    font: inherit;
-    transition: border-color 160ms ease, box-shadow 160ms ease;
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+  .on-night .card {
+    background: color-mix(in srgb, var(--paper) 4%, transparent);
+    box-shadow: 0 0 0 1px var(--night-line);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0.25rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    line-height: 1.2;
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+  .on-night .chip {
+    box-shadow: inset 0 0 0 1px var(--night-line);
   }
 
-  .field:hover {
-    border-color: color-mix(in oklab, var(--ink) 30%, var(--line));
-  }
-
-  .field:focus {
-    outline: none;
-    border-color: var(--ink);
-    box-shadow: 0 0 0 3px rgb(10 26 62 / 0.12);
-  }
-
-  /* Only after the reader has tried: a red rule and ring. */
-  .field:user-invalid {
-    border-color: #c2321f;
-  }
-  .field:user-invalid:focus {
-    box-shadow: 0 0 0 3px rgb(194 50 31 / 0.16);
-  }
-
-  .field::placeholder {
-    color: var(--mute);
-    opacity: 0.75;
-  }
-
-  .on-night .field {
-    color: var(--paper);
-    background: rgb(255 255 255 / 0.04);
-    border-color: var(--night-line);
-  }
-
-  .on-night .field:focus {
-    border-color: var(--lime);
-    box-shadow: 0 0 0 3px rgb(210 242 107 / 0.18);
-  }
-
-  textarea.field {
-    min-height: 8.5rem;
-    resize: vertical;
-  }
-
-  /* A figure the client has not supplied yet. */
-  .pending {
-    display: inline-block;
-    padding: 0.05em 0.4em;
-    border: 1px dashed currentColor;
-    border-radius: 2px;
-    font-family: var(--font-text), ui-sans-serif, sans-serif;
-    font-size: 0.8em;
+  /* Placeholder the team left open: quiet, never a fake value. */
+  .to-confirm {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.12em 0.6em;
+    border-radius: 999px;
+    font-family: var(--font-text);
+    font-size: 0.8125rem;
+    font-weight: 500;
     letter-spacing: 0;
+    line-height: 1.5;
     color: var(--mute);
+    background: var(--mist);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    vertical-align: middle;
     white-space: nowrap;
   }
-  /* On photographs and the navy footer: pale enough to read. */
-  .on-night .pending {
-    color: rgb(255 255 255 / 0.82);
-    border-color: rgb(255 255 255 / 0.55);
+  .on-night .to-confirm {
+    color: var(--night-mute);
+    background: color-mix(in srgb, var(--paper) 6%, transparent);
+    box-shadow: inset 0 0 0 1px var(--night-line);
+  }
+
+  /* Dark chapters. */
+  .on-night {
+    background: var(--night);
+    color: var(--paper);
   }
 }
 
-/* Smooth scroll (Lenis) --------------------------------------------- */
-
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto !important;
-  }
-}
-
-/* The hero bamboo draws itself upward in a few hard frames, the way an
-   etching is pulled, not a smooth tween. */
-@keyframes sketch-rise {
-  from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-.sketch-rise {
-  animation: sketch-rise 1.5s steps(7, end) 0.2s both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sketch-rise {
-    animation: none;
-  }
-}
-
-/* Chapter marks on the navy chapters. */
-.on-night .chapter-mark {
-  color: var(--night-mute);
-}
-
-/* Paper sheets laid on a dark chapter (the credit certificates) read as paper again. */
-.on-night .on-paper .pending {
-  color: var(--mute);
-  border-color: currentColor;
-}
-.on-night .on-paper .field {
-  color: var(--ink);
-  background: var(--paper);
-  border-color: var(--line);
-}
-.on-night .on-paper .field:focus {
-  border-color: var(--ink);
-  box-shadow: 0 0 0 3px rgb(10 26 62 / 0.12);
-}
-.on-night .on-paper .field:user-invalid {
-  border-color: #c2321f;
-}
-
-/* Muted text and leaf accents on the navy chapters. */
+/* Outside the layers so it beats the plain `text-mute` utility on navy. */
 .on-night .text-mute {
   color: var(--night-mute);
 }
-.on-night .text-leaf {
-  color: var(--color-leaf-ink);
-}
-.on-night .on-paper .text-mute {
-  color: var(--mute);
-}
-.on-night .on-paper .text-leaf {
-  color: var(--leaf);
-}
 
-/* ---------- shared surfaces (Thryve x Sylvera) ---------- */
-
-/* The opening air: a soft sky-to-sage wash, brightest at the top right,
-   fading to paper so the content below sits on white. */
-.wash {
-  background:
-    radial-gradient(60% 70% at 85% 0%, var(--sky) 0%, transparent 70%),
-    radial-gradient(55% 60% at 10% 30%, var(--sage) 0%, transparent 72%),
-    linear-gradient(to bottom, transparent 60%, var(--paper) 100%),
-    var(--paper);
+/* The culm node: a short rule ending in a ring, the node of a bamboo culm. */
+.node {
+  position: relative;
+  display: inline-block;
+  width: 1.6rem;
+  height: 0.55rem;
+  flex: none;
 }
-/* The same air on the cloud ground, for closing bands. */
-.wash-low {
-  background:
-    radial-gradient(60% 80% at 15% 100%, var(--sage) 0%, transparent 70%),
-    radial-gradient(50% 70% at 90% 90%, var(--sky) 0%, transparent 70%),
-    var(--cloud);
-}
-
-/* A ruled card: thin rule, generous radius, no shadow. */
-.card {
-  border: 1px solid var(--rule);
-  border-radius: 1.125rem;
-  background: var(--paper);
-}
-.on-night .card {
-  border-color: var(--night-line);
-  background: rgb(255 255 255 / 0.03);
-}
-
-/* The one primary action of a section: a lime pill with an arrow chip.
-   Everything else stays a text link. */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 2.875rem;
-  padding: 0.3rem 0.35rem 0.3rem 1.25rem;
-  border-radius: 999px;
-  background: var(--lime);
-  color: var(--ink);
-  font-weight: 500;
-  font-size: 0.975rem;
-  transition: background-color 160ms ease;
-}
-.pill::after {
+.node::before {
   content: "";
-  width: 2.25rem;
-  height: 2.25rem;
-  flex: none;
-  border-radius: 999px;
-  background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d2f26b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 1.1rem no-repeat;
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.pill:hover {
-  background: var(--lime-deep);
-}
-.pill:hover::after {
-  transform: translateX(2px);
-}
-.pill:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
-/* The quieter partner: an outline pill, for a second action. */
-.pill-ghost {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.875rem;
-  padding: 0 1.25rem;
-  border-radius: 999px;
-  border: 1px solid currentColor;
-  font-weight: 500;
-  font-size: 0.975rem;
-  transition: background-color 160ms ease;
-}
-.pill-ghost:hover {
-  background: rgb(10 26 62 / 0.05);
-}
-.on-night .pill-ghost:hover {
-  background: rgb(255 255 255 / 0.08);
-}
-
-/* Sylvera's dot grid, as a quiet texture behind data. */
-.dots {
-  background-image: radial-gradient(circle, rgb(10 26 62 / 0.16) 1px, transparent 1.4px);
-  background-size: 14px 14px;
-}
-.on-night .dots {
-  background-image: radial-gradient(circle, rgb(255 255 255 / 0.16) 1px, transparent 1.4px);
-}
-
-/* home */
-/* Pen colours for handwritten notes on the drawings, site-wide: red the key
-   point, orange the flow, blue a side note. */
-:root {
-  --pen-red: #d23a2a;
-  --pen-orange: #e2701a;
-  --pen-blue: #2c66c8;
-}
-.home-ink-note {
   position: absolute;
-  max-width: 10em;
-  transform: translate(-50%, -50%) rotate(-2deg);
-  font-size: clamp(0.8rem, 1.25vw, 1.15rem);
-  line-height: 1.1;
-  text-align: center;
-  color: var(--ink);
-  pointer-events: none;
+  left: 0;
+  right: 0.55rem;
+  top: 50%;
+  height: 1.5px;
+  background: currentColor;
+  transform: translateY(-50%);
 }
-.home-ink-note[data-tone="red"] { color: var(--pen-red); }
-.home-ink-note[data-tone="orange"] { color: var(--pen-orange); }
-.home-ink-note[data-tone="blue"] { color: var(--pen-blue); }
-/* Each drawing inks itself once, left to right, then holds still; its notes
-   follow. Only armed by script, so without it the drawings simply show. */
-[data-armed] .home-ink-art {
-  -webkit-mask-image: linear-gradient(100deg, #000 42%, transparent 58%);
-  mask-image: linear-gradient(100deg, #000 42%, transparent 58%);
-  -webkit-mask-size: 260% 100%;
-  mask-size: 260% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: 100% 0;
-  mask-position: 100% 0;
-}
-[data-armed] [data-inked] .home-ink-art {
-  animation: home-ink 1.15s cubic-bezier(0.33, 0.6, 0.2, 1) both;
-}
-[data-armed] .home-ink-note {
-  opacity: 0;
-}
-[data-armed] [data-inked] .home-ink-note {
-  animation: home-note 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(0.85s + var(--k, 0) * 0.16s);
-}
-@keyframes home-ink {
-  to {
-    -webkit-mask-position: 0 0;
-    mask-position: 0 0;
-  }
-}
-@keyframes home-note {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -38%) rotate(-2deg);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%) rotate(-2deg);
-  }
+.node::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px currentColor;
 }
 
-/* inner pages */
-/* An inner-page drawing (Ink) is uncovered once, left to right, the first
-   time it scrolls into view; its notes settle after. Armed only by script
-   and never under reduced motion, so otherwise the drawing simply shows. */
-.ink:is([data-ink="armed"], [data-ink="shown"]) .ink-art {
-  -webkit-mask-image: linear-gradient(100deg, #000 42%, transparent 58%);
-  mask-image: linear-gradient(100deg, #000 42%, transparent 58%);
-  -webkit-mask-size: 260% 100%;
-  mask-size: 260% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: 0 0;
-  mask-position: 0 0;
+/* Motion kit: end states without script or with reduced motion. ------- */
+[data-reveal="armed"] .reveal-line > span {
+  transform: translateY(105%);
 }
-.ink[data-ink="armed"] .ink-art {
-  -webkit-mask-position: 100% 0;
-  mask-position: 100% 0;
-}
-.ink[data-ink="shown"] .ink-art {
-  transition: -webkit-mask-position 1.3s cubic-bezier(0.33, 0.6, 0.2, 1), mask-position 1.3s cubic-bezier(0.33, 0.6, 0.2, 1);
-}
-.ink[data-ink="armed"] .ink-notes > * {
-  opacity: 0;
-}
-.ink[data-ink="shown"] .ink-notes > * {
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .ink .ink-art {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-}
-
-/* cop-32 */
-/* The hero drawing fills its column; its hand-written labels stay whole. */
-@media (min-width: 1024px) {
-  .cop-hero {
-    min-height: min(calc(100svh - 4.3rem), 58rem);
-  }
-}
-
-/* The beam's way. At rest: the steps one after another, two to a row on
-   wide screens. Running (set by script): held on screen and slid sideways. */
-.cop-route {
-  display: none;
-}
-.cop-track {
-  display: grid;
-  gap: clamp(3rem, 8vw, 5rem) clamp(2rem, 4vw, 4rem);
-  width: 100%;
-  max-width: 92.5rem;
-  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
-  padding-inline: clamp(1.25rem, 4vw, 4rem);
-}
-@media (min-width: 1024px) {
-  .cop-track {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-.cop-caption {
-  margin-top: 1.25rem;
-}
-.cop-arrival {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: 20rem;
-  padding: clamp(1.5rem, 4vw, 3.25rem);
-  border-radius: clamp(1.25rem, 2.5vw, 2.25rem);
-}
-@media (min-width: 1024px) {
-  .cop-arrival {
-    min-height: 24rem;
-  }
-}
-
-.cop-journey[data-run] {
-  --frame-w: min(54vw, calc((100svh - var(--cop-top, 4.3rem) - 17rem) * 16 / 9));
-}
-.cop-journey[data-run] .cop-stage {
-  position: sticky;
-  top: var(--cop-top, 4.3rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: clamp(1.75rem, 4svh, 3rem);
-  height: calc(100svh - var(--cop-top, 4.3rem));
+.reveal-line {
+  display: inline-block;
+  vertical-align: top;
   overflow: clip;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
 }
-.cop-journey[data-run] .cop-route {
-  display: block;
+.reveal-line > span {
+  display: inline-block;
+  transition: transform 1.05s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 80ms);
 }
-.cop-journey[data-run] .cop-track {
-  display: flex;
-  gap: 7vw;
-  width: max-content;
-  max-width: none;
-  margin: 0;
-  padding-inline: max(clamp(1.25rem, 4vw, 4rem), calc((100vw - 92.5rem) / 2 + 4rem));
-  will-change: transform;
-}
-.cop-journey[data-run] .cop-step {
-  width: var(--frame-w);
-  flex: none;
-}
-/* The arrival takes the same 16:9 sheet as the sketches before it. */
-.cop-journey[data-run] .cop-arrival {
-  aspect-ratio: 16 / 9;
-  min-height: 0;
-}
-.cop-arrival .t-statement {
-  font-size: clamp(1.5rem, 2.3vw, 2.4rem);
-}
-
-/* Light type over the photograph's paler fields: a soft navy shadow, no box. */
-.cop-on-photo {
-  text-shadow: 0 1px 14px rgb(10 26 62 / 0.6), 0 0 2px rgb(10 26 62 / 0.4);
-}
-.cop-on-photo .chapter-mark {
-  color: rgb(255 255 255 / 0.86);
-}
-
-/* The stops on the route, and the culm that rides it. */
-.cop-stop {
-  transform: translateX(-50%);
-}
-.cop-stop-ring {
-  position: absolute;
-  top: 6px;
-  left: 0;
-  width: 0.6rem;
-  height: 0.6rem;
-  border: 1.4px solid var(--ink);
-  border-radius: 999px;
-  background: var(--paper);
-  transform: translate(-50%, -50%);
-  transition: background-color 300ms ease;
-}
-.cop-stop-label {
-  position: absolute;
-  top: 1.1rem;
-  left: 0;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-size: 1.05rem;
-  color: var(--mute);
-  transition: color 300ms ease;
-}
-.cop-stop[data-on] .cop-stop-ring {
-  background: var(--pen-orange);
-  border-color: var(--pen-orange);
-}
-.cop-stop[data-on] .cop-stop-label {
-  color: var(--ink);
-}
-.cop-stop:first-of-type .cop-stop-label {
+[data-reveal="shown"] .reveal-line > span {
   transform: none;
 }
-.cop-stop:last-of-type .cop-stop-label {
-  transform: translateX(-100%);
+@keyframes rise-in {
+  from {
+    transform: translateY(105%);
+  }
 }
-.cop-culm {
-  position: absolute;
-  top: 6px;
-  left: 0;
-  width: 2.6rem;
-  height: 0.5rem;
-  border-radius: 999px;
+[data-reveal="intro"] .reveal-line > span {
+  animation: rise-in 1.15s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 120ms);
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+.intro-fade {
+  animation: fade-up 1s var(--ease-out) both;
+  animation-delay: var(--d, 0.6s);
+}
+@keyframes settle {
+  from {
+    transform: scale(1.1);
+  }
+}
+.intro-settle {
+  animation: settle 3.2s var(--ease-out) both;
+}
+
+[data-uncover="armed"] {
+  clip-path: inset(12% 6% 12% 6% round var(--radius-photo));
+}
+[data-uncover="armed"] img {
+  transform: scale(1.12);
+}
+[data-uncover] {
+  transition: clip-path 1.4s var(--ease-out);
+}
+[data-uncover] img {
+  transition: transform 1.8s var(--ease-out);
+}
+[data-uncover="shown"] {
+  clip-path: inset(0 0 0 0 round var(--radius-photo));
+}
+
+[data-rise="armed"] > * {
+  opacity: 0;
+  transform: translateY(1.75rem);
+}
+[data-rise] > * {
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee var(--marquee-s, 70s) linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  [data-reveal="intro"] .reveal-line > span,
+  .intro-fade,
+  .intro-settle {
+    animation: none;
+  }
+  [data-reveal] .reveal-line > span,
+  [data-uncover],
+  [data-uncover] img,
+  [data-rise] > * {
+    transition: none !important;
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* The still mist on page intros (the home hero has the live one). */
+.mist-still {
   background:
-    linear-gradient(90deg, transparent 47%, var(--paper) 47% 53%, transparent 53%),
-    var(--ink);
-  transform: translate(-50%, -50%) rotate(-4deg);
-  box-shadow: 0 3px 8px -3px rgb(10 26 62 / 0.45);
-}
-
-/* What a pledge builds: a ruled line with a node per item, each stretch of
-   the build bracketed in the pen. Vertical on phones, across on wide screens. */
-.cop-phase {
-  position: relative;
-  padding: 0 0 2rem 2rem;
-  border-left: 1px solid var(--line);
-}
-.cop-phase:last-child {
-  padding-bottom: 0;
-}
-.cop-phase-label {
-  margin-bottom: 1.25rem;
-  font-size: 1.15rem;
-}
-.cop-phase-label[data-tone="blue"] { color: var(--pen-blue); }
-.cop-phase-label[data-tone="red"] { color: var(--pen-red); }
-/* The orange pen, deepened toward the ink so the words read on paper. */
-.cop-phase-label[data-tone="orange"] { color: color-mix(in oklab, var(--pen-orange) 72%, var(--ink)); }
-.cop-phase-items {
-  display: grid;
-  gap: 1.75rem;
-}
-.cop-item {
-  position: relative;
-}
-.cop-node {
-  position: absolute;
-  top: 0.35rem;
-  left: calc(-2rem - 0.375rem - 0.5px);
-  width: 0.75rem;
-  height: 0.75rem;
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
-  background: var(--paper);
-}
-.cop-index {
-  display: block;
-  margin-bottom: 0.35rem;
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--mute);
-}
-@media (min-width: 1024px) {
-  .cop-timeline {
-    display: grid;
-    grid-template-columns: repeat(var(--cop-cols), minmax(0, 1fr));
-  }
-  .cop-phase {
-    grid-column: span var(--span);
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-    border-left: 0;
-  }
-  .cop-phase-label {
-    margin: 0 1.75rem 0 0;
-  }
-  .cop-phase-label::after {
-    content: "";
-    display: block;
-    height: 0.55rem;
-    margin-top: 0.6rem;
-    border: 1.5px solid currentColor;
-    border-bottom: 0;
-    border-radius: 5px 5px 0 0;
-  }
-  .cop-phase-items {
-    flex: 1;
-    grid-template-columns: repeat(var(--span), minmax(0, 1fr));
-    gap: 0;
-    margin-top: 1.5rem;
-    border-top: 1px solid var(--line);
-  }
-  .cop-item {
-    padding: 2.25rem 1.75rem 0 0;
-  }
-  .cop-node {
-    top: 0;
-    left: 0;
-    transform: translateY(-50%);
-  }
-}
-
-/* The pledge levels on navy: a ring that fills lime for the chosen one. */
-.cop-tier {
-  transition: background-color 160ms ease;
-}
-.cop-tier:hover {
-  background: rgb(255 255 255 / 0.04);
-}
-.cop-tier-ring {
-  width: 1.25rem;
-  height: 1.25rem;
-  border: 1.5px solid var(--night-mute);
-  border-radius: 999px;
-  transition: border-color 160ms ease, background-color 160ms ease;
-}
-.cop-tier:hover .cop-tier-ring {
-  border-color: var(--paper);
-}
-.cop-tier[aria-pressed="true"] .cop-tier-ring {
-  border-color: var(--lime);
-  background: radial-gradient(circle, var(--lime) 0 42%, transparent 46%);
+    radial-gradient(120% 70% at 20% 0%, color-mix(in srgb, var(--sky) 22%, transparent), transparent 60%),
+    radial-gradient(90% 60% at 100% 10%, color-mix(in srgb, var(--paper) 70%, transparent), transparent 70%),
+    linear-gradient(180deg, #e7eff7 0%, var(--paper) 78%);
 }

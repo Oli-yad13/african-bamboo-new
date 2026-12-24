@@ -1,231 +1,278 @@
-import raw from "@/data/site-content.json";
-
-/* Copy comes from "AB Website Content for Developers" (17 Dec 2026) via
-   src/data/site-content.json. Figures the client has not supplied yet are
-   written as "x ..." in that file and shown on the page as pending. */
-
-export type Mechanism = { title: string; text: string };
-export type Benchmark = { label: string; value: string; note?: string };
-export type Solution = {
-  id: number;
-  title: string;
-  shortIntro: string;
-  fullIntro: string;
-  benchmarks?: Benchmark[];
-  mechanisms: Mechanism[];
-};
-export type Approach = {
-  title: string;
-  problemTitle: string;
-  problemText: string;
-  solutionLabel: string;
-  solutionParagraphs: string[];
-};
-export type Project = {
-  id: number;
-  location: string;
-  title: string;
-  description: string;
-  chips: string[];
-  figures: string[];
-  registry: string;
-  strategicPartners: string;
-  commercialPartners: string;
-  funders: string;
-  solutionId: number;
-};
-export type Partner = { name: string; cat: string };
-export type Person = { name: string; role: string; dept: string; bio: string };
-export type Advisor = { name: string; tag: string; bio: string };
-export type Article = { date: string; type: string; title: string; summary: string; solutionId: number };
-export type News = { outlet: string; title: string; date: string; url: string };
-
-type Raw = {
-  approach: Approach[];
-  solutions: Solution[];
-  projects: Project[];
-  partners: Partner[];
-  team: Person[];
-  supportTeam: string[];
-  advisors: Advisor[];
-  articles: Article[];
-  news: News[];
-};
-
-const c = raw as unknown as Raw;
+/**
+ * Shared content, verbatim from African Bamboo's mockup ("AB website mockup
+ * v2, Sitemap 7 Dec"). Placeholders the team left open are `null` and show
+ * as "to confirm" (see components/ui/ToConfirm.tsx). Never fill them in.
+ */
+import { photos, type Img } from "@/content/media";
 
 export const site = {
   name: "African Bamboo",
-  // Set NEXT_PUBLIC_SITE_URL to the live domain before launch.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  description:
-    "African Bamboo builds agroforestry-to-market value chains across the Eastern Afromontane Arc: community-led agroforestry, biochar biofertilizer from forest residue, and low-carbon bamboo composites.",
-  mission:
-    "We help smallholder farmers and local enterprises across the Afromontane Arc turn restored landscapes into lasting income, through community-led agroforestry, healthier soils and low-carbon bamboo manufacturing.",
-  approachIntro:
-    "We build agroforestry-to-market value chains that integrate regenerative agroforestry, forest and soil carbon, biofertilizer and manufacturing technology into independently bankable pathways that together form a diversified, de-risked portfolio.",
-  portfolio:
-    "Our value chain integrates forest and soil carbon, biochar and low-carbon technology into independently bankable pathways for smallholder producers and anchor enterprises, together forming a diversified, de-risked investment portfolio.",
-  projectsIntro:
-    "Our projects put our three solutions to work across the Afromontane Arc, bringing smallholder farmers, local enterprises and partners together around clear, tracked targets, from planting to market.",
-  places: "Addis Ababa, Ethiopia and Delft, the Netherlands",
-  // Not supplied yet. Shown as a visible placeholder until the client confirms.
+  url: "https://www.african-bamboo.com",
+  description: "We build nature-based economies that create higher-value markets in the Eastern Afromontane Arc.",
+  footerLine: "Building nature-based economies that create higher-value markets.",
+  /** Places as given; full addresses and the inbox are still to confirm. */
+  places: ["Addis Ababa, Ethiopia", "Delft, the Netherlands"],
+  addresses: null as string | null,
   email: null as string | null,
-  linkedin: null as string | null,
+  linkedin: "https://www.linkedin.com/company/african-bamboo",
 };
 
-export const approach = c.approach;
-export const solutions = c.solutions;
-export const projects = c.projects;
-export const partners = c.partners;
-export const team = c.team;
-export const supportTeam = c.supportTeam;
-export const advisors = c.advisors;
-export const articles = c.articles;
-export const news = c.news;
+export type NavItem = { href: string; label: string; children?: { href: string; label: string; kicker?: string }[] };
 
-export const solutionSlug = (id: number) => `/solutions/${id}`;
-export const getSolution = (id: number) => solutions.find((s) => s.id === id);
-
-/** Short names used in navigation and links. */
-export const solutionShort: Record<number, string> = {
-  1: "Community-led agroforestry",
-  2: "Bio-waste to healthy soils",
-  3: "Bio-composite manufacturing",
-};
-
-/** Figures the client has confirmed (brief, About us, Our story). */
-export const impact = {
-  cooperatives: "70",
-  farmers: "8,000",
-  msmes: "400",
-  jobs: "4,500",
-};
-
-export const nav = [
+export const nav: NavItem[] = [
+  {
+    href: "/about-us",
+    label: "About us",
+    children: [
+      { href: "/about-us#mission", label: "Our Mission" },
+      { href: "/about-us#vision", label: "Our Vision" },
+      { href: "/about-us#evolution", label: "Our Evolution" },
+      { href: "/about-us#team", label: "Our Team" },
+    ],
+  },
   { href: "/our-approach", label: "Our approach" },
-  { href: "/solutions/1", label: "Solutions", match: "/solutions" },
-  { href: "/our-projects", label: "Projects" },
-  { href: "/about-us", label: "About us" },
+  {
+    href: "/solutions/1",
+    label: "Our solutions",
+    children: [
+      { href: "/solutions/1", kicker: "Solution 01", label: "Permanence Through Community-Led Agroforestry" },
+      { href: "/solutions/2", kicker: "Solution 02", label: "Bio-waste to Healthy Soils" },
+      { href: "/solutions/3", kicker: "Solution 03", label: "Bio-composite Manufacturing Platform" },
+    ],
+  },
   { href: "/insights", label: "Insights" },
   { href: "/cop-32", label: "COP 32" },
 ];
 
-/* Photographs from the client's Drive folder "African Bamboo". */
-export type Photo = { src: string; alt: string; w: number; h: number; pos?: string };
-export const photos = {
-  transport: {
-    src: "/photos/bamboo-transport.webp",
-    alt: "A woman leads a horse dragging long bamboo culms across a highland pasture, with farms and forest on the hills behind",
-    w: 2400,
-    h: 1578,
+export const footerGroups = [
+  { title: "About", links: [{ href: "/about-us", label: "About us" }, { href: "/our-approach", label: "Our approach" }] },
+  {
+    title: "Our solutions",
+    links: [
+      { href: "/solutions/1", label: "Permanence Through Community-Led Agroforestry" },
+      { href: "/solutions/2", label: "Bio-waste to Healthy Soils" },
+      { href: "/solutions/3", label: "Bio-composite Manufacturing Platform" },
+    ],
   },
-  splitting: {
-    src: "/photos/women-splitting-culms.webp",
-    alt: "Five women crouch on wooden boards, splitting bamboo culms into strips by hand",
-    w: 1920,
-    h: 1210,
-  },
-  harvest: {
-    src: "/photos/highland-bamboo.webp",
-    alt: "A young woman in a white shawl harvests highland bamboo with a blade",
-    w: 2000,
-    h: 1409,
-  },
-  sidama: {
-    src: "/photos/agroforestry-sidama.webp",
-    alt: "Visitors and farmers sit among young bamboo during a stakeholder visit in Sidama",
-    w: 2000,
-    h: 1333,
-  },
-  biochar: {
-    src: "/photos/biochar.webp",
-    alt: "Close view of biochar made from bamboo residue",
-    w: 2000,
-    h: 2667,
-  },
-  factory: {
-    src: "/photos/composite-factory.webp",
-    alt: "The African Bamboo factory, a long grey building with a red loading door and the company sign in front",
-    w: 2000,
-    h: 1500,
-  },
-  boards: {
-    src: "/photos/boards-table.webp",
-    alt: "Two bamboo composite boards laid side by side on a desk, showing the grain of pressed fibre",
-    w: 2400,
-    h: 1800,
-  },
-  board: {
-    src: "/photos/board-window.webp",
-    alt: "A bamboo composite board leaning against a workshop window",
-    w: 2400,
-    h: 3200,
-  },
-  farmers: {
-    src: "/photos/sidama-farmers.webp",
-    alt: "Women and men from Sidama farming cooperatives listen during a community session",
-    w: 2400,
-    h: 1600,
-  },
-  meeting: {
-    src: "/photos/stakeholder-meeting.webp",
-    alt: "A woman listens during a community meeting while others take photos behind her",
-    w: 480,
-    h: 720,
-  },
-} satisfies Record<string, Photo>;
+  { title: "Explore", links: [{ href: "/insights", label: "Insights" }, { href: "/cop-32", label: "COP 32" }] },
+  { title: "Connect", links: [{ href: "/contact-us", label: "Contact us" }, { href: site.linkedin, label: "LinkedIn" }] },
+];
 
-/* The value-chain drawings. The notes are drawn into each one. */
-export type Sketch = { src: string; alt: string };
-export const sketches = {
-  plot: {
-    src: "/sketches/01-agroforestry-loop.webp",
-    alt: "Drawing: a farmer in a shawl sews an eroded 0.5 ha plot to a restored one, where bamboo and an indigenous tree grow and roots hold water",
-  },
-  cooperative: {
-    src: "/sketches/06-cooperative-aggregation.webp",
-    alt: "Drawing: three farmers carry bamboo bundles from their plots to a cooperative platform, where it is weighed and a plot is marked on a map",
-  },
-  kiln: {
-    src: "/sketches/02-biochar-cycle.webp",
-    alt: "Drawing: a worker feeds bamboo residue into a biochar kiln; the biochar falls out and goes back into healthy soil",
-  },
-  press: {
-    src: "/sketches/03-scrimber-press.webp",
-    alt: "Drawing: an operator turns the crank of a press that turns a bundle of raw bamboo into a structural beam",
-  },
-  exchange: {
-    src: "/sketches/04-afromontane-exchange.webp",
-    alt: "Drawing: a researcher and a farmer on two hillsides pass research notes and a bamboo culm to each other along a rope",
-  },
-  pavilion: {
-    src: "/sketches/05-bamboo-pavilion.webp",
-    alt: "Drawing: a builder on a ladder fits a curved slat into a wave-shaped bamboo pavilion in Addis Ababa",
-  },
-} satisfies Record<string, Sketch>;
-
-export const SKETCH_W = 1344;
-export const SKETCH_H = 756;
-
-export const solutionArt: Record<number, { sketch: Sketch; photo: Photo }> = {
-  1: { sketch: sketches.plot, photo: photos.sidama },
-  2: { sketch: sketches.kiln, photo: photos.biochar },
-  3: { sketch: sketches.press, photo: photos.boards },
+export const cta = {
+  title: "Want to build a nature-based economy with us?",
+  /** Home's wording; the inner pages add "the right person on". */
+  textHome: "Tell us who you are and what you are looking for, and our team will get back to you.",
+  text: "Tell us who you are and what you are looking for, and the right person on our team will get back to you.",
+  action: "Contact us",
 };
 
-export const projectPhoto: Record<number, Photo> = {
-  1: photos.farmers,
-  2: photos.biochar,
-  3: photos.factory,
+/* The approach: three pathways (Home and Our approach). ------------------ */
+
+export const approach = {
+  intro:
+    "We build agroforestry-to-market value chains that integrates regenerative agroforestry, forest and soil carbon, biofertilizer and manufacturing technology into independently bankable pathways that together form a diversified, de-risked portfolio.",
+  steps: [
+    {
+      n: 1,
+      title: "Regenerative Agroforestry",
+      text: "We design planting models around farm productivity and the landscape’s soil and water systems. Native highland bamboo and indigenous trees are integrated into existing crop and livestock systems, so the same hectare produces food, timber, and certified forest carbon credits.",
+      problem: {
+        title: "Fragmented, degrading highlands",
+        text: "Smallholder farm plot size of an average 0.5 hectares, fragmented land tenure, land is farmed continuously with fallow and little tree cover, leaving soils eroded, nutrient-depleted and unable to hold water. Without a site-specific planting structure, Afromontane landscapes degrade faster than they can be restored.",
+      },
+      solution: { title: "Productivity-based Planting Models" },
+    },
+    {
+      n: 2,
+      title: "Forest Residue Based Biofertilizer",
+      text: "We process residues that would otherwise be burned become biochar and biofertilizer, applied back to smallholder soils in a circular nutrient loop. It helps neutralize acidity, restores nutrients and organic matter, and reduces reliance on synthetic fertilizer, raising productivity at lower cost, with measurable soil organic carbon uplift in 3 to 5 years and durable carbon removal credits.",
+      problem: {
+        title: "Degraded acidic soils, diminishing returns",
+        text: "Continuous cropping, burned residues and heavy synthetic fertilizer use have left highland soils acidic and stripped of nutrients and organic carbon. Each season smallholder farmers apply more to hold yields steady, driving costs up while productivity falls, and the soil carbon that could be rebuilt goes unmeasured.",
+      },
+      solution: { title: "Biochar-driven soil restoration" },
+    },
+    {
+      n: 3,
+      title: "Low-Carbon Manufacturing Technology",
+      text: "We have developed proprietary technology with applied research institutions including Fraunhofer WKI and TU Delft that turns natural fiber into an engineered fiber composite. Dry thermal modification, high-pressure pressing and process residues used as biofuel keep production low-carbon.",
+      problem: {
+        title: "A high-value material without a market",
+        text: "Bamboo is traded globally as a high-value construction material, yet across the Afromontane Arc it is still treated as a low-grade alternative to conventional timber. Without local processing standards or established markets, a fast-growing, renewable fiber stays undervalued and underused.",
+      },
+      solution: {
+        title: "Low-carbon manufacturing technology",
+        extra:
+          "By licensing our IP, we lower the cost of producing high-performance bio-based materials and drive the adoption of cost-effective, sustainable building practices.",
+      },
+    },
+  ],
+  closing:
+    "Our value chain integrates forest and soil carbon, biochar and low-carbon technology into independently bankable pathways for smallholder producers and anchor enterprises, together forming a diversified, de-risked investment portfolio.",
 };
 
-/** "x hectares" → pending, anything else → a confirmed figure. */
-export const isPending = (figure: string) => /^x\b/i.test(figure.trim());
+/* The solutions (Home, the solution pages, the header). ----------------- */
 
-/* The artist's ink drawings for each solution and project (inner pages). */
-export const solutionInk: Record<number, import("@/content/illustrations").IllustrationKey> = {
-  1: "grove",
-  2: "kiln",
-  3: "press",
+export type Field = { label: string; value: string };
+/** value null = the team's "[X]": shown as "to confirm". */
+export type Figure = { value: string | null; unit?: string; label: string };
+
+export type Project = {
+  n: string;
+  title: string;
+  location: string | null;
+  locationNote?: string;
+  text: string;
+  fields: Field[];
+  figures: Figure[];
+  /** Partner names; those with a logo in media.ts show it. */
+  partners: string[];
+  photo: Img;
 };
+
+export type Solution = {
+  id: 1 | 2 | 3;
+  kicker: string;
+  title: string;
+  short: string;
+  lede: string;
+  photo: Img;
+  mechanisms: { title: string; text: string }[];
+  project: Project;
+};
+
+export const projects: Project[] = [
+  {
+    n: "01",
+    title: "Community-Led Agroforestry",
+    location: "Sidama & Oromia, Ethiopia",
+    text: "Smallholder farmers, youth and women are organized into community-led producer groups that restore degraded highland plots with native bamboo and indigenous trees. Every plot is mapped and monitored, linking farmers to carbon and timber markets.",
+    fields: [
+      { label: "Species", value: "Highland bamboo and indigenous trees" },
+      { label: "Standard", value: "Verra VM0047 (ARR)" },
+    ],
+    /* The home and approach pages give these figures; the solution page has [X]. */
+    figures: [
+      { value: "20,000", label: "hectares" },
+      { value: "20,000", label: "smallholder farmers" },
+      { value: "350,000", label: "tCO₂e/year" },
+      { value: "315", label: "agroforestry service MSMEs and cooperatives" },
+    ],
+    partners: ["FCF India", "Sidama Bank", "OMO Bank", "DEG"],
+    photo: photos.farmersGrove,
+  },
+  {
+    n: "02",
+    title: "Biochar Biofertilizer",
+    location: "Sidama, Ethiopia",
+    text: "Selective harvesting restores poorly managed smallholder bamboo, and the green waste is turned into biochar in closed-loop retort pyrolysis plants run by local enterprises. The biochar returns to the same farms as an affordable biofertilizer for acidic highland soils.",
+    fields: [
+      { label: "Feedstock", value: "Bamboo green waste" },
+      { label: "Process", value: "Closed-loop retort pyrolysis" },
+      { label: "Registry", value: "Isometric" },
+    ],
+    figures: [
+      { value: null, unit: "t", label: "biochar" },
+      { value: null, label: "smallholder farmers" },
+      { value: null, label: "tCO₂e durable removal" },
+    ],
+    partners: ["Sidama Bank", "OMO Bank", "P4G", "RVO (Impact Clusters)"],
+    photo: photos.biochar,
+  },
+  {
+    n: "03",
+    title: "Bio-Composite Manufacturing",
+    location: "Hawassa, Ethiopia",
+    locationNote: "location to confirm",
+    text: "Our advanced manufacturing platform turns highland bamboo into high-performance natural fiber composite boards for construction, made with a low-carbon process at standardized quality.",
+    fields: [
+      { label: "Feedstock", value: "Highland bamboo" },
+      { label: "Product", value: "Scrimber boards" },
+    ],
+    figures: [
+      { value: null, unit: "m³", label: "boards produced" },
+      { value: null, label: "licensing agreements" },
+    ],
+    partners: ["SECA", "Saint-Gobain", "Fletcher Building", "P4G", "USAID", "AfDB"],
+    photo: photos.factory,
+  },
+];
+
+export const projectsIntro = {
+  title: "Explore our projects.",
+  text: "Our projects put our three solutions to work across the Afromontane Arc, bringing smallholder farmers, local enterprises and partners together around clear, tracked targets, from planting to market.",
+};
+
+export const solutions: Solution[] = [
+  {
+    id: 1,
+    kicker: "Solution 01",
+    title: "Permanence Through Community-Led Agroforestry",
+    short: "We aggregate fragmented smallholders, youth and women into organized, community-led producer and formulator groups.",
+    lede: "We aggregate fragmented smallholders, youth and women into organized, community-led producer and formulator groups. We provide them with site-specific planting designs and inputs, technical training, digitized and traceable farm plots, and the market links that make them bankable.",
+    photo: photos.sidamaFarmers,
+    mechanisms: [
+      { title: "Aggregation and governance", text: "Fragmented small-scale producers are organized into accountable, community-led groups." },
+      { title: "Site-specific planting designs and inputs", text: "Models matched to each plot’s soil, water and farming system, with seedlings and inputs supplied." },
+      { title: "Capacity building", text: "Technical skills training in planting, management and harvesting." },
+      { title: "DMRV", text: "Every farm plot is mapped and digitized to ensure efficient performance tracking from planting through to harvest." },
+      { title: "Market linkage and access to finance", text: "Secured buyers and a verifiable track record make producers and formulators bankable." },
+    ],
+    /* On the solution page the team left the figures as [X]. */
+    project: {
+      ...projects[0],
+      figures: [
+        { value: null, label: "hectares" },
+        { value: null, label: "smallholder farmers" },
+        { value: null, label: "tCO₂e (estimated)" },
+      ],
+    },
+  },
+  {
+    id: 2,
+    kicker: "Solution 02",
+    title: "Bio-waste to Healthy Soils",
+    short: "We carry out silviculture activities on smallholder plots, selectively harvesting up to 25% to restore agroforest health and productivity.",
+    lede: "We carry out silviculture activities on smallholder plots, selectively harvesting up to 25% to restore agroforest health and productivity. The aggregated green waste is converted in closed-loop, retort-based pyrolysis plants into biochar, restoring soil, and establishing affordable biofertilizer market.",
+    photo: photos.kilnGroup,
+    mechanisms: [
+      { title: "Sustainable harvest and aggregation", text: "Local enterprises selectively harvest up to 25% of poorly managed smallholder bamboo and collect the green waste for processing." },
+      { title: "Feedstock aggregation", text: "Local enterprises collect bamboo residues from forests and farms under contracts for sustainable harvesting, aggregation and transport, creating a new income stream from biomass supply." },
+      { title: "Biochar production", text: "Residues are converted into biochar by trained local operators, turning waste into a valuable soil input." },
+      { title: "Blending and packaging", text: "Biochar is blended into biofertilizer and packaged for consistent, high-quality supply at scale." },
+      { title: "Distribution", text: "Co-operative unions and local distributors deliver the product to smallholder farmers and agribusinesses." },
+      { title: "Enterprise development", text: "Youth- and women-led businesses are trained to build commercially viable operations and create private-sector jobs." },
+      { title: "Value chain finance", text: "A tailored finance model gives enterprises and co-operative unions the start-up and working capital each segment needs to operate competitively." },
+    ],
+    project: projects[1],
+  },
+  {
+    id: 3,
+    kicker: "Solution 03",
+    title: "Bio-composite Manufacturing Platform",
+    short: "We deploy a proprietary advanced manufacturing platform that turns bio-based resources into high-performance natural fiber composites for construction materials.",
+    lede: "We deploy a proprietary advanced manufacturing platform that turns bio-based resources into high-performance natural fiber composites for construction materials.",
+    photo: photos.decking,
+    mechanisms: [
+      { title: "Intensified processing and manufacturing protocols", text: "Proprietary know-how and standardized protocols for low-carbon, resource-efficient production at consistent quality." },
+      { title: "Pressing technology", text: "Twice the throughput of the current industrial standard, with 50% energy savings over conventional pressing." },
+      { title: "Resin technology", text: "Cuts resin use and costs by a third, with precise application for mass production." },
+      { title: "Fiber valorization", text: "Cuts hemicellulose by up to 90% and raises lignin content by 50%, using 37% less energy than conventional wet processing." },
+      { title: "Quality-by-Design", text: "Process analytical technology (PAT) and machine vision provide real-time quality control for zero-defect production." },
+      { title: "Smart factory", text: "An automated control layer adapts production protocols and optimizes the supply chain in real time. For example, it adjusts oxygen and humidity during thermal modification without operator input, which also keeps critical process IP secure." },
+    ],
+    project: projects[2],
+  },
+];
+
+export const solutionById = (id: number) => solutions.find((s) => s.id === id);
+
+/* Partners and programs (Our approach). ---------------------------------- */
+export const programPartners = ["DEG", "RVO (Impact Clusters)", "P4G", "SECA", "Saint-Gobain", "Isometric"];
+
+export const impactAtScale: Figure[] = [
+  { value: null, label: "hectares restored" },
+  { value: null, label: "smallholder farmers" },
+  { value: null, label: "tCO₂e sequestered and removed" },
+  { value: null, label: "MSMEs" },
+];

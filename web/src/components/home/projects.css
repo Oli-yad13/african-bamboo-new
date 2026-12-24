@@ -1,0 +1,82 @@
+/* The home projects gallery. Plain CSS with a proj- prefix: the Turbopack
+   rule in next.config treats every .css file as global, modules included.
+   Stacked by default (phones, short windows, reduced motion, no script);
+   when Projects.tsx turns the track on, the three projects line up side by
+   side and the pinned section scrolls them past. */
+
+.proj-progress {
+  display: none;
+}
+
+.proj-pin[data-track="on"] {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  overflow: hidden;
+  padding-top: calc(var(--header-h) + 1.25rem);
+  padding-bottom: 1.5rem;
+}
+
+.proj-pin[data-track="on"] .proj-track {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding-inline: max(var(--gutter), calc((100vw - 92rem) / 2 + var(--gutter)));
+}
+
+.proj-pin[data-track="on"] .proj-panel {
+  flex: none;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(1.5rem, 2.6vw, 2.75rem);
+  align-items: stretch;
+}
+
+.proj-pin[data-track="on"] .proj-frame {
+  grid-row: 1;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.proj-pin[data-track="on"] .proj-info {
+  grid-row: 1;
+  align-self: end;
+}
+
+.proj-pin[data-track="on"] .proj-featured {
+  width: min(88vw, 84rem);
+}
+.proj-pin[data-track="on"] .proj-featured .proj-frame {
+  grid-column: span 5;
+}
+.proj-pin[data-track="on"] .proj-featured .proj-info {
+  grid-column: span 4;
+}
+.proj-pin[data-track="on"] .proj-featured .proj-figs {
+  grid-row: 1;
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(1rem, 2.2vh, 1.75rem);
+}
+
+.proj-pin[data-track="on"] .proj-other {
+  width: min(72vw, 64rem);
+}
+.proj-pin[data-track="on"] .proj-other .proj-frame {
+  grid-column: span 7;
+}
+.proj-pin[data-track="on"] .proj-other .proj-info {
+  grid-column: span 5;
+}
+
+.proj-pin[data-track="on"] .proj-progress {
+  display: flex;
+}

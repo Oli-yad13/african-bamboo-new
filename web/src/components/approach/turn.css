@@ -1,0 +1,243 @@
+/* The approach chapters: each problem turns into its solution.
+
+   Default (no script, reduced motion, phones, short windows): the problem
+   and the solution stand one after the other, each with its photograph.
+   Live (wide screens with motion, set by Turn.tsx): the chapter holds on a
+   sticky stage while the solution rises over the problem, its photograph
+   uncovering from below as the problem's text gives way. `--t` runs 0..1. */
+
+.turn-chapter {
+  position: relative;
+  overflow-x: clip;
+  --t: 0;
+}
+
+.turn-stage {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(4rem, 8vw, 7.5rem);
+}
+
+.turn-head {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+/* The faint sketch sits behind the chapter's head, right of the title. */
+.turn-sketch {
+  position: absolute;
+  z-index: -1;
+  top: clamp(1.5rem, 4vw, 4rem);
+  right: var(--gutter);
+  width: clamp(14rem, 24vw, 24rem);
+  height: auto;
+  opacity: 0.1;
+  pointer-events: none;
+  display: none;
+}
+@media (min-width: 768px) {
+  .turn-sketch {
+    display: block;
+  }
+}
+
+.turn-sides {
+  display: grid;
+  gap: clamp(3.5rem, 7vw, 6rem);
+  margin-top: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.turn-side {
+  display: grid;
+  gap: 1.75rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .turn-side {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  .turn-text {
+    grid-column: 1 / span 5;
+    grid-row: 1;
+  }
+  .turn-media {
+    grid-column: 6 / span 7;
+    grid-row: 1;
+  }
+  /* Static on a wide screen: the solution answers from the other side. */
+  .turn-chapter:not([data-turn="live"]) .turn-solution .turn-text {
+    grid-column: 8 / span 5;
+  }
+  .turn-chapter:not([data-turn="live"]) .turn-solution .turn-media {
+    grid-column: 1 / span 7;
+  }
+}
+
+.turn-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--mute);
+}
+.turn-solution .turn-label {
+  color: var(--sky-deep);
+}
+
+.turn-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-photo);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--mist);
+}
+.turn-frame img {
+  transform-origin: 50% 60%;
+}
+
+/* The turn indicator: problem, a culm, solution. Only while live. */
+.turn-dial {
+  display: none;
+}
+
+/* Live ------------------------------------------------------------- */
+.turn-chapter[data-turn="live"] {
+  height: 250svh;
+}
+.turn-chapter[data-turn="live"] .turn-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--header-h) + clamp(1rem, 3vh, 2.5rem));
+  padding-bottom: clamp(1.5rem, 4vh, 3rem);
+}
+.turn-chapter[data-turn="live"] .turn-sides {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  grid-template-areas: "turn";
+  margin-top: clamp(1.25rem, 3vh, 2.25rem);
+}
+.turn-chapter[data-turn="live"] .turn-side {
+  grid-area: turn;
+  height: 100%;
+  min-height: 0;
+  align-items: stretch;
+}
+.turn-chapter[data-turn="live"] .turn-text {
+  align-self: center;
+}
+.turn-chapter[data-turn="live"] .turn-frame {
+  aspect-ratio: auto;
+  height: 100%;
+}
+.turn-chapter[data-turn="live"] .turn-label {
+  /* The dial names the side; keep the words for readers. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The problem gives way... */
+.turn-chapter[data-turn="live"] .turn-problem .turn-text {
+  opacity: clamp(0, 1 - var(--t) * 2.2, 1);
+  transform: translate3d(0, calc(var(--t) * -2.5rem), 0);
+}
+.turn-chapter[data-turn="live"] .turn-problem .turn-frame img {
+  transform: scale(calc(1 + var(--t) * 0.08));
+  filter: brightness(calc(1 - var(--t) * 0.35));
+}
+/* ...and the solution rises over it. */
+.turn-chapter[data-turn="live"] .turn-solution {
+  z-index: 1;
+}
+.turn-chapter[data-turn="live"] .turn-solution .turn-text {
+  opacity: clamp(0, var(--t) * 2.2 - 1.2, 1);
+  transform: translate3d(0, calc((1 - var(--t)) * 2.5rem), 0);
+}
+.turn-chapter[data-turn="live"] .turn-solution .turn-frame {
+  clip-path: inset(calc((1 - var(--t)) * 100%) 0 0 0 round var(--radius-photo));
+}
+.turn-chapter[data-turn="live"] .turn-solution .turn-frame img {
+  transform: scale(calc(1.12 - var(--t) * 0.12));
+}
+.turn-chapter[data-turn="live"][data-side="problem"] .turn-solution .turn-text,
+.turn-chapter[data-turn="live"][data-side="solution"] .turn-problem .turn-text {
+  pointer-events: none;
+}
+
+.turn-chapter[data-turn="live"] .turn-dial {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.turn-dial-word {
+  transition: color 0.4s var(--ease-out);
+  color: var(--mute);
+}
+.turn-chapter[data-side="problem"] .turn-dial-word:first-child,
+.turn-chapter[data-side="solution"] .turn-dial-word:last-child {
+  color: var(--night);
+}
+.turn-chapter[data-side="solution"] .turn-dial-word:last-child {
+  color: var(--sky-deep);
+}
+.turn-dial-culm {
+  position: relative;
+  width: clamp(5rem, 9vw, 8rem);
+  height: 0.75rem;
+}
+.turn-dial-culm::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1.5px;
+  transform: translateY(-50%);
+  background: var(--rule);
+}
+.turn-dial-culm::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 1.5px;
+  width: calc(var(--t) * 100%);
+  transform: translateY(-50%);
+  background: var(--sky-deep);
+}
+.turn-dial-ring {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: calc(var(--t) * (100% - 0.75rem));
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--sky-deep);
+}
+
+/* Narrow screens: each side leads with its photograph. */
+@media (max-width: 1023.98px) {
+  .turn-media {
+    order: -1;
+  }
+}

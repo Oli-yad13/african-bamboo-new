@@ -1,124 +1,183 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { PageIntro } from "@/components/PageIntro";
-import { Chapter } from "@/components/Chapter";
-import { StoryThread } from "@/components/StoryThread";
-import { Panel } from "@/components/Panel";
-import { Photo } from "@/components/Photo";
-import { articles, news, photos, solutionShort, solutionSlug } from "@/content/site";
+import { photos, sketches } from "@/content/media";
+import {
+  featuredTitle,
+  hub,
+  items,
+  pillar,
+  press,
+  type HubItem,
+} from "@/content/insights";
+import { CtaBand } from "@/components/CtaBand";
+import { Kicker, Pic, ToConfirm } from "@/components/ui";
+import { Reveal } from "@/components/fx/Reveal";
+import { Uncover } from "@/components/fx/Uncover";
+import { ItemMeta } from "@/components/insights/ItemMeta";
+import { PressList } from "@/components/insights/PressList";
 
 export const metadata: Metadata = {
-  title: "Insights",
-  description: "Case studies, learning and press coverage of African Bamboo's work in the Eastern Afromontane Arc.",
+  title: "Knowledge hub",
+  description: hub.intro,
 };
 
-/** The arrow out of the site, on press links. */
-function OutArrow({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M5 11 11 5M6 5h5v5" />
-    </svg>
+/** An item's title: a link only once the team gives it a destination. */
+function ItemTitle({ item }: { item: HubItem }) {
+  return item.href ? (
+    <Link href={item.href} className="link">
+      {item.title}
+    </Link>
+  ) : (
+    <>{item.title}</>
   );
 }
 
 export default function InsightsPage() {
-  const ready = articles.filter((a) => a.summary !== "In preparation");
-  const preparing = articles.filter((a) => a.summary === "In preparation");
+  const featured = items.find((i) => i.title === featuredTitle) ?? items[0];
+  const rest = items.filter((i) => i !== featured);
 
   return (
     <>
-      <PageIntro
-        title="Insights"
-        lede="What we are learning on the ground, and what others have written about the work."
-      />
+      {/* Intro: light mist, the exchange sketch faint in the open right side. */}
+      <section
+        aria-labelledby="hub-title"
+        className="mist-still relative isolate overflow-hidden"
+      >
+        <Image
+          src={sketches.exchange.src}
+          alt=""
+          width={sketches.exchange.w}
+          height={sketches.exchange.h}
+          sizes="(min-width: 1024px) 40vw, 0px"
+          className="pointer-events-none absolute right-[-4%] bottom-[-6%] -z-10 hidden w-[min(46vw,52rem)] opacity-[0.11] mix-blend-multiply lg:block"
+        />
+        <div className="wrap pt-[calc(var(--header-h)+clamp(3rem,8vw,7rem))] pb-[clamp(4rem,8vw,7.5rem)]">
+          <Kicker className="intro-fade [--d:0.1s]">{hub.kicker}</Kicker>
+          <Reveal
+            as="h1"
+            id="hub-title"
+            immediate
+            className="display t-page mt-6 max-w-[17ch]"
+          >
+            {hub.title}
+          </Reveal>
+          <p className="t-lede intro-fade mt-8 max-w-[44ch] text-mute [--d:0.9s]">
+            {hub.intro}
+          </p>
+        </div>
+      </section>
 
-      <StoryThread>
-        <section aria-labelledby="writing" className="wrap pb-[clamp(3.5rem,7vw,6rem)]">
-          <Chapter n={1} className="mb-5">
-            From the field
-          </Chapter>
-          <h2 id="writing" className="sr-only">
-            Our writing
-          </h2>
-          <div className="space-y-6">
-            {ready.map((a) => (
-              <article key={a.title} className="card grid overflow-hidden lg:grid-cols-12">
-                <Photo
-                  photo={photos.farmers}
-                  aspect="aspect-[16/10] lg:aspect-auto lg:h-full"
-                  sizes="(min-width: 1024px) 58vw, 100vw"
-                  className="lg:col-span-7 [&>div]:h-full [&>div]:rounded-none"
-                />
-                <div className="flex flex-col p-[clamp(1.5rem,3.5vw,3.25rem)] lg:col-span-5">
-                  <p className="t-small text-mute">
-                    {a.type}, {a.date.toLowerCase()}
-                  </p>
-                  <h3 className="serif t-h2 mt-4">{a.title}</h3>
-                  <p className="t-lede mt-5 max-w-[40ch] text-mute">{a.summary}</p>
-                  <p className="mt-auto pt-8">
-                    <Link href={solutionSlug(a.solutionId)} className="link inline-flex min-h-11 items-center">
-                      {solutionShort[a.solutionId]}
-                    </Link>
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section aria-labelledby="preparing" className="bg-cloud py-[clamp(3.5rem,7vw,6rem)]">
-          <div className="wrap">
-            <Chapter n={2}>Coming next</Chapter>
-            <h2 id="preparing" className="serif t-h2 mt-3">
-              In preparation
-            </h2>
-            <ul className="mt-[clamp(2rem,4vw,3rem)] grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              {preparing.map((a) => (
-                <li key={a.title} className="card flex min-h-[15rem] flex-col p-6">
-                  <p className="t-small text-mute">{a.type}</p>
-                  <h3 className="t-h3 mt-3 font-normal">{a.title}</h3>
-                  <p className="t-small mt-auto border-t border-rule pt-4">
-                    <Link href={solutionSlug(a.solutionId)} className="link inline-flex min-h-10 items-center">
-                      {solutionShort[a.solutionId]}
-                    </Link>
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <Panel aria-labelledby="press" className="my-[clamp(2.5rem,5vw,4rem)]">
-          <div className="wrap band grid gap-x-10 gap-y-8 lg:grid-cols-12">
-            <div className="lg:col-span-3">
-              <Chapter n={3}>What others write</Chapter>
-              <h2 id="press" className="serif t-h2 mt-4">
-                In the press
-              </h2>
+      {/* The story pillar: the ecosystem series. */}
+      <section
+        aria-labelledby="pillar-title"
+        data-header-dark
+        className="on-night band"
+      >
+        <div className="wrap">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <Kicker>{pillar.kicker}</Kicker>
+              <Reveal
+                id="pillar-title"
+                className="display t-h2 mt-6 max-w-[14ch]"
+              >
+                {pillar.title}
+              </Reveal>
             </div>
-            <ul className="lg:col-span-9">
-              {news.map((n) => (
-                <li key={n.url + n.title} className="border-t border-night-line last:border-b">
-                  <a
-                    href={n.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[10rem_minmax(0,1fr)_8.5rem_1rem] sm:items-baseline lg:grid-cols-[12rem_minmax(0,1fr)_9rem_1rem]"
-                  >
-                    <span className="t-small text-mute">{n.outlet}</span>
-                    <span className="decoration-1 underline-offset-4 group-hover:underline">
-                      {n.title}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </span>
-                    <span className="t-small text-mute tabular-nums sm:text-right">{n.date}</span>
-                    <OutArrow className="hidden size-4 self-center text-night-mute transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime sm:block" />
-                  </a>
+            <p className="t-lede text-night-mute lg:col-span-5">
+              {pillar.text}
+            </p>
+          </div>
+
+          <Uncover className="mt-[clamp(2.5rem,5vw,4.5rem)] aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
+            <Pic
+              img={photos.farmersGrove}
+              sizes="(min-width: 1472px) 88rem, 100vw"
+              className="object-[50%_45%]"
+            />
+          </Uncover>
+
+          <div className="mt-[clamp(2.5rem,5vw,4.5rem)] grid gap-10 lg:grid-cols-12">
+            <p className="flex flex-wrap items-center gap-3 self-start text-night-mute lg:col-span-4 lg:pt-6">
+              {pillar.action}
+              {pillar.firstStories ?? <ToConfirm />}
+            </p>
+            <ul className="border-t border-night-line lg:col-span-8">
+              {pillar.strands.map((s) => (
+                <li
+                  key={s}
+                  className="display border-b border-night-line py-5 text-[clamp(1.5rem,2.6vw,2.4rem)] leading-tight"
+                >
+                  {s}
                 </li>
               ))}
             </ul>
           </div>
-        </Panel>
-      </StoryThread>
+        </div>
+      </section>
+
+      {/* The items: one given room, the rest as a reading list. */}
+      <section
+        aria-label="Case studies, learnings, stories and news"
+        className="bg-mist"
+      >
+        <div className="wrap band">
+          <article className="grid items-center gap-[clamp(2rem,4vw,4rem)] lg:grid-cols-12">
+            <Uncover className="aspect-[3/2] lg:col-span-7">
+              <Pic
+                img={photos.sidamaFarmers}
+                sizes="(min-width: 1024px) 55vw, 100vw"
+              />
+            </Uncover>
+            <div className="lg:col-span-5">
+              <ItemMeta item={featured} />
+              <h2 className="display t-h2 mt-6">
+                <ItemTitle item={featured} />
+              </h2>
+              <p className="t-lede mt-6 text-mute">
+                {featured.summary ?? <ToConfirm />}
+              </p>
+            </div>
+          </article>
+
+          <ul className="mt-[clamp(3.5rem,7vw,6rem)] border-t border-rule">
+            {rest.map((item) => (
+              <li
+                key={item.title}
+                className="grid gap-x-8 gap-y-3 border-b border-rule py-8 lg:grid-cols-12 lg:items-baseline"
+              >
+                <ItemMeta item={item} className="lg:col-span-3" />
+                <h2 className="t-h3 lg:col-span-5">
+                  <ItemTitle item={item} />
+                </h2>
+                <p className="text-mute lg:col-span-4">
+                  {item.summary ?? <ToConfirm />}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* In the news. */}
+      <section aria-labelledby="press-title">
+        <div className="wrap band grid gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
+              <Kicker>{press.kicker}</Kicker>
+              <Reveal id="press-title" className="display t-h2 mt-6">
+                {press.title}
+              </Reveal>
+            </div>
+          </div>
+          <div className="lg:col-span-8">
+            <PressList items={press.items} />
+          </div>
+        </div>
+      </section>
+
+      <CtaBand />
     </>
   );
 }
