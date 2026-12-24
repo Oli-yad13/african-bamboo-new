@@ -89,7 +89,7 @@ export default function CopPage() {
         </div>
       </section>
 
-      <Panel tone="leaf" aria-labelledby="pledge" className="mb-[clamp(0.75rem,1.5vw,1.5rem)]">
+      <Panel aria-labelledby="pledge" className="mb-[clamp(2.5rem,5vw,4rem)]">
         <div className="wrap band grid gap-x-10 gap-y-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Chapter n={3}>Your pledge</Chapter>

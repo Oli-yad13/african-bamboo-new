@@ -136,7 +136,7 @@ export default function ProjectsPage() {
           );
         })}
 
-        <Panel tone="leaf" aria-labelledby="programs" className="mt-[clamp(3.5rem,7vw,6.5rem)] mb-[clamp(0.75rem,1.5vw,1.5rem)]">
+        <Panel aria-labelledby="programs" className="mt-[clamp(3.5rem,7vw,6.5rem)] mb-[clamp(2.5rem,5vw,4rem)]">
         <div className="wrap band grid gap-x-10 gap-y-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Chapter n={4}>Who holds us to it</Chapter>

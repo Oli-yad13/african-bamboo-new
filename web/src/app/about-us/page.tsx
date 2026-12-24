@@ -164,7 +164,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <Panel tone="leaf" aria-labelledby="advisors">
+        <Panel aria-labelledby="advisors">
           <div className="wrap band grid gap-x-10 gap-y-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <Chapter n={7}>Advisors</Chapter>

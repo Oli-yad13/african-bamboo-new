@@ -11,7 +11,6 @@ import { ScrubText } from "@/components/fx/ScrubText";
 import { HandArrow } from "@/components/HandArrow";
 import { Panel } from "@/components/Panel";
 import { Credits } from "@/components/Credits";
-import { InkNotes } from "@/components/InkNotes";
 import { partners, photos, site, SKETCH_H, SKETCH_W, sketches, solutionSlug } from "@/content/site";
 import { audiences, groupBy } from "@/content/format";
 
@@ -46,7 +45,7 @@ export default function Home() {
       {/* The first screen: what African Bamboo builds. On wide screens the stage
           holds while a stand of highland bamboo grows up beside the headline as
           you scroll; the photograph of the land then rises under its roots. */}
-      <section id="hero" className="relative lg:h-[175svh]">
+      <section id="hero" className="relative lg:h-[230svh]">
         <div className="relative overflow-hidden lg:sticky lg:top-[4.5rem] lg:h-[calc(100svh-4.5rem)]">
           <div className="wrap relative z-10 lg:flex lg:h-full lg:items-center">
             <div className="pt-[clamp(2.5rem,6vw,5rem)] pb-6 lg:max-w-[57%] lg:py-0">
@@ -75,10 +74,6 @@ export default function Home() {
           aspect="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]"
           position="50% 62%"
         />
-        {/* Field notes on the print, where the crop is fixed at 21:9. */}
-        <div className="absolute top-0 inset-x-[clamp(0.75rem,1.5vw,1.5rem)] hidden aspect-[21/9] lg:block">
-          <InkNotes notes={[{ x: 52.5, y: 51, rx: 4.6, ry: 13, label: "A load of culms, by donkey", lx: 64, ly: 28 }]} />
-        </div>
         <figcaption className="wrap mt-4 flex items-start gap-3">
           <HandArrow className="mt-[-1.4rem] h-10 w-12 shrink-0 text-leaf" />
           <span className="note">Transporting bamboo culms in rural Ethiopia</span>
@@ -148,7 +143,7 @@ export default function Home() {
 
         {/* 4. Who the chain reaches, as the client states it: the one chapter
             set inside the grove itself. */}
-        <Panel tone="leaf" aria-labelledby="reach" className="band">
+        <Panel aria-labelledby="reach" className="band">
           <div className="wrap grid items-center gap-x-10 gap-y-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <Chapter n={4}>The people</Chapter>

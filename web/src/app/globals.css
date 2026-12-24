@@ -278,16 +278,10 @@ html.lenis body {
   }
 }
 
-/* Chapter marks on the navy and leaf chapters. Unlayered, so they win over
+/* Chapter marks on the navy chapters. Unlayered, so they win over
    the text-leaf utility the marks carry on paper. */
 .on-night .chapter-mark {
   color: var(--color-leaf-ink);
-}
-.on-leaf .chapter-mark {
-  color: #e4f1e6;
-}
-.on-leaf .link {
-  text-decoration-color: #e4f1e6;
 }
 
 /* Paper sheets laid on a dark chapter (the credit certificates) read as paper again. */
@@ -302,29 +296,16 @@ html.lenis body {
   color: var(--leaf);
 }
 
-/* Muted text and leaf accents on the dark chapters. */
+/* Muted text and leaf accents on the navy chapters. */
 .on-night .text-mute {
   color: var(--night-mute);
 }
-.on-leaf .text-mute {
-  color: rgb(255 255 255 / 0.86);
-}
 .on-night .text-leaf {
   color: var(--color-leaf-ink);
-}
-.on-leaf .text-leaf {
-  color: #e4f1e6;
 }
 .on-night .on-paper .text-mute {
   color: var(--mute);
 }
 .on-night .on-paper .text-leaf {
   color: var(--leaf);
-}
-.on-leaf .field {
-  border-bottom-color: rgb(255 255 255 / 0.5);
-}
-.on-leaf .field:focus {
-  border-bottom-color: var(--paper);
-  box-shadow: 0 1px 0 0 var(--paper);
 }

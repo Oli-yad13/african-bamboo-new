@@ -79,7 +79,7 @@ export default function ApproachPage() {
         })}
 
         {/* 4. How the three pathways add up. */}
-        <Panel tone="leaf" aria-labelledby="together" className="band mb-[clamp(0.75rem,1.5vw,1.5rem)]">
+        <Panel aria-labelledby="together" className="band mb-[clamp(2.5rem,5vw,4rem)]">
           <div className="wrap">
             <Chapter n={4}>Together</Chapter>
             <h2 id="together" className="sr-only">

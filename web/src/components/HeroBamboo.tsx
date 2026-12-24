@@ -15,6 +15,9 @@ import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
  * twig). After the draw-in nothing repaints: the idle sway is CSS `rotate` on
  * those layers via the Web Animations API, so it runs on the compositor.
  *
+ * The reader's scroll and mouse are the wind: culms and leaf fans are damped
+ * springs pushed by scroll velocity and pointer movement (see "wind" below).
+ *
  * The root has no size of its own beyond aspect-ratio 900:1100; position and
  * size it with className (e.g. "absolute right-0 bottom-0 h-[122%] w-auto").
  */
@@ -79,6 +82,19 @@ const sway = (amp: number): Keyframe[] => [
   { rotate: `${-amp}deg`, easing: IN_SINE, offset: 0.75 },
   { rotate: "0deg" },
 ];
+
+/* ---------- wind from the reader ----------
+   Scrolling, and a mouse crossing the stand, push air through it. Each culm
+   is a damped spring (bends, overshoots, settles) and each leaf fan a
+   quicker, looser one, so a fast flick of the wheel bends the whole stand
+   and the leaves keep streaming a moment after it straightens. */
+const CULM_HZ = 0.55;
+const CULM_DAMP = 0.22;
+const CULM_MAX = 4.6; // degrees at full wind
+const FAN_HZ = 1.35;
+const FAN_DAMP = 0.16;
+const FAN_MAX = 12;
+const clamp1 = (v: number) => Math.max(-1, Math.min(1, v));
 
 /** Small deterministic noise so every visit sways the same way. */
 const hash = (n: number) => {
@@ -252,9 +268,69 @@ export function HeroBamboo({
         onUpdate: (self) =>
           gsap.to(line, { progress: target(self.progress), duration: 0.7, ease: "power2.out", overwrite: true }),
       });
-      gsap.to(line, { progress: target(st.progress), duration: 1.6, ease: "power2.out", delay: 0.15 });
+      // The pen visibly at work on arrival: the first culms drawn at a hand's pace.
+      gsap.to(line, { progress: target(st.progress), duration: 2.6, ease: "power1.inOut", delay: 0.2 });
       startIdle(); // the stand sways while it grows
     }
+
+    /* Wind: one ticker drives every spring; it sleeps off-screen. */
+    type Spring = { set: (v: number) => void; a: number; v: number; k: number; c: number; gain: number };
+    const springs: Spring[] = [];
+    const spring = (el: Element, prop: string, hz: number, damp: number, gain: number): Spring => {
+      const k = (2 * Math.PI * hz) ** 2;
+      return { set: gsap.quickSetter(el, prop, "deg") as (v: number) => void, a: 0, v: 0, k, c: 2 * damp * Math.sqrt(k), gain };
+    };
+    const tallest = Math.max(...data.culms.map((c) => c.y - c.box[1]));
+    data.culms.forEach((c, i) => {
+      const culmEl = root.querySelector(`[data-culm="${i}"]`);
+      if (!culmEl) return;
+      const k = (c.y - c.box[1]) / tallest; // tall culms catch more wind
+      springs.push(spring(culmEl, "rotation", CULM_HZ * (0.85 + hash(i + 40) * 0.3), CULM_DAMP, CULM_MAX * (0.55 + 0.45 * k)));
+      culmEl.querySelectorAll("[data-fan]").forEach((fanEl, j) => {
+        const h = hash(i * 53 + j * 11);
+        springs.push(spring(fanEl, "skewX", FAN_HZ * (0.8 + h * 0.4), FAN_DAMP, FAN_MAX * (0.6 + h * 0.4)));
+      });
+    });
+    let wind = 0;
+    let gust = 0; // where the wind is heading; decays to still air
+    /** A puff that adds to the air (the mouse). */
+    const blow = (amount: number) => {
+      gust = clamp1(gust + amount);
+    };
+    /** A steady draught at a given strength (the scroll), never weaker than what's blowing. */
+    const draught = (level: number) => {
+      if (Math.abs(level) > Math.abs(gust) || Math.sign(level) !== Math.sign(gust)) gust = level;
+    };
+    const tick = (_t: number, dtMs: number) => {
+      if (!visible || document.hidden) return;
+      const dt = Math.min(dtMs, 50) / 1000;
+      gust *= Math.exp(-dt * 3.2);
+      wind += (gust - wind) * Math.min(1, dt * 7);
+      for (const sp of springs) {
+        const f = sp.k * sp.gain * wind; // force that holds the bend at gain × wind
+        sp.v += (f - sp.k * sp.a - sp.c * sp.v) * dt;
+        sp.a += sp.v * dt;
+        if (Math.abs(sp.a) > 0.002 || Math.abs(sp.v) > 0.002) sp.set(sp.a);
+      }
+    };
+    gsap.ticker.add(tick);
+    const air = ScrollTrigger.create({
+      trigger: root,
+      start: "top bottom",
+      end: "bottom top",
+      onUpdate: (self) => draught(clamp1(self.getVelocity() / 3200)),
+    });
+    const stage = root.closest("section") ?? root;
+    let lastX = 0;
+    let lastT = 0;
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const now = e.timeStamp;
+      if (lastT && now - lastT < 120) blow(clamp1(((e.clientX - lastX) / Math.max(8, now - lastT)) / 3) * 0.18);
+      lastX = e.clientX;
+      lastT = now;
+    };
+    stage.addEventListener("pointermove", onMove as EventListener);
 
     function startIdle() {
       data!.culms.forEach((c, i) => {
@@ -310,6 +386,9 @@ export function HeroBamboo({
       document.removeEventListener("visibilitychange", onVis);
       idle.forEach((a) => a.cancel());
       st?.kill();
+      air.kill();
+      gsap.ticker.remove(tick);
+      stage.removeEventListener("pointermove", onMove as EventListener);
       ctx.revert();
     };
   }, [data, still, scrub, intro]);

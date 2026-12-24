@@ -68,7 +68,7 @@ export default function InsightsPage() {
         </div>
       </section>
 
-      <Panel tone="leaf" aria-labelledby="press" className="mb-[clamp(0.75rem,1.5vw,1.5rem)]">
+      <Panel aria-labelledby="press" className="mb-[clamp(2.5rem,5vw,4rem)]">
         <div className="wrap band grid gap-x-10 gap-y-8 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <Chapter n={3}>What others write</Chapter>
