@@ -1,5 +1,5 @@
 import { impactAtScale, programPartners, projects, projectsIntro, type Project } from "@/content/site";
-import { ArrowLink, FigureValue, Kicker, PartnerChips, Pic } from "@/components/ui";
+import { allOpen, ArrowLink, FigureValue, Kicker, OpenFigures, PartnerChips, Pic } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Uncover } from "@/components/fx/Uncover";
 import { ProjectFields, ProjectFigures, ProjectPartners, ProjectPlace } from "@/components/solutions/ProjectFacts";
@@ -90,11 +90,15 @@ export function Projects() {
         <div className="mt-[clamp(5rem,10vw,9rem)] grid gap-y-12 rounded-[var(--radius-photo)] bg-mist p-[clamp(1.5rem,4.5vw,4.5rem)]">
           <div>
             <h3 className="display text-[clamp(1.8rem,2.8vw,2.6rem)] leading-[1.06] tracking-[-0.032em]">Impact at scale</h3>
-            <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
-              {impactAtScale.map((f) => (
-                <FigureValue key={f.label} f={f} />
-              ))}
-            </dl>
+            {allOpen(impactAtScale) ? (
+              <OpenFigures figs={impactAtScale} className="mt-6" />
+            ) : (
+              <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+                {impactAtScale.map((f) => (
+                  <FigureValue key={f.label} f={f} />
+                ))}
+              </dl>
+            )}
           </div>
           <div className="border-t border-rule pt-10">
             <h3 className="display text-[clamp(1.8rem,2.8vw,2.6rem)] leading-[1.06] tracking-[-0.032em]">Partners and programs</h3>

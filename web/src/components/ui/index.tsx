@@ -65,14 +65,9 @@ export function ToConfirm({ children = "to confirm" }: { children?: ReactNode })
   return <span className="to-confirm">{children}</span>;
 }
 
-/** A section label with the culm node: the site's one sequence marker. */
+/** A quiet section label. (The culm node is kept for real sequences only.) */
 export function Kicker({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return (
-    <p className={`kicker ${className}`}>
-      <span className="node" aria-hidden="true" />
-      {children}
-    </p>
-  );
+  return <p className={`kicker ${className}`}>{children}</p>;
 }
 
 /* A photograph that fills its frame. ------------------------------------ */
@@ -125,6 +120,22 @@ export function FigureValue({ f, className = "" }: { f: Figure; className?: stri
         {f.label}
       </dt>
     </div>
+  );
+}
+
+/** True when the team has given none of these figures yet. */
+export const allOpen = (figs: Figure[]) => figs.every((f) => !f.value);
+
+/**
+ * A group whose figures are all still to confirm: one quiet line naming what
+ * will be measured, instead of a grid of empty cells.
+ */
+export function OpenFigures({ figs, className = "" }: { figs: Figure[]; className?: string }) {
+  return (
+    <p className={`t-small flex flex-wrap items-center gap-x-2 gap-y-1 text-mute ${className}`}>
+      <ToConfirm>figures to confirm</ToConfirm>
+      <span>{figs.map((f) => (f.unit ? `${f.label} (${f.unit})` : f.label)).join(" · ")}</span>
+    </p>
   );
 }
 

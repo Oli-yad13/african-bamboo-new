@@ -3,7 +3,7 @@ import { ToConfirm } from "@/components/ui";
 
 /**
  * Press, as a typographic list: outlet, title, date. An entry links out only
- * where the team has given a real address; otherwise it is plain text.
+ * where the article was found on the outlet's site; otherwise it is plain text.
  */
 export function PressList({ items }: { items: PressItem[] }) {
   return (
@@ -20,6 +20,7 @@ export function PressList({ items }: { items: PressItem[] }) {
               {p.href && p.title ? (
                 <a href={p.href} target="_blank" rel="noopener noreferrer" className="link">
                   {title}
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : (
                 title

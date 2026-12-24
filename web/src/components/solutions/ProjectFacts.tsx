@@ -1,5 +1,5 @@
 import type { Project } from "@/content/site";
-import { FigureValue, PartnerChips, ToConfirm } from "@/components/ui";
+import { allOpen, FigureValue, OpenFigures, PartnerChips, ToConfirm } from "@/components/ui";
 
 /** Where a project is, with the team's open note when the place is not settled. */
 export function ProjectPlace({ project, className = "" }: { project: Project; className?: string }) {
@@ -27,6 +27,7 @@ export function ProjectFields({ project, className = "" }: { project: Project; c
 
 /** Figures: confirmed ones count up; open ones say "to confirm". */
 export function ProjectFigures({ project, className = "" }: { project: Project; className?: string }) {
+  if (allOpen(project.figures)) return <OpenFigures figs={project.figures} className={className} />;
   return (
     <dl className={`grid grid-cols-2 gap-x-6 gap-y-10 ${project.figures.length > 3 ? "lg:grid-cols-4" : "sm:grid-cols-3"} ${className}`}>
       {project.figures.map((f) => (

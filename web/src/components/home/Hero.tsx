@@ -73,7 +73,7 @@ export function Hero() {
       />
 
       <div className="wrap grid w-full gap-10 pb-[clamp(2.5rem,6vw,5rem)] lg:grid-cols-12 lg:items-end">
-        <Reveal as="h1" id="hero-title" immediate className="display max-w-[19ch] text-[clamp(2.6rem,5.6vw,5.6rem)] leading-[1.02] tracking-[-0.042em] lg:col-span-9">
+        <Reveal as="h1" id="hero-title" immediate className="display max-w-[19ch] text-[clamp(2.3rem,5.6vw,5.6rem)] leading-[1.02] tracking-[-0.042em] lg:col-span-9">
           {site.description}
         </Reveal>
         <div className="intro-fade flex flex-wrap gap-3 lg:col-span-3 lg:justify-end" style={{ "--d": "0.9s" } as React.CSSProperties}>

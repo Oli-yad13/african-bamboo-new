@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { projects, projectsIntro, type Project } from "@/content/site";
-import { ArrowLink, Btn, FigureValue, Kicker, PartnerChips, Pic, ToConfirm } from "@/components/ui";
+import { allOpen, ArrowLink, Btn, FigureValue, Kicker, OpenFigures, PartnerChips, Pic, ToConfirm } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Uncover } from "@/components/fx/Uncover";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
@@ -81,11 +81,15 @@ function Other({ p }: { p: Project }) {
         </h3>
         <Place p={p} />
         <p className="prose-line mt-5 text-night-mute">{p.text}</p>
-        <dl aria-label={`${p.title}: targets`} className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 [&_dt]:text-night-mute border-t border-night-line pt-5">
-          {p.figures.map((f) => (
-            <FigureValue key={f.label} f={f} className="[&_dd]:text-[2rem]" />
-          ))}
-        </dl>
+        {allOpen(p.figures) ? (
+          <OpenFigures figs={p.figures} className="mt-6 border-t border-night-line pt-5" />
+        ) : (
+          <dl aria-label={`${p.title}: targets`} className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 [&_dt]:text-night-mute border-t border-night-line pt-5">
+            {p.figures.map((f) => (
+              <FigureValue key={f.label} f={f} className="[&_dd]:text-[2rem]" />
+            ))}
+          </dl>
+        )}
         <ArrowLink href={`/solutions/${Number(p.n)}`} className="mt-5">
           See Solution {p.n}
         </ArrowLink>

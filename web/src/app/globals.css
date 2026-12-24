@@ -145,18 +145,14 @@ img {
     letter-spacing: -0.045em;
     font-variant-numeric: tabular-nums lining-nums;
   }
-  /* A short label above a section: sentence case, in the accent ink, with
-     the culm node in front. The site's one sequence marker. */
+  /* A short label above a section: sentence case, quiet. */
   .kicker {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
     font-size: 0.9375rem;
     font-weight: 500;
-    color: var(--sky-deep);
-  }
-  .on-night .kicker {
-    color: var(--sky);
+    color: var(--mute);
   }
   .prose-line {
     max-width: 62ch;
@@ -301,8 +297,9 @@ img {
   }
 }
 
-/* Outside the layers so it beats the plain `text-mute` utility on navy. */
-.on-night .text-mute {
+/* Outside the layers so they beat the plain utilities on navy. */
+.on-night .text-mute,
+.on-night .kicker {
   color: var(--night-mute);
 }
 

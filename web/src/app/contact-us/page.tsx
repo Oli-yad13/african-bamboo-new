@@ -52,8 +52,7 @@ export default function ContactPage() {
                 </div>
               </div>
               <figcaption className="t-small mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-mute">
-                <span>{site.places.join(" · ")}</span>
-                {site.addresses ? <span>{site.addresses}</span> : <ToConfirm>full addresses to confirm</ToConfirm>}
+                <span>{site.offices.map((o) => o.lines.join(", ")).join(" · ")}</span>
                 <span aria-hidden="true">·</span>
                 {site.email ? (
                   <a className="link text-sky-deep" href={`mailto:${site.email}`}>

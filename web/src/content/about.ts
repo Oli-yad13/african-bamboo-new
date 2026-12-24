@@ -4,13 +4,13 @@
  * years to add], [surname to confirm] …) and renders as "to confirm".
  * The evolution uses the team's "Option A (fuller)" text.
  */
-import { people, type Img } from "@/content/media";
+import { people, photos, type Img } from "@/content/media";
 
 export const mission = {
   kicker: "About us · Our mission",
   title:
     "The Afromontane Arc, with 4.2 million hectares of native tree range, is one of Africa's largest untapped opportunities and a coherent, high-impact investment thesis.",
-  text: "We are here to build four interconnected serviceable markets create a diversified and de-risked revenue engine.",
+  text: "We are here to build four interconnected serviceable markets to create a diversified and de-risked revenue engine.",
 };
 
 export const vision = {
@@ -18,7 +18,8 @@ export const vision = {
   quote:
     "We share a vision of thriving, climate-resilient economies driven by community-led operations, innovative low-carbon technologies, and productive, ecologically robust landscapes.",
   attribution: "Khalid and Rania Duri, co-founders",
-  photo: people.founders,
+  /* The portraits already appear under Leadership; the vision gets the land it describes. */
+  photo: photos.highlandDusk,
 };
 
 export const evolution = {
