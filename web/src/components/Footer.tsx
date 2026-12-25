@@ -11,21 +11,12 @@ export function Footer() {
         <div className="lg:col-span-5">
           <Image src="/brand/ab-logo-cropped-white.svg" alt="African Bamboo" width={418} height={132} className="h-12 w-auto" />
           <p className="display t-statement mt-10 max-w-[20ch]">{site.footerLine}</p>
-          <address className="mt-10 grid gap-6 not-italic text-night-mute sm:grid-cols-2 lg:max-w-[30rem]">
-            {site.offices.map((o) => (
-              <span key={o.name} className="flex flex-col">
-                <span className="text-paper">{o.name}</span>
-                {o.lines.map((l) => (
-                  <span key={l}>{l}</span>
-                ))}
-                {o.complete ? null : (
-                  <span className="mt-1">
-                    <ToConfirm>street address to confirm</ToConfirm>
-                  </span>
-                )}
-              </span>
-            ))}
-            <span className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:col-span-2">
+          <address className="mt-10 flex flex-col gap-2 not-italic text-night-mute">
+            <span className="text-paper">{site.places.join(" and ")}</span>
+            <span className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              Full addresses <ToConfirm />
+            </span>
+            <span className="flex flex-wrap items-center gap-x-3 gap-y-2">
               {site.email ? (
                 <a href={`mailto:${site.email}`} className="link text-paper">
                   {site.email}

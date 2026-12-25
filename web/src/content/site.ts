@@ -10,17 +10,9 @@ export const site = {
   url: "https://www.african-bamboo.com",
   description: "We build nature-based economies that create higher-value markets in the Eastern Afromontane Arc.",
   footerLine: "Building nature-based economies that create higher-value markets.",
-  /** Places as given in the team's footer. */
+  /** Places as given; full addresses and the inbox are still to confirm. */
   places: ["Addis Ababa, Ethiopia", "Delft, the Netherlands"],
-  /**
-   * Offices as African Bamboo publishes them: Delft from the footer of
-   * african-bamboo.com, Addis Ababa from its LinkedIn page (sub-city only;
-   * the street address is still to confirm).
-   */
-  offices: [
-    { name: "African Bamboo BV", lines: ["Molengraaffsingel 12", "2629 JD Delft, the Netherlands"], complete: true },
-    { name: "Addis Ababa", lines: ["Nefas Silk Lafto sub-city", "Addis Ababa, Ethiopia"], complete: false },
-  ],
+  addresses: null as string | null,
   email: null as string | null,
   linkedin: "https://www.linkedin.com/company/african-bamboo",
 };

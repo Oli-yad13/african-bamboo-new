@@ -97,7 +97,7 @@ export type PressItem = {
   title: string | null;
   /** null: "[Date to add]". */
   date: string | null;
-  /** The article itself, found and checked on the outlet's site (Dec 2026). */
+  /** Only where the team gives a real URL (none yet: the mockup links to "#"). */
   href?: string;
 };
 
@@ -105,22 +105,22 @@ export const press = {
   kicker: "In the news",
   title: "Where African Bamboo has been featured.",
   items: [
-    { outlet: "The Africa Report", title: "African Bamboo bets on carbon credits to scale up Ethiopia operations", date: null, href: "https://www.theafricareport.com/323902/african-bamboo-bets-on-carbon-credits-to-scale-up-ethiopia-operations/" },
-    { outlet: "Addis Insight", title: "Transformative Afforestation Project in Ethiopia Listed on Verra", date: "5 September 2024", href: "https://addisinsight.net/2024/09/05/transformative-afforestation-project-in-ethiopia-listed-on-verra" },
-    { outlet: "P4G", title: "African Bamboo case study", date: "13 November 2024", href: "https://p4gpartnerships.org/african-bamboo-case-study" },
-    { outlet: "P4G", title: "African Bamboo – Solidaridad East Africa (partnership page)", date: null, href: "https://p4gpartnerships.org/african-bamboo-solidaridad-east-africa" },
-    { outlet: "P4G Summit", title: "Meet the Nine Innovative Businesses Who Pitched Their Models at the P4G Summit", date: "4 October 2023", href: "https://p4gpartnerships.org/news-events/meet-nine-innovative-businesses-who-pitched-their-models-p4g-summit" },
-    { outlet: "NL Platform", title: "African Bamboo reduces emissions in construction sector", date: "7 July 2023", href: "https://nlplatform.com/articles/african-bamboo-reduces-emissions-construction-sector" },
-    { outlet: "ThePrint", title: "Bamboo can fix housing, climate crises. Even help world achieve net-zero goals", date: "11 February 2023", href: "https://theprint.in/environment/bamboo-can-fix-housing-climate-crises-even-help-world-achieve-net-zero-goals/1366534/" },
-    { outlet: "World Economic Forum", title: "How bamboo can help solve the world housing and climate crises", date: "February 2023", href: "https://www.weforum.org/stories/2023/02/bamboo-construction-housing-climate/" },
-    { outlet: "LinkedIn (Monika Pawlak)", title: "Bamboo Supplements for Revitalization", date: "17 November 2020", href: "https://www.linkedin.com/pulse/bamboo-supplements-revitalization-monika-pawlak" },
-    { outlet: "Manufacturing Africa", title: "Pioneering Production of Green Construction Materials", date: null, href: "https://manufacturingafrica.org/documents/pioneering-production-of-green-construction-materials/" },
-    { outlet: "YouTube (Manufacturing Africa)", title: "African Bamboo Ethiopia", date: null, href: "https://www.youtube.com/watch?v=yQQAFtoBEPM" },
-    { outlet: "RVO", title: "Affordable Bamboo Housing Project (SBIR), Kenya", date: null, href: "https://www.rvo.nl/subsidies-financiering/sbir/abc/bouw-publieke-ruimte-gezondheidssector-afrika/publieke-0" },
-    { outlet: "Energypedia", title: "Biomass-Powered Thermal Processing of Ethiopian Bamboo", date: null, href: "https://energypedia.info/wiki/Biomass-Powered_Thermal_Processing_of_Ethiopian_Bamboo" },
-    { outlet: "USAID", title: "Powering Agriculture Innovations in Energy and Agriculture: African Bamboo (photo gallery)", date: null, href: "https://2012-2017.usaid.gov/news-information/photo-gallery/powering-agriculture-innovations-energy-and-agriculture-african" },
-    { outlet: "Inc.", title: "USAID Powering Agriculture winners", date: "2013", href: "https://www.inc.com/issie-lapowsky/usaid-powering-agriculture-challenge.html" },
-    { outlet: "Inter Press Service", title: "Ethiopia Leads the Bamboo Revolution", date: "8 April 2013", href: "https://www.ipsnews.net/?p=117794" },
+    { outlet: "The Africa Report", title: "African Bamboo bets on carbon credits to scale up Ethiopia operations", date: null },
+    { outlet: "Addis Insight", title: "Transformative Afforestation Project in Ethiopia Listed on Verra", date: "5 September 2024" },
+    { outlet: "P4G", title: "African Bamboo case study", date: "2024" },
+    { outlet: "P4G", title: "African Bamboo – Solidaridad East Africa (partnership page)", date: null },
+    { outlet: "P4G Summit", title: "Meet the Nine Innovative Businesses Who Pitched Their Models at the P4G Summit", date: "October 2023" },
+    { outlet: "NL Platform", title: "African Bamboo reduces emissions in construction sector", date: "7 July 2023" },
+    { outlet: "ThePrint", title: "Bamboo can fix housing, climate crises. Even help world achieve net-zero goals", date: "11 February 2023" },
+    { outlet: "World Economic Forum", title: "How bamboo can help solve the world housing and climate crises", date: "February 2023" },
+    { outlet: "LinkedIn (Monika Pawlak)", title: "Bamboo supplements revitalization", date: null },
+    { outlet: "Manufacturing Africa", title: "Pioneering Production of Green Construction Materials", date: null },
+    { outlet: "YouTube", title: null, date: null },
+    { outlet: "RVO", title: "Affordable Bamboo Housing Project (SBIR), Kenya", date: null },
+    { outlet: "Energypedia", title: "Biomass-Powered Thermal Processing of Ethiopian Bamboo", date: null },
+    { outlet: "USAID", title: "Powering Agriculture Innovations in Energy and Agriculture: African Bamboo (photo gallery)", date: null },
+    { outlet: "Inc.", title: "USAID Powering Agriculture winners", date: "2013" },
+    { outlet: "Inter Press Service", title: "Ethiopia Leads the Bamboo Revolution", date: "8 April 2013" },
     { outlet: "The Guardian", title: "Ethiopia’s bamboo opportunity", date: null },
   ] satisfies PressItem[],
 };

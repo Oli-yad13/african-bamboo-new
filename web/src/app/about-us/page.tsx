@@ -20,6 +20,7 @@ export const metadata: Metadata = {
 function LabelHeading({ id, children }: { id: string; children: ReactNode }) {
   return (
     <h2 id={id} className="kicker">
+      <span className="node" aria-hidden="true" />
       {children}
     </h2>
   );
@@ -68,7 +69,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Vision: the founders' words over the landscape they describe. */}
+      {/* Vision: the founders and their words. */}
       <section id="vision" aria-labelledby="vision-title" className="wrap band">
         <div className="grid items-center gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-12">
           <Uncover className="aspect-[4/3] lg:col-span-7">

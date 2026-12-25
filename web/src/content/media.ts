@@ -95,8 +95,7 @@ export const partnerLogos: { name: string; src: string; w: number; h: number }[]
   ] as const
 ).map(([name, file, w, h]) => ({ name, src: `/media/partners/${file}.webp`, w, h }));
 
-/* RVO is left as its name in chips: the team's RVO file is cropped and reads as a sliver at chip size. */
-const alias: Record<string, string> = { AfDB: "African Development Bank" };
+const alias: Record<string, string> = { AfDB: "African Development Bank", "RVO (Impact Clusters)": "RVO" };
 /** The logo for a partner named in the copy, if the team supplied one. */
 export const logoFor = (name: string) => partnerLogos.find((p) => p.name === (alias[name] ?? name));
 

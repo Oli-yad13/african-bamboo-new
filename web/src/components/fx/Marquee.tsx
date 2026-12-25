@@ -29,15 +29,15 @@ export function Marquee({ className = "" }: { className?: string }) {
             {[...row, ...row].map((p, i) => (
               <div
                 key={i}
-                className="card grid h-[clamp(5.5rem,7.5vw,7rem)] w-[clamp(11.5rem,16vw,15rem)] shrink-0 place-items-center px-5"
+                className="card grid h-[clamp(5rem,7vw,6.5rem)] w-[clamp(10rem,14vw,13rem)] shrink-0 place-items-center px-6"
               >
                 <Image
                   src={p.src}
                   alt=""
                   width={p.w}
                   height={p.h}
-                  className="h-auto max-h-[clamp(2.5rem,3.4vw,3.25rem)] w-auto max-w-full object-contain"
-                  sizes="15rem"
+                  className="h-auto max-h-[clamp(2.2rem,3.2vw,3rem)] w-auto max-w-full object-contain"
+                  sizes="13rem"
                 />
               </div>
             ))}

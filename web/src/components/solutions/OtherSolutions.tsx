@@ -25,7 +25,8 @@ export function OtherSolutions({ others }: { others: Solution[] }) {
               <div className="mt-6 flex items-start justify-between gap-6">
                 <div>
                   <p className="kicker">
-                                  {o.kicker}
+                    <span className="node" aria-hidden="true" />
+                    {o.kicker}
                   </p>
                   <h3 className="display mt-3 max-w-[22ch] text-[clamp(1.6rem,2.4vw,2.3rem)] leading-[1.1] tracking-[-0.03em]">{o.title}</h3>
                 </div>
